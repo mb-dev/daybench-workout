@@ -58,7 +58,7 @@ struct WorkoutConfigureView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 // Left-aligned pushed-screen header.
-                ScreenHeader(title: configuration.baseline.name)
+                ScreenHeader(title: configuration.baseline.dayName)
                 HStack(spacing: 10) {
                     Chip(text: configuration.baseline.category.rawValue, color: Theme.categoryColor(configuration.baseline.category))
                     if !isToday {
@@ -99,7 +99,7 @@ struct WorkoutConfigureView: View {
             }
             .padding()
         }
-        .screenBar(configuration.baseline.name)
+        .screenBar(configuration.baseline.dayName)
     }
 
     private var removeButton: some View {

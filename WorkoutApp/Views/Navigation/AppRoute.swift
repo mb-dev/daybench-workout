@@ -167,7 +167,10 @@ private struct RouteDestinationView: View {
     /// program's current position, exactly as the pushing card resolved
     /// it.
     private func resolvedPlan(id: String) -> SessionPlan? {
-        ProgramLibrary.resolvedPlan(id: id, referenceDate: sessionVM.clock.now(), store: sessionVM.programStore)
+        let now = sessionVM.clock.now()
+        return ProgramLibrary.resolvedPlan(id: id, referenceDate: now, store: sessionVM.programStore).map {
+            ProgramLibrary.plan(starting: $0, on: now, store: sessionVM.programStore, overrides: .shared)
+        }
     }
 
     var body: some View {

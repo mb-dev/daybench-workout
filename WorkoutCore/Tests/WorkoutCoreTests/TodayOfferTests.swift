@@ -54,6 +54,26 @@ final class TodayOfferTests: XCTestCase {
         XCTAssertEqual(offer.start?.dayID, "bb-pull")
     }
 
+    /// "Configure" saves under the workout's own date, also when "Start now"
+    /// begins it on an earlier day.
+    func testStartingEarlyKeepsTheExercisesPickedForItsOwnDate() throws {
+        let picks = WorkoutOccurrenceOverrideStore(
+            backing: InMemoryWorkoutOccurrenceOverrideBacking(), clock: ManualClock(now: day(5))
+        )
+        for (today, own, logged) in [(6, 7, [("bb-push", 5)]), (6, 12, [])] {
+            let store = store(start: 6)
+            let baseline = ProgramLibrary.plan(on: day(own), store: store, weekPlans: nil, moves: nil, coach: nil)
+            let item = try XCTUnwrap(baseline.stationLineup.first { $0.swapPool.count > 1 })
+            let other = try XCTUnwrap(item.swapPool.first { $0 != item.exerciseID })
+            picks.save(WorkoutOccurrenceOverride(slotSelections: [try XCTUnwrap(item.slotID): other]), for: day(own))
+            let offer = try XCTUnwrap(ProgramLibrary.todayOffer(
+                on: day(today), ledger: ledger(logged), store: store, weekPlans: nil, overrides: picks, moves: nil, coach: nil
+            ))
+            XCTAssertEqual(offer.start?.dayID, baseline.dayID)
+            XCTAssertEqual(offer.start?.stationLineup.first { $0.slotID == item.slotID }?.exerciseID, other)
+        }
+    }
+
     /// A passed date proves nothing: Monday was missed, and the plan still
     /// says Wednesday.
     func testAMissedDayIsNotTreatedAsDone() throws {

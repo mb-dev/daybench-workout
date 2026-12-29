@@ -92,7 +92,7 @@ public extension ProgramLibrary {
     }
 
     /// `plan`, which belongs to another date, as it runs when started on
-    /// `date`: today's week, today's saved picks.
+    /// `date`: today's week, with the exercises picked for its own next date.
     static func plan(
         starting plan: SessionPlan,
         on date: Date,
@@ -108,10 +108,19 @@ public extension ProgramLibrary {
            let early = self.plan(for: workout, on: date, calendar: calendar, store: store, weekPlans: weekPlans, overrides: overrides) {
             return early
         }
-        return self.plan(
+        guard let today = self.plan(
             dayID: plan.dayID, on: date, calendar: calendar, store: store,
             weekPlans: weekPlans, overrides: overrides, moves: moves, coach: coach
-        ) ?? plan
+        ) else { return plan }
+        func isScheduled(_ day: Date) -> Bool {
+            scheduledDay(
+                on: day, calendar: calendar, store: store, weekPlans: weekPlans, moves: moves, coach: coach
+            )?.id == plan.dayID
+        }
+        guard let overrides, !isScheduled(date),
+              let own = (1...28).lazy.compactMap({ calendar.date(byAdding: .day, value: $0, to: date) }).first(where: isScheduled),
+              let picks = overrides.occurrence(for: own) else { return today }
+        return today.applying(picks, day: activeProgram(store: store)?.day(id: plan.dayID))
     }
 
     /// What today offers. `ledger` holds what was logged; `hasTrained` is
@@ -194,9 +203,9 @@ public extension ProgramLibrary {
                     if !(hasTrained ?? logged.hasAny), let first = firstWorkout(of: program, on: date, calendar: calendar, store: store),
                        let plan = plan(
                            dayID: first.id, on: date, calendar: calendar, store: store,
-                           weekPlans: weekPlans, overrides: overrides, moves: moves, coach: coach
+                           weekPlans: weekPlans, moves: moves, coach: coach
                        ) {
-                        return TodayOffer(kind: .firstWorkout, today: today, start: plan, next: next)
+                        return TodayOffer(kind: .firstWorkout, today: today, start: startable(plan), next: next)
                     }
                     return TodayOffer(kind: .rest(doneEarlier: nil), today: today, start: next.map { startable($0.plan) }, next: next)
                 }
