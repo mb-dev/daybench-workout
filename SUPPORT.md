@@ -28,15 +28,14 @@ To correct a set, tap it once it is logged; there you can also remove it.
 your browser. Your workout and rest timer go on; come back to the app to
 continue.
 
-**The Watch shows no heart rate.** Start the workout on the iPhone; the Watch app
-opens by itself. Allow the Health request on both. If it still shows nothing, tap
-**Reconnect** on the Watch.
+**The Watch shows no heart rate.** Start the workout on the iPhone, and the Watch
+app opens by itself, or tap **Start** on the Watch. Allow the Health request on
+both. If the Watch says the workout runs without it, tap **Reconnect** there.
 
 **A rest ends and the phone says nothing.** The app asks at your first rest whether
-it may tell you. If you said no there, tap **Rest alerts** in Settings (the
-person symbol on Home). If
-you said no to the iPhone's own question, allow notifications for Daybench in the
-iPhone's Settings.
+it may tell you. If you said no there, tap **Rest alerts** in Settings (the gear
+on Home). If you said no to the iPhone's own question, allow notifications for
+Daybench in the iPhone's Settings.
 
 **Spoken cues are silent.** Turn up the media volume. If headphones were
 disconnected, the app pauses the sound until you resume it.

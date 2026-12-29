@@ -167,7 +167,7 @@ proposes is part of how it is meant to be used.
 A gym lists its sections, machines (with their weight stacks and the exercises
 done on them), and dumbbell, plate and other racks. The app uses it to offer
 weights you can actually load and exercises you have the equipment for. Edit
-gyms under Settings (the person symbol on Home), or as files on the computer; see
+gyms under Settings (the gear on Home), or as files on the computer; see
 [gyms](docs/progress-publishing.md#gyms-both-ways).
 
 ### Your computer
