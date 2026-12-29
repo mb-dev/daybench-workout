@@ -1,0 +1,47 @@
+# Support
+
+For help with Daybench Workout, a bug or an idea, open a
+[GitHub issue](https://github.com/mb-dev/daybench-workout/issues). You need a
+free GitHub account. If you test through TestFlight, you can also use **Send
+Beta Feedback** in the TestFlight app.
+
+**Issues are public.** Do not post health details, training logs, pairing links
+or tokens, and check your screenshots for them.
+
+Please say:
+
+- what you did, what you expected and what happened,
+- your iPhone and iOS version, and your Watch and watchOS version if it matters,
+- the app version, shown in TestFlight or the App Store.
+
+## Common questions
+
+**Do I need a computer or an AI?** No. Pick the push, pull, legs starter program
+on the first screen and train.
+
+**How do I log a set?** Start today's workout from Home. Tap the check mark to
+log the target as shown, or tap the weight or reps to change them first.
+
+**The Watch shows no heart rate.** Start the workout on the iPhone; the Watch app
+opens by itself. Allow the Health request on both. If it still shows nothing, tap
+**Reconnect** on the Watch.
+
+**Spoken cues are silent.** Turn up the media volume. If headphones were
+disconnected, the app pauses the sound until you resume it.
+
+**How do I connect my computer or a coach?** See
+[Add your computer and a coach](README.md#add-your-computer-and-a-coach). To
+undo it: Progress, Export, **Disconnect**.
+
+**How do I delete my data?** See the
+[privacy policy](PRIVACY.md#how-long-data-is-kept-and-how-to-delete-it).
+
+## Old iCloud export
+
+Early test versions could copy your training to your own iCloud storage. That
+was removed, because Apple does not allow health information to be kept there.
+Your history in the app is not affected, and the app never read that copy back.
+If you made one, look for this app in the iPhone's Settings, under your name,
+iCloud, storage, and delete its data there.
+
+The app is for general fitness and is not medical advice.

@@ -382,15 +382,13 @@ struct TimingDetailView: View {
 }
 
 struct ExportDetailView: View {
-    let sessions: [WorkoutSession]
-    let cardioLogs: [CardioSessionLog]
-    let bodyWeightEntries: [BodyWeightEntry]
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 ScreenHeader(title: "Export")
-                CloudExportCard(sessions: sessions, cardioLogs: cardioLogs, bodyWeightEntries: bodyWeightEntries)
+                Card(.tile) {
+                    PublishToLaptopSection()
+                }
             }
             .padding()
         }

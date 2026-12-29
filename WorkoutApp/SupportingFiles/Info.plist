@@ -46,9 +46,11 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Workout uses the camera to scan the pairing code shown on your computer.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Workout reads heart rate during active workouts and body weight logged in Health to guide sessions and track progress. If you turn on “Send Apple Health to this laptop”, it also reads sleep, resting heart rate, heart rate variability, steps, exercise minutes, active energy, VO2 max and body weight, and sends daily totals and averages to your own computer at the address you entered.</string>
+	<string>Heart rate guides your workouts, body weight helps set targets and show progress, and runs and stair climbs, with their distance, energy and heart rate, fill in your cardio history. They stay on your devices unless you connect your own computer; then they are sent to it with your training log. Sleep, resting heart rate, heart rate variability, steps, exercise minutes, active energy, VO2 max and body weight are also read and sent to it as one summary a day, only if you turn on “Send Apple Health to this laptop”.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Workout starts and saves workouts using HealthKit, and saves body weight you log here to Health.</string>
+	<string>Saves the workouts you do, and the body weight you log here, to Apple Health.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Used only if you connect your own computer on this network, to send it your training log and get your programs from it.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

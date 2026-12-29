@@ -73,6 +73,8 @@ targetTemplates:
       - path: Services
       - path: AppSupport
       - path: Assets.xcassets
+      - path: SupportingFiles/PrivacyInfo.xcprivacy
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.WorkoutApp
@@ -89,10 +91,6 @@ targetTemplates:
       properties:
         com.apple.security.application-groups:
           - group.com.moshechen.workoutapp
-        com.apple.developer.icloud-container-identifiers:
-          - iCloud.com.moshechen.workoutapp.WorkoutApp
-        com.apple.developer.icloud-services:
-          - CloudKit
         com.apple.developer.healthkit: true
     dependencies:
       - package: WorkoutCore
@@ -146,6 +144,8 @@ targets:
       # The shared theme tokens (judgment/zone/day colors) — the widget
       # renders the same colors the app does, from the same file.
       - path: DesignSystem/Theme.swift
+      - path: SupportingFiles/PrivacyInfo.xcprivacy
+        buildPhase: resources
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
@@ -199,6 +199,8 @@ targets:
     # stack to build; `Watch/` is the whole app.
     sources:
       - path: Watch
+      - path: SupportingFiles/PrivacyInfo.xcprivacy
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.WorkoutApp.watchkitapp
@@ -277,7 +279,7 @@ targets:
         SWIFT_EMIT_LOC_STRINGS: YES
         # Tracker #42: a native, double-clickable, resizable Mac app —
         # no simulator, no Xcode. DesignWall ONLY (never WorkoutApp/
-        # WorkoutWidgets/WorkoutWatchApp) — it has no HealthKit/CloudKit/
+        # WorkoutWidgets/WorkoutWatchApp) — it has no HealthKit/
         # widget/watch entitlements to reconcile with Catalyst, unlike
         # the real app.
         SUPPORTS_MACCATALYST: YES

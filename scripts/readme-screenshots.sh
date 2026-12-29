@@ -11,7 +11,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 PROJECT_DIR="$ROOT_DIR/WorkoutApp"
-OUTPUT_DIR="$ROOT_DIR/docs/screenshots/readme"
+OUTPUT_DIR="${OUTPUT_DIR:-$ROOT_DIR/docs/screenshots/readme}"
+SCENES="${SCENES:-today session complete progress program gym coach}"
 LOCAL_SETTINGS_DIR="$SCRIPT_DIR"
 source "$LOCAL_SETTINGS_DIR/local-settings.sh"
 SIM_UDID="$(setting SIM_UDID)"
@@ -55,7 +56,7 @@ capture() {
     xcrun simctl launch --terminate-running-process "$SIM_UDID" "$BUNDLE_ID" >/dev/null
 }
 
-for scene in today session complete progress program gym coach; do
+for scene in $SCENES; do
   echo "==> Capturing $scene"
   # A fresh install for each picture: no state carries from one to the next.
   xcrun simctl uninstall "$SIM_UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
@@ -70,4 +71,4 @@ for scene in today session complete progress program gym coach; do
   xcrun simctl io "$SIM_UDID" screenshot "$OUTPUT_DIR/$scene.png" >/dev/null
 done
 
-echo "README screenshots written to $OUTPUT_DIR"
+echo "Screenshots written to $OUTPUT_DIR"

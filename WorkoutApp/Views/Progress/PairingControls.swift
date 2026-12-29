@@ -20,10 +20,15 @@ struct PairingControls: View {
                 Text("\(pairing.computer ?? "Your computer") no longer accepts it. Nothing on this phone is lost. Make a new link there and open it here.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                disconnectButton
             } else if let computer = pairing.computer {
-                Label("Paired with \(computer)", systemImage: "checkmark.circle.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.beat)
+                HStack {
+                    Label("Paired with \(computer)", systemImage: "checkmark.circle.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.beat)
+                    Spacer()
+                    disconnectButton
+                }
             } else {
                 Text("Not paired. On your computer, run pair.py, then scan or paste its link.")
                     .font(.caption)
@@ -74,6 +79,13 @@ struct PairingControls: View {
         }
         #endif
         .onDisappear { pairing.dismissFailure() }
+    }
+
+    private var disconnectButton: some View {
+        Button("Disconnect") { PhonePairing.disconnect() }
+            .font(.caption)
+            .foregroundStyle(Theme.dim)
+            .accessibilityIdentifier("pairing-disconnect")
     }
 
     private func pair(with text: String) {

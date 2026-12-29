@@ -23,9 +23,9 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Workout reads heart rate during active workouts to guide sessions.</string>
+	<string>Shows your heart rate, distance and energy during a workout you start on iPhone, and sends the heart rate to the iPhone app.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Workout saves completed workouts to HealthKit.</string>
+	<string>Saves the workout, with its distance and active energy, to Apple Health.</string>
 	<key>WKApplication</key>
 	<true/>
 	<key>WKBackgroundModes</key>

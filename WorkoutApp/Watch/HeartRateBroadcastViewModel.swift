@@ -84,6 +84,21 @@ final class HeartRateBroadcastViewModel {
         companion.activate()
     }
 
+    #if DEBUG
+    /// Made-up values for the App Store picture (scripts/store-screenshots.sh).
+    func showExample() {
+        state = .broadcasting
+        startedAt = .now
+        elapsedSeconds = 17 * 60 + 24
+        heartRateSession.currentHeartRate = 128
+        heartRateSession.currentHeartRateSampleDate = .now
+        sessionCard = WatchSessionCard(heading: "Round 2 of 3", lines: [
+            .init(id: "press", name: "Dumbbell Bench Press", target: "40 lbs × 9",
+                  scheme: "3 × 8–12 reps", last: "Last: 40 lbs × 8"),
+        ])
+    }
+    #endif
+
     func startFromPhone(activity: HeartRateActivity) {
         // A repeated HealthKit handoff is the reconnect path. If the old
         // mirrored workout is still alive locally, tear it down before opening

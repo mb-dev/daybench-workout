@@ -42,6 +42,14 @@ final class WatchAppDelegate: NSObject, WKApplicationDelegate {
 struct WorkoutWatchApp: App {
     @WKApplicationDelegateAdaptor(WatchAppDelegate.self) private var appDelegate
 
+    #if DEBUG
+    init() {
+        if ProcessInfo.processInfo.environment["WATCH_CAPTURE"] != nil {
+            HeartRateBroadcastViewModel.shared.showExample()
+        }
+    }
+    #endif
+
     var body: some Scene {
         WindowGroup {
             HeartRateBroadcastView()

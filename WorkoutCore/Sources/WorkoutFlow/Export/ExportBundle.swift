@@ -7,8 +7,6 @@ public struct ExportBundle: Equatable, Sendable {
     public var cardioLogs: [CardioLogExport]
     public var bodyWeights: [BodyWeightExport]
 
-    public var isEmpty: Bool { sessions.isEmpty && cardioLogs.isEmpty && bodyWeights.isEmpty }
-
     /// Reads the logbook. Only CLOSED sessions (`isComplete == true`) are
     /// exported: an in-flight session is still changing on every logged
     /// set, so publishing it would ship a half-written record that the next

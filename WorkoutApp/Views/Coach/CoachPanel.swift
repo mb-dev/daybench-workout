@@ -46,11 +46,16 @@ struct CoachPanel: View {
                 ScrollView {
                     LazyVStack(spacing: 12) {
                         if chat.messages.isEmpty {
-                            Text("Ask your coach about today, or ask for a change to it.")
-                                .font(.subheadline)
-                                .foregroundStyle(Theme.dim)
-                                .multilineTextAlignment(.center)
-                                .padding(.top, 40)
+                            VStack(spacing: 12) {
+                                Text("Ask your coach about today, or ask for a change to it.")
+                                    .font(.subheadline)
+                                Text("Messages go to your computer. The coach you connected there may send them, and your training log, to the AI service you chose. Its answers are not medical advice.")
+                                    .font(.footnote)
+                                PrivacyPolicyLink()
+                            }
+                            .foregroundStyle(Theme.dim)
+                            .multilineTextAlignment(.center)
+                            .padding(.top, 40)
                         }
                         ForEach(chat.messages) { message in
                             CoachExchange(message: message) {

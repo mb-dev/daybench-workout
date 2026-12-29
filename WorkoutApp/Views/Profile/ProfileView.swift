@@ -45,6 +45,11 @@ struct ProfileView: View {
                     ProfileDefinitionsCard()
                     GitHubConnectCard()
                     ProfileLinksCard(programStore: programStore, position: position)
+                    Text("For general fitness, not medical advice. Check with a doctor before you start, and stop if something hurts.")
+                        .sessionFont(11)
+                        .foregroundStyle(Theme.dim)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 4)
                 }
                 .padding(12)
             }
@@ -78,9 +83,7 @@ struct ProfileView: View {
                             Task { await HealthKitCardioImporter.shared.sync(modelContext: modelContext) }
                         }
                     }
-                Text("Cloud exports use the signed-in iCloud account's private database.")
-                    .sessionFont(10)
-                    .foregroundStyle(Theme.faint)
+                PrivacyPolicyLink()
             }
         }
     }

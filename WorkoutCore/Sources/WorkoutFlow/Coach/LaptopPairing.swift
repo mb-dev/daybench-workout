@@ -6,6 +6,7 @@ import Observation
 public protocol PairingSecrets: Sendable {
     func load() -> Data?
     func save(_ data: Data)
+    func delete()
 }
 
 /// The computer this phone is paired with (`scripts/progress/pair.py`). The
@@ -90,6 +91,14 @@ public final class LaptopPairing {
         default:
             return fail("That address is not a Workout server.")
         }
+    }
+
+    /// Drops the computer's address and this phone's token.
+    public func forget() {
+        secrets.delete()
+        paired = nil
+        needsPairing = false
+        progress = .idle
     }
 
     public func reject(_ reason: String) {

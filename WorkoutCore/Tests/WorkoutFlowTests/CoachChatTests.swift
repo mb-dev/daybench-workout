@@ -6,6 +6,7 @@ private final class Secrets: PairingSecrets, @unchecked Sendable {
     var data: Data?
     func load() -> Data? { data }
     func save(_ data: Data) { self.data = data }
+    func delete() { data = nil }
 }
 
 /// A stand-in for the computer: pairs, keeps messages, and answers when told.
@@ -161,6 +162,24 @@ private let context = CoachContext(date: "2026-12-28", dayName: "Priority")
         #expect(publisher.endpoint?.token == "token-workout.example.ts.net")
         publisher.baseURLString = "https://elsewhere.example"
         #expect(publisher.endpoint?.token == "typed")
+    }
+
+    @Test func disconnectingForgetsTheComputerAndItsToken() async {
+        let setup = Setup()
+        await setup.pair()
+        let chat = setup.chat()
+        await chat.refresh()
+        #expect(chat.isAvailable)
+
+        setup.pairing.forget()
+
+        #expect(setup.secrets.data == nil)
+        #expect(setup.pairing.computer == nil)
+        #expect(setup.pairing.token(for: "https://workout.example.ts.net") == nil)
+        #expect(!chat.isAvailable)
+        let asked = setup.computer.tokens.count
+        await chat.refresh()
+        #expect(setup.computer.tokens.count == asked)
     }
 
     @Test func aFailedPairingChangesNothingAndSaysWhy() async {

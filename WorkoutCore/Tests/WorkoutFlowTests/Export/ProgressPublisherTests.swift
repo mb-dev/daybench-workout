@@ -12,10 +12,13 @@ private actor FakeServer: ProgressTransport {
     func failRequest(_ number: Int) { failOnRequestNumbers.insert(number) }
     func answerStatus(_ status: Int, toRequest number: Int) { statusOverrides[number] = status }
     func echoMismatchedHash() { echoWrongHash = true }
+    private var onRequest: (@Sendable () async -> Void)?
+    func onRequest(_ action: @escaping @Sendable () async -> Void) { onRequest = action }
     func clearFailures() { failOnRequestNumbers = []; statusOverrides = [:] }
 
     func send(_ request: URLRequest) async throws -> ProgressResponse {
         requests.append(request)
+        await onRequest?()
         if failOnRequestNumbers.contains(requests.count) { throw URLError(.cannotConnectToHost) }
         let hash = echoWrongHash ? "0000" : (request.value(forHTTPHeaderField: "X-Content-SHA256") ?? "")
         let body = Data("{\"sha256\":\"\(hash)\"}".utf8)
@@ -106,6 +109,19 @@ final class ProgressPublisherTests: XCTestCase {
             "/v1/documents/sessions/s1", "/v1/documents/sessions/s2",
             "/v1/documents/sessions/s2", "/v1/documents/sessions/s3",
         ])
+    }
+
+    func testRemovingTheAddressStopsABatchUnderWay() async {
+        addSessions(["s1", "s2", "s3"])
+        let publisher = makePublisher()
+        await server.onRequest { await MainActor.run { publisher.baseURLString = "" } }
+
+        let result = await publisher.publishPending(context: context)
+
+        XCTAssertEqual(result.sent, 1)
+        XCTAssertNotNil(result.failure)
+        let count = await server.requests.count
+        XCTAssertEqual(count, 1)
     }
 
     func testNetworkFailureStopsTheBatchAndNextCallResumes() async {

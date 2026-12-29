@@ -117,7 +117,7 @@ minutes chart; "Rides" mini → ride history. Mobility card: each benchmark chip
 measurement's history; "next official measure" line → Program tab test-week entry. Showing-up
 card: each week dot → that day's `WorkoutDayDetailView`; skipped-exercises delta → skipped-work
 list; headline → 4-week adherence view. Admin pills: Body weight → entry+trend sheet · Timing →
-timing summary · Export → CloudKit export · All exercises → full list. Rule: the tab itself
+timing summary · Export → the owner's own computer · All exercises → full list. Rule: the tab itself
 renders zero charts — every chart is exactly one tap deep.
 
 **Program tab** (07, Concept C — CHOSEN): Position card → wave-timeline detail screen. This-week
@@ -224,7 +224,7 @@ calling it done — it's the same list `scripts/wall-review.sh`'s output should 
   and was the last configuration surface still on the old grammar.
 - **DesignWall runs as a native Mac app** (tracker #42). `SUPPORTS_MACCATALYST` is set on the
   `DesignWall` target only (`project.yml`) — never on `WorkoutApp`/`WorkoutWidgets`/
-  `WorkoutWatchApp`, which have HealthKit/CloudKit/widget/watch entitlements Catalyst has no
+  `WorkoutWatchApp`, which have HealthKit/widget/watch entitlements Catalyst has no
   reason to reconcile. The prior attempt fought `RootView.swift`: `DesignWall` shares the whole
   `Views` folder with the real app, `RootView` is the app's tab-hosting entry point (never used
   by `DesignWall`'s own entry, `DesignWallApp` → `DesignWallRootView`), and it pulled in

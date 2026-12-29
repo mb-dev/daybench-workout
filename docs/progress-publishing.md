@@ -90,7 +90,9 @@ A code lasts ten minutes. The server stores only hashes of codes and tokens, in
 `--state-dir` (`~/.config/workout-progress`), which may not be inside the data
 folder. Neither is logged. `pair.py --list` shows the paired phones and
 `pair.py --remove <id>` stops one at its next request: the app then says "Pair
-this phone again" and keeps everything on the phone.
+this phone again" and keeps everything on the phone. **Disconnect** (Progress, Export)
+stops it from the phone's side: the address, the token and the Apple Health
+switch are cleared, and what is on the phone stays.
 
 **Which routes need a token.** The coach routes always need a paired phone's,
 also on the computer itself. Every other route stays open, as before pairing

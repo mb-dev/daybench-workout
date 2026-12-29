@@ -14,6 +14,10 @@ private struct KeychainPairingSecrets: PairingSecrets {
     func save(_ data: Data) {
         KeychainStore.set(String(decoding: data, as: UTF8.self), for: Self.account)
     }
+
+    func delete() {
+        KeychainStore.delete(account: Self.account)
+    }
 }
 
 extension LaptopPairing {
@@ -30,6 +34,15 @@ extension CoachChat {
 enum PhonePairing {
     static func connect() {
         ProgressPublisher.shared.pairedToken = { LaptopPairing.shared.token(for: $0) }
+    }
+
+    /// Stops everything that goes to the paired computer: training, Apple
+    /// Health and the coach. What is on the phone stays.
+    static func disconnect() {
+        Task { await HealthDailyPublisher.shared.setEnabled(false) }
+        CoachChat.shared.pause()
+        ProgressPublisher.shared.baseURLString = ""
+        LaptopPairing.shared.forget()
     }
 
     @discardableResult

@@ -3,82 +3,11 @@ import SwiftUI
 import WorkoutCore
 import WorkoutFlow
 
-// MARK: - Cloud export
-
-struct CloudExportCard: View {
-    let sessions: [WorkoutSession]
-    let cardioLogs: [CardioSessionLog]
-    let bodyWeightEntries: [BodyWeightEntry]
-    @Environment(\.modelContext) private var modelContext
-    @StateObject private var exporter = CloudKitWorkoutExporter()
-    @State private var isExporting = false
-    @State private var statusText: String?
-
-    private var exportableSessions: [WorkoutSession] {
-        sessions.filter(\.isComplete)
-    }
-
-    private var hasExportableData: Bool {
-        !exportableSessions.isEmpty || !cardioLogs.filter({ $0.session == nil }).isEmpty || !bodyWeightEntries.isEmpty
-    }
-
-    var body: some View {
-        Card(.tile) {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    CardHeader(
-                        title: "iCloud Export",
-                        subtitle: "\(exportableSessions.count) sessions · \(cardioLogs.filter { $0.session == nil }.count) standalone cardio · \(bodyWeightEntries.count) body weights"
-                    )
-                    Spacer()
-                    Button {
-                        export()
-                    } label: {
-                        if isExporting {
-                            SwiftUI.ProgressView()
-                        } else {
-                            Label("Export", systemImage: "icloud.and.arrow.up")
-                                .foregroundStyle(Theme.frame)
-                        }
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.ink)
-                    .disabled(isExporting || !hasExportableData)
-                }
-
-                if let statusText {
-                    Text(statusText)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-
-                Divider()
-
-                PublishToLaptopSection()
-            }
-        }
-    }
-
-    private func export() {
-        isExporting = true
-        statusText = nil
-        Task {
-            do {
-                let result = try await exporter.export(context: modelContext)
-                statusText = "Exported \(result.exportedSessions) sessions, \(result.exportedCardioLogs) standalone cardio logs, and \(result.exportedBodyWeights) body weights at \(result.exportedAt.formatted(date: .abbreviated, time: .shortened))."
-            } catch {
-                statusText = error.localizedDescription
-            }
-            isExporting = false
-        }
-    }
-}
-
 // MARK: - Publish to laptop
 
 /// Settings and manual trigger for `ProgressPublisher`. Publishing is off
 /// until a URL is typed; sessions also publish on their own when they end.
-private struct PublishToLaptopSection: View {
+struct PublishToLaptopSection: View {
     @Environment(\.modelContext) private var modelContext
     @State private var url: String
     @State private var token: String
@@ -104,7 +33,7 @@ private struct PublishToLaptopSection: View {
         VStack(alignment: .leading, spacing: 10) {
             CardHeader(
                 title: "Publish to laptop",
-                subtitle: "Sends logged sessions to your computer over Tailscale."
+                subtitle: "Sends finished workouts, cardio, heart rate during them and body weight to your own computer."
             )
             PairingControls()
             field(TextField("http://100.x.y.z:8787", text: $url).keyboardType(.URL))
@@ -147,6 +76,8 @@ private struct PublishToLaptopSection: View {
             Text(healthStatusLine)
                 .font(.caption)
                 .foregroundStyle(.secondary)
+
+            PrivacyPolicyLink()
         }
         .onChange(of: LaptopPairing.shared.server) {
             url = publisher.baseURLString

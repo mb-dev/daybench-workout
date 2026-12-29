@@ -210,6 +210,11 @@ public final class ProgressPublisher {
                 result.unchanged += 1
                 continue
             }
+            // Turned off or pointed elsewhere while this was sending.
+            guard case .valid(base) = resolvedBase() else {
+                result.failure = "the address changed"
+                break
+            }
             let id = document.id.addingPercentEncoding(
                 withAllowedCharacters: .urlPathAllowed.subtracting(CharacterSet(charactersIn: "/"))
             ) ?? document.id

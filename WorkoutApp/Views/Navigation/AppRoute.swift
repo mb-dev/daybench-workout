@@ -267,7 +267,7 @@ private struct RouteDestinationView: View {
             TimingDetailView(sessions: workoutSessions)
 
         case .exportDetail:
-            ExportDetailView(sessions: workoutSessions, cardioLogs: cardioLogs, bodyWeightEntries: bodyWeightEntries)
+            ExportDetailView()
 
         case .allExercisesDetail:
             AllExercisesDetailView(loggedSets: loggedSets, bodyWeightEntries: bodyWeightEntries)

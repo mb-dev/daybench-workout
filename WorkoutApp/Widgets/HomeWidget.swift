@@ -142,7 +142,7 @@ struct HomeWidgetPlaceholderView: View {
         VStack(spacing: 6) {
             Image(systemName: "figure.strengthtraining.traditional")
                 .font(.title2)
-            Text("Open WorkoutApp")
+            Text("Open Workout")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

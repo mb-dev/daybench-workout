@@ -73,7 +73,7 @@ public enum BodyWeightHealthSyncEngine {
 /// The ONE nearest-entry-for-date convention: the latest entry on or
 /// before `date`, else the earliest entry at all. Every place a
 /// bodyweight is resolved for a historical date (relative-strength
-/// scoring, progress charts, the CloudKit export) reads through this —
+/// scoring, progress charts, the published documents) reads through this —
 /// previously three private copies.
 public struct BodyWeightLookup {
     private let sortedEntries: [BodyWeightEntry]

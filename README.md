@@ -204,8 +204,8 @@ cues. The phone holds the history.
 
 ## On your own phone
 
-This takes a paid Apple Developer account, because the app uses iCloud, App
-Group and HealthKit capabilities. You need iOS 18 and, for the Watch app,
+This takes a paid Apple Developer account, because the app uses App Group
+and HealthKit capabilities. You need iOS 18 and, for the Watch app,
 watchOS 11.
 
 1. Replace `com.moshechen.workoutapp` with an identifier of your own everywhere
@@ -238,7 +238,12 @@ python3 scripts/progress/test_coach.py
 python3 scripts/tests/test_workout_program_skill.py
 scripts/lint.sh                            # needs SwiftLint
 SIM_UDID=<simulator id> scripts/readme-screenshots.sh   # the pictures above
+SIM_UDID=<simulator id> scripts/store-screenshots.sh    # App Store pictures
 ```
+
+## Privacy and support
+
+[What the app keeps and sends](PRIVACY.md), and [where to get help](SUPPORT.md).
 
 ## Licence
 

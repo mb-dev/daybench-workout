@@ -117,7 +117,7 @@ Unchanged: "Session Complete", exercise/set count + duration, a completion-detai
 **Source:** `Views/Progress/*.swift`
 **Purpose:** charts/history over everything logged — entirely `@Query`-driven, no program/schedule awareness.
 
-Sections (each a `ProgressSection`): **Strength** (pattern e1RM chart, body-weight entry + trend, pattern volume balance, loaded-duration chart, per-pattern breakdown), **Cardio** (conditioning minutes, aerobic-base chart, ride chart), **Mobility** (weekly sets chart, per-exercise breakdown), **Sessions & Data** (workout timing summary, CloudKit export card, full exercise list). Every chart degrades to an explanatory empty state when there's no data yet (e.g. "Log a loaded lift, or add body weight for chin-up/dip scoring."). Screenshots: `screenshots/progress/default-strength.png`, `screenshots/progress/mobility-and-sessions.png`.
+Sections (each a `ProgressSection`): **Strength** (pattern e1RM chart, body-weight entry + trend, pattern volume balance, loaded-duration chart, per-pattern breakdown), **Cardio** (conditioning minutes, aerobic-base chart, ride chart), **Mobility** (weekly sets chart, per-exercise breakdown), **Sessions & Data** (workout timing summary, export to the owner's computer, full exercise list). Every chart degrades to an explanatory empty state when there's no data yet (e.g. "Log a loaded lift, or add body weight for chin-up/dip scoring."). Screenshots: `screenshots/progress/default-strength.png`, `screenshots/progress/mobility-and-sessions.png`.
 
 Tapping an exercise in the list pushes `ExerciseHistoryView` — the same detail screen `ExerciseSlotCard`'s info button and `WorkoutDetailView`'s rows use, so exercise history has exactly one implementation regardless of entry point.
 
