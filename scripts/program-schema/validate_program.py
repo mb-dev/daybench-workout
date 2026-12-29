@@ -3,10 +3,12 @@
 
     python3 validate_program.py PROGRAM.json [--schema program.schema.json]
                                              [--expect-id PROGRAM_ID]
+                                             [--pack PACK.json]...
 
 Two passes, standard library only:
 1. `program.schema.json` (JSON Schema): structure, value lists, and that
    every exercise id is one the app knows.
+   `--pack` adds the exercises of a private pack to those.
 2. Cross-references a schema cannot express: day and slot ids that must
    exist or be unique, pools that must contain their variants, rep ranges
    that must run low to high.
@@ -17,6 +19,7 @@ purpose: an unknown key is an error here, where the app would silently
 ignore it (and the typo with it).
 """
 import argparse
+import copy
 import datetime
 import json
 import re
@@ -216,6 +219,18 @@ def validate(program, schema, expect_id=None):
     return errors
 
 
+def with_packs(schema, packs):
+    """`schema`, also knowing the exercises of these pack files."""
+    schema = copy.deepcopy(schema)
+    for pack in packs:
+        for exercise in pack.get("exercises") or []:
+            schema["$defs"]["exerciseId"]["enum"].append(exercise["id"])
+            # Only what runs on its own clock may be a fixed item.
+            if exercise.get("durationSeconds") or exercise.get("tempo"):
+                schema["$defs"]["fixedExerciseId"]["enum"].append(exercise["id"])
+    return schema
+
+
 def summary(program):
     names = {day["id"]: day["name"] for day in program["days"]}
     lines = [f"ACCEPTED: {program['id']} · {program['name']}", "", "Week"]
@@ -251,13 +266,15 @@ def main():
     parser.add_argument("program", type=Path)
     parser.add_argument("--schema", type=Path, default=Path(__file__).resolve().parent / "program.schema.json")
     parser.add_argument("--expect-id")
+    parser.add_argument("--pack", type=Path, action="append", default=[], help="a private exercise pack; repeat for more")
     args = parser.parse_args()
     try:
         program = json.loads(args.program.read_text())
     except (OSError, ValueError) as error:
         print(f"REFUSED: {args.program.name} is not readable JSON: {error}", file=sys.stderr)
         return 1
-    errors = validate(program, json.loads(args.schema.read_text()), args.expect_id)
+    schema = with_packs(json.loads(args.schema.read_text()), [json.loads(path.read_text()) for path in args.pack])
+    errors = validate(program, schema, args.expect_id)
     if errors:
         print(f"REFUSED: {len(errors)} problem(s) in {args.program.name}", file=sys.stderr)
         for error in errors:

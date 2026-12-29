@@ -28,6 +28,25 @@ final class GymTests: XCTestCase {
         XCTAssertFalse(gym.canDo(move("other", [.cable])))
     }
 
+    func testAMoveThatListsBothHandWeightsTakesEither() {
+        let goblet = move("goblet", [.dumbbell, .kettlebell])
+        let bells = Gym(id: "k", name: "K", racks: [WeightRack(id: "kb", name: "K", kind: .kettlebell, sizes: [35, 18])])
+        XCTAssertTrue(hotel.canDo(goblet))
+        XCTAssertTrue(bells.canDo(goblet))
+        XCTAssertFalse(Gym(id: "none", name: "None", equipment: [.barbell]).canDo(goblet))
+        XCTAssertFalse(hotel.canDo(move("step-up", [.dumbbell, .kettlebell, .bench])))
+
+        func options(_ gym: Gym) -> [Double]? {
+            gym.loadOptions(for: goblet, fieldID: LoggedSetField.totalLoadID, unit: .lbs)
+        }
+        XCTAssertEqual(options(hotel), [10, 20, 30])
+        XCTAssertEqual(options(bells), [18, 35])
+        XCTAssertNil(options(.standard))
+        var both = hotel
+        both.racks += bells.racks
+        XCTAssertEqual(options(both), [10, 18, 20, 30, 35])
+    }
+
     func testWithNoGymEverythingIsPossible() {
         XCTAssertTrue(Gym.standard.canDo(move("anything", Equipment.allCases)))
         XCTAssertTrue(Gym.standard.isStandard)

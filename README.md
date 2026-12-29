@@ -92,6 +92,40 @@ xcrun simctl openurl booted '<the link it printed>'
 Tap **Open Workout** on the page, then **Open**. Sessions you finish now appear as files in
 `/tmp/workout-demo`, and with a coach a speech bubble appears on Home.
 
+## Have your AI write your program
+
+[`skills/workout-program`](skills/workout-program/SKILL.md) is a skill for your
+own AI agent. You say what you want in plain words ("three days, 40 minutes,
+dumbbells and a bench"); it asks a few questions, writes the program, shows you
+the week, and publishes it to your phone once you agree. It also sets up the
+server on your Mac and pairs the phone, telling you what it will change and how to
+undo it, and later handles a hotel week, a swapped exercise or an extra day.
+Your files and your training stay on your own computer.
+
+Clone the repository, then link the skill where your agent looks for it:
+
+```bash
+git clone https://github.com/mb-dev/daybench-workout.git ~/daybench-workout
+
+# Claude Code
+mkdir -p ~/.claude/skills
+ln -s ~/daybench-workout/skills/workout-program ~/.claude/skills/workout-program
+
+# Codex
+mkdir -p ~/.agents/skills
+ln -s ~/daybench-workout/skills/workout-program ~/.agents/skills/workout-program
+```
+
+[Orca](https://orca.dev) runs those agents, so it needs the link for the one you
+use there and nothing else; its Skills page lists it. Start a new chat and ask for a training program, or name
+the skill: `/workout-program` in Claude Code, `$workout-program` in Codex. `git
+pull` in the clone updates it; deleting the link removes it. Where each agent
+looks: [Claude Code](https://code.claude.com/docs/en/skills),
+[Codex](https://developers.openai.com/codex/skills),
+[Orca](https://orca.dev/docs/cli/skills).
+
+A phone needs the app first: see [On your own phone](#on-your-own-phone).
+
 ## How it works
 
 ### Programs are files
@@ -193,6 +227,7 @@ watchOS 11.
 | [`WorkoutApp/`](WorkoutApp) | iPhone app, Watch app, widgets and the Design Wall |
 | [`scripts/`](scripts) | Server, deploy, release, lint and simulator tools |
 | [`integrations/`](integrations) | Coach chat commands |
+| [`skills/`](skills) | Skill for an AI agent that writes and publishes a program |
 | [`android/`](android) | Partial Android port; it lags behind the iPhone app |
 | [`docs/`](docs) | [Phone and computer protocol](docs/progress-publishing.md), [design decisions](docs/design-decisions.md) and other notes |
 
@@ -200,6 +235,7 @@ watchOS 11.
 cd WorkoutCore && swift test               # core and session tests
 python3 scripts/progress/test_server.py    # server tests
 python3 scripts/progress/test_coach.py
+python3 scripts/tests/test_workout_program_skill.py
 scripts/lint.sh                            # needs SwiftLint
 SIM_UDID=<simulator id> scripts/readme-screenshots.sh   # the pictures above
 ```

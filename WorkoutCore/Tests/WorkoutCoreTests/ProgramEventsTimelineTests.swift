@@ -32,6 +32,19 @@ final class ProgramEventsTimelineTests: XCTestCase {
         XCTAssertEqual(deloads.count, 1, "week 6 deloads; week 12 renders as test, not test+deload")
     }
 
+    func testAProgramWithItsOwnCycleGetsNoOneElsesTestWeek() {
+        let anchor = date(year: 2026, month: 1, day: 5)
+        func events(_ structure: PeriodizationStructure) -> [ProgramTimelineEvent] {
+            ProgramEventsTimeline.upcomingEvents(
+                from: anchor, anchorDate: anchor, structure: structure, horizonWeeks: 16, calendar: utcCalendar
+            ).filter { if case .rotation = $0.kind { return false }; return true }
+        }
+        XCTAssertTrue(events(PeriodizationStructure(weeksPerWave: 4, wavesPerCycle: 1)).isEmpty)
+        XCTAssertEqual(
+            events(PeriodizationStructure(weeksPerWave: 4, wavesPerCycle: 1, deloadWeeks: [4])).map(\.date).count, 4
+        )
+    }
+
     func testRotationEventDiffMatchesWhatResolveActuallyServesForBothWaves() throws {
         let anchor = date(year: 2026, month: 1, day: 5) // Monday, wave 1 week 1
         let events = ProgramEventsTimeline.upcomingEvents(from: anchor, anchorDate: anchor, horizonWeeks: 12, calendar: utcCalendar)

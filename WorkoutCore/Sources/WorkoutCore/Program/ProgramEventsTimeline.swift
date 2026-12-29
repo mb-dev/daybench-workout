@@ -72,11 +72,12 @@ public enum ProgramEventsTimeline {
     public static func upcomingEvents(
         from referenceDate: Date,
         anchorDate: Date,
+        structure: PeriodizationStructure = .classic,
         horizonWeeks: Int = 12,
         calendar: Calendar = .mondayFirst,
         rotationOffsets: [String: Int] = [:]
     ) -> [ProgramTimelineEvent] {
-        let clock = ProgramClock(anchorDate: anchorDate)
+        let clock = ProgramClock(anchorDate: anchorDate, structure: structure)
 
         // Walk the same Monday-start calendar week grid as
         // `ProgramClock.position`, so visible program position and

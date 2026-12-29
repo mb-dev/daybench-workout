@@ -318,6 +318,17 @@ program (`WeekPlan` in `WorkoutCore`). It can carry:
   of its own, and never treats it as history (planner rule 24). A session
   that used one records the target's `source` as `coach`.
 
+A whole file, `week-plans/2026-03-02.json` (`weekStart` is that week's Monday):
+
+```json
+{"kind": "week-plan", "schemaVersion": 1, "programID": "my-program", "weekStart": "2026-03-02",
+ "note": "First week: keep it easy.",
+ "daysOff": {"2026-03-06": "Travelling"},
+ "days": {"upper": {"note": "Warm up for five minutes.",
+                    "slots": {"press": {"load": {"field": "total", "value": 25, "unit": "lbs"}},
+                              "row": {"note": "Pick a weight you could lift three more times."}}}}}
+```
+
 The phone fetches the list in the same check as definitions (launch,
 foreground, after each publish) and installs each plan through
 `WeekPlanStore.install`. A plan for a program that is not installed, a slot
@@ -337,6 +348,13 @@ cd WorkoutCore && swift run --build-path /tmp/wk-main-build validate-program --w
 `validate-program` reads the athlete's programs, packs, gyms and athlete file
 from `--log <data folder>`, or `~/workout-progress` when that has
 `definitions/`.
+
+`validate-program --data-folder <folder>` checks everything in such a folder
+together, and refuses what a phone would drop or show without saying so: a start
+date that is no date, a program or gym that is not there, equipment the app does
+not know, a lift the gym cannot do or a suggested load it cannot make.
+`validate-program --exercises [<gym.json>]` lists the exercises there are, or only
+those possible at that gym.
 
 ## Coach workouts (laptop to phone)
 

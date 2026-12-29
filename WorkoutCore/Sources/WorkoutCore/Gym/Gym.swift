@@ -107,10 +107,17 @@ public struct Gym: Codable, Equatable, Sendable, Identifiable {
         machines.filter { $0.exerciseIds.contains(exerciseID) }
     }
 
+    /// A move that lists both a dumbbell and a kettlebell takes either.
+    private static let handWeights: Set<Equipment> = [.dumbbell, .kettlebell]
+
     /// A machine that serves the move is enough; otherwise everything the
     /// move needs has to be here.
     public func canDo(_ exercise: Exercise) -> Bool {
-        !machines(forExerciseID: exercise.id).isEmpty || exercise.equipment.isSubset(ofInventory: available)
+        if !machines(forExerciseID: exercise.id).isEmpty { return true }
+        let needs = Set(exercise.equipment)
+        guard Self.handWeights.isSubset(of: needs) else { return needs.isSubset(of: available) }
+        return needs.subtracting(Self.handWeights).isSubset(of: available)
+            && !available.isDisjoint(with: Self.handWeights)
     }
 
     // MARK: - Which weights
@@ -149,6 +156,12 @@ public struct Gym: Codable, Equatable, Sendable, Identifiable {
                 return converted(fixed.sizes, to: unit)
             }
             return barInventory(for: exercise.id, unit: unit)?.loadOptions
+        }
+        if Self.handWeights.isSubset(of: Set(exercise.equipment)),
+           !exercise.equipment.contains(where: [.cable, .keiser, .machine].contains) {
+            let sizes = [rack(.dumbbell, for: exercise.id), rack(.kettlebell, for: exercise.id)]
+                .flatMap { $0?.sizes ?? [] }
+            return sizes.isEmpty ? nil : converted(sizes, to: unit)
         }
         let others: Set<Equipment> = [.kettlebell, .cable, .keiser, .machine]
         if exercise.equipment.contains(.dumbbell), !exercise.equipment.contains(where: others.contains) {

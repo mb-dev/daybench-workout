@@ -22,6 +22,7 @@ struct ChangesAheadCard: View {
         ProgramEventsTimeline.upcomingEvents(
             from: referenceDate,
             anchorDate: ProgramLibrary.anchorDate(store: programStore),
+            structure: ProgramLibrary.periodization(store: programStore),
             horizonWeeks: 16,
             rotationOffsets: programStore.rotationOffsets
         )

@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from validate_program import validate
+from validate_program import validate, with_packs
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -44,6 +44,14 @@ class ProgramSchemaTests(unittest.TestCase):
         base = json.loads((HERE / "sample-program.json").read_text())
         self.assertEqual(validate(base, SCHEMA, expect_id="sample-five-day"), [])
         self.assertTrue(validate(dict(base, id="sample-renamed"), SCHEMA, expect_id="sample-five-day"))
+
+    def test_a_private_pack_adds_its_exercises(self):
+        program = json.loads((HERE / "sample-program.json").read_text())
+        text = json.dumps(program).replace('"lat-pulldown"', '"my-band-row"').replace('"bb-easy-walk"', '"my-swim"')
+        pack = {"exercises": [{"id": "my-band-row"}, {"id": "my-swim", "durationSeconds": 1200}]}
+        self.assertTrue(validate(json.loads(text), SCHEMA))
+        self.assertEqual(validate(json.loads(text), with_packs(SCHEMA, [pack])), [])
+        self.assertTrue(validate(program, SCHEMA) == [], "the shared schema is not changed")
 
     def test_the_committed_schema_is_the_template_with_values_filled_in(self):
         template = json.loads((HERE / "schema.template.json").read_text())

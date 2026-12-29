@@ -6,6 +6,8 @@ import WorkoutCore
 // built-in content and the whole set goes through `ContentImporter`.
 //
 //     swift run validate-program [--expect-id <program-id>] <file.json>...
+//     swift run validate-program --data-folder <folder>
+//     swift run validate-program --exercises [<gym.json>] [--log <folder>]
 //     swift run validate-program --week-plan <file.json> [--log <folder>]
 //     swift run validate-program --workout <file.json> [--log <folder>] [--program <id>]
 //
@@ -44,8 +46,41 @@ if paths == ["--vocabulary"] {
     print(String(decoding: data, as: UTF8.self))
     exit(0)
 }
+if paths.first == "--data-folder" {
+    // Everything one athlete's phone would be offered, checked together.
+    guard paths.count == 2 else { fail("usage: swift run validate-program --data-folder <folder>") }
+    let folder = URL(fileURLWithPath: (paths[1] as NSString).expandingTildeInPath)
+    let check = TrainingFolderCheck(folder: folder)
+    guard check.problems.isEmpty else { fail(check.problems.joined(separator: "\nREFUSED: ")) }
+    print("ACCEPTED: everything in \(folder.path)")
+    let printer = ProgramPrinter(exercises: check.exercisesByID)
+    for (file, definition, start) in check.programs {
+        print("\nFrom \(start)")
+        printer.show(file, as: definition)
+    }
+    exit(0)
+}
 let dataFolder = DataFolder.open(logPath)
 dataFolder?.activate()
+if paths.first == "--exercises" {
+    // What a program can be built from, with a gym only what can be done there.
+    guard paths.count <= 2 else { fail("usage: swift run validate-program --exercises [<gym.json>]") }
+    var gym = Gym.standard
+    if paths.count == 2 {
+        do {
+            gym = try JSONDecoder().decode(Gym.self, from: Data(contentsOf: URL(fileURLWithPath: paths[1])))
+        } catch {
+            fail("\(paths[1]) is not a readable gym: \(error)")
+        }
+    }
+    let possible = ContentRegistry.shared.snapshot.exercises.filter(gym.canDo)
+    for exercise in possible.sorted(by: { ($0.pattern, $0.id) < ($1.pattern, $1.id) }) {
+        let clock = exercise.durationSeconds.map { "runs \($0 / 60) min" } ?? exercise.effortUnit.rawValue
+        let loads = exercise.load.map { LoadFieldDTO(input: $0).field }.joined(separator: ", ")
+        print("\(exercise.pattern) | \(exercise.id) | \(exercise.name) | \(clock) | \(loads.isEmpty ? "no load" : loads)")
+    }
+    exit(0)
+}
 if paths.first == "--week-plan" {
     // A week plan (coach notes, days off, slot picks) checked the way the
     // phone checks it on install.
@@ -121,61 +156,10 @@ if let expectedID, !givenPrograms.contains(where: { $0.id == expectedID }) {
         + "The id ties the program to logged history and must not change.")
 }
 
-let exercises = set.exercisesByID
-func name(_ variant: ProgramVariantDTO) -> String {
-    let base = exercises[variant.exerciseId]?.name ?? variant.exerciseId
-    return variant.grip.map { "\(base) (\($0))" } ?? base
-}
-func schemeText(_ scheme: SchemeDTO) -> String {
-    if let sets = scheme.sets { return sets.map(\.reps).joined(separator: " / ") }
-    return scheme.rounds.map { "\($0) x \(scheme.reps)" } ?? scheme.reps
-}
-func describe(_ item: DayItemDTO, indent: String) {
-    if let count = item.count, let inner = item.items {
-        print("\(indent)\(count) rounds:")
-        inner.forEach { describe($0, indent: indent + "  ") }
-        for between in item.betweenRounds ?? [] { describe(between, indent: indent + "  between: ") }
-        return
-    }
-    if let exerciseID = item.exerciseId {
-        let seconds = item.seconds.map { " · \($0)s" } ?? ""
-        print("\(indent)\(exercises[exerciseID]?.name ?? exerciseID)\(seconds)")
-        return
-    }
-    if let variants = item.variants {
-        let label = item.role ?? item.id ?? "slot"
-        print("\(indent)\(label): \(variants.map(name).joined(separator: " → "))")
-        if let byWave = item.schemeByWave, !byWave.isEmpty {
-            let waves = byWave.keys.compactMap(Int.init).sorted()
-                .map { "w\($0) \(schemeText(byWave[String($0)]!))" }
-            print("\(indent)  \(waves.joined(separator: ", "))")
-        } else if let scheme = item.scheme {
-            print("\(indent)  \(schemeText(scheme))")
-        }
-        return
-    }
-    if let seconds = item.seconds {
-        print("\(indent)\(item.type ?? "rest") · \(seconds)s")
-    }
-}
-
-let weekdays = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
+let printer = ProgramPrinter(exercises: set.exercisesByID)
 for file in givenPrograms {
     guard let program = set.programs.first(where: { $0.id == file.id }) else { continue }
-    print("ACCEPTED: \(program.id) version \(program.version) · \(program.name)")
-    let structure = program.periodization
-    print("\nWeek")
-    for (index, weekday) in weekdays.enumerated() {
-        let dayNames = (program.weekdayDayIDs[index + 1] ?? [])
-            .map { program.day(id: $0)?.name ?? $0 }
-        print("  \(weekday.capitalized): \(dayNames.isEmpty ? "—" : dayNames.joined(separator: " / "))")
-    }
-    let deload = structure.deloadWeeks.isEmpty ? "none" : structure.deloadWeeks.map(String.init).joined(separator: ", ")
-    print("\nCycle: \(structure.wavesPerCycle) waves of \(structure.weeksPerWave) week(s); deload weeks: \(deload)")
-    for day in file.days {
-        print("\n\(day.name) [\(day.id), \(day.category)]")
-        (day.items ?? []).forEach { describe($0, indent: "  ") }
-    }
+    printer.show(file, as: program)
 }
 if givenPrograms.isEmpty {
     print("ACCEPTED: \(files.map(\.name).joined(separator: ", ")) (\(set.exercises.count) exercises in the full set)")
