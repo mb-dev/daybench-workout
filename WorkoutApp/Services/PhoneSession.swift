@@ -34,12 +34,16 @@ final class PhoneSession {
         engine.onSessionStarted = { [engine, watch] in
             WorkoutNotificationCoordinator.shared.prepareForWorkoutAlerts()
             watch.launchWatchApp(for: engine.plan, sessionID: engine.state?.sessionRowID)
+            #if !targetEnvironment(macCatalyst)
             LiveActivityCoordinator.shared.sessionStarted(viewModel: engine)
+            #endif
         }
         engine.onSessionEnded = { [watch, weak self] in
             WorkoutNotificationCoordinator.shared.cancel()
             watch.sendStopSignal()
+            #if !targetEnvironment(macCatalyst)
             LiveActivityCoordinator.shared.sessionEnded()
+            #endif
             // Runs after this synchronous end path, so the session is closed.
             // Sending is best effort: it never blocks or fails the workout.
             Task {
@@ -96,10 +100,7 @@ final class PhoneSession {
             watch.expectWatchWorkout()
             return .running(engine.plan)
         }
-        if engine.phase == .notStarted, engine.checkForResumeOffer() != nil, engine.restoreActiveSessionIfNeeded() {
-            watch.launchWatchApp(for: engine.plan, sessionID: engine.state?.sessionRowID, startsItself: true)
-            return .running(engine.plan)
-        }
+        if resumeCutOffWorkout(watchStartsItself: true) { return .running(engine.plan) }
         let reading = TodayReading(sessions: sessions(context), engine: engine)
         guard reading.isWorkoutOpen, let plan = reading.start else {
             showToday()
@@ -109,5 +110,21 @@ final class PhoneSession {
         defer { watch.nextWorkoutStartsOnWatch = false }
         guard engine.start(plan: plan) else { return .refused("The workout did not start. Start it on your iPhone.") }
         return .running(engine.plan)
+    }
+
+    /// "Reconnect" on the Watch after the iPhone closed the app.
+    func resumeForWatch(context: ModelContext) {
+        connect(context: context)
+        resumeCutOffWorkout(watchStartsItself: false)
+    }
+
+    @discardableResult
+    private func resumeCutOffWorkout(watchStartsItself: Bool) -> Bool {
+        guard engine.phase == .notStarted, engine.checkForResumeOffer() != nil,
+              engine.restoreActiveSessionIfNeeded() else { return false }
+        watch.launchWatchApp(
+            for: engine.plan, sessionID: engine.state?.sessionRowID, startsItself: watchStartsItself
+        )
+        return true
     }
 }

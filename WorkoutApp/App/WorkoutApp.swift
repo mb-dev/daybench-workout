@@ -42,6 +42,9 @@ struct WorkoutApp: App {
                 HeartRateMirroringCoordinator.shared.onStartRequest = {
                     PhoneSession.shared.startForWatch(context: container.mainContext)
                 }
+                HeartRateMirroringCoordinator.shared.onResumeRequest = {
+                    PhoneSession.shared.resumeForWatch(context: container.mainContext)
+                }
             }
             HeartRateMirroringCoordinator.shared.configureMirroringHandler()
         }

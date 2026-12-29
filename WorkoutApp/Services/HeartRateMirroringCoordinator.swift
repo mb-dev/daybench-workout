@@ -106,6 +106,8 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
     var nextWorkoutStartsOnWatch = false
     /// "Start" on the Watch. Set at launch, also when no screen is up.
     var onStartRequest: (@MainActor () -> WatchStartAnswer)?
+    /// "Reconnect" on the Watch, when no workout runs in this process.
+    var onResumeRequest: (@MainActor () -> Void)?
 
     private override init() {
         super.init()
@@ -651,6 +653,12 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
 
     private func receiveCompanionMessage(_ message: WatchCompanionMessage) {
         if message.kind == .reconnectRequest {
+            // The iPhone closed the app during the workout: the Watch woke
+            // it, so the workout goes on first.
+            if heartbeatTask == nil, Date.now.timeIntervalSince(message.timestamp) < 15 {
+                onResumeRequest?()
+                return
+            }
             guard heartbeatTask != nil,
                   Date.now.timeIntervalSince(message.timestamp) < 15,
                   message.sessionID == nil || message.sessionID == phoneSessionID,

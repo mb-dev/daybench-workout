@@ -143,12 +143,9 @@ public class HeartRateSession: NSObject {
 
     public func sendRemoteMessage(_ message: HeartRateReading) {
         guard let data = HeartRateReadingCodec.encode(message), let session else { return }
-        session.sendToRemoteWorkoutSession(data: data) { [weak self] success, error in
-            guard !success, let error else { return }
-            Task { @MainActor in
-                self?.errorMessage = error.localizedDescription
-            }
-        }
+        // One reading that does not arrive is no news: the next one follows,
+        // and a phone that stays silent shows as "Waiting for iPhone".
+        session.sendToRemoteWorkoutSession(data: data) { _, _ in }
     }
 
     public func end() async -> HKWorkout? {
