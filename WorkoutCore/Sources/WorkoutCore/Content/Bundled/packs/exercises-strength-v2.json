@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "exercise-pack",
+  "id": "exercises-strength-v2",
+  "exercises": [
+    {
+      "id": "supported-dumbbell-split-squat",
+      "name": "Supported Dumbbell Split Squat",
+      "category": "strength",
+      "pattern": "Single-Leg Squat",
+      "equipment": [
+        "dumbbell",
+        "rack"
+      ],
+      "progressionType": "load",
+      "load": [
+        {
+          "field": "total"
+        }
+      ],
+      "cue": "Use the free hand for balance; complete both sides.",
+      "demoUrl": "https://www.youtube.com/watch?v=cFJvAo9mEr4",
+      "howTo": "Stand in a split stance with both feet on the floor. Hold one dumbbell at your side and lightly hold the rack with the free hand for balance. Bend both knees and lower under control through a comfortable range, then drive through the front foot to stand. Complete both sides each set. Log the single dumbbell weight and reps per side; use the weaker side to judge progression.",
+      "authorNote": "Supported accessory; separate from the heavier unsupported split squat.",
+      "evidence": {
+        "usefulness": 4,
+        "functionalArea": "Squat / Knee-Dominant",
+        "programRole": "Accessory",
+        "station": "rack-db",
+        "sources": ["ACSM updated resistance-training guidelines"],
+        "trackingRule": "Compare this supported variant with its own history; use reps per side and single-dumbbell load."
+      }
+    }
+  ]
+}

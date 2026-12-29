@@ -1,0 +1,31 @@
+{
+  "expected" : {
+    "displayText" : "12 reps",
+    "effortValue" : 12,
+    "source" : "doubleProgression"
+  },
+  "input" : {
+    "effortStep" : 1,
+    "effortUnitLabel" : "reps",
+    "fallback" : {
+      "isSameExercise" : true
+    },
+    "hasLoad" : false,
+    "history" : [
+      {
+        "dayOffset" : 0,
+        "effortValue" : 12
+      }
+    ],
+    "kind" : {
+      "lower" : 8,
+      "type" : "rangedEffort",
+      "upper" : 12
+    },
+    "loadDirection" : "moreIsProgress",
+    "loadStep" : 5,
+    "loadUnitLabel" : "lb",
+    "minimumLoad" : 0
+  },
+  "name" : "bodyweight-range-holds-at-top"
+}

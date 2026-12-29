@@ -1,0 +1,352 @@
+{
+ "days": [
+  {
+   "category": "strength",
+   "id": "ps-torso",
+   "name": "Torso · Chest, Back, Shoulders & Triceps",
+   "ordering": "slotMajor",
+   "restSeconds": 120,
+   "roundStyle": "stations",
+   "items": [
+    {
+     "type": "slot",
+     "id": "pst-2",
+     "pool": [
+      "lat-pulldown",
+      "straight-arm-pulldown",
+      "bb-single-arm-kneeling-pulldown",
+      "pull-up"
+     ],
+     "role": "Back width",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "practice note",
+      "reps": "24-32",
+      "restPause": "11-14",
+      "rounds": 1
+     },
+     "variants": [
+      {
+       "exerciseId": "lat-pulldown",
+       "grip": "supinated"
+      },
+      "straight-arm-pulldown",
+      "bb-single-arm-kneeling-pulldown"
+     ]
+    },
+    {
+     "type": "slot",
+     "id": "pst-4",
+     "pool": [
+      "bb-machine-row",
+      "bb-romanian-deadlift",
+      "bb-barbell-shrug",
+      "bb-seated-cable-row"
+     ],
+     "role": "Back thickness",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "straight set, never rest-pause",
+      "reps": "7-9",
+      "rounds": 1
+     },
+     "variants": [
+      "bb-machine-row",
+      "bb-romanian-deadlift",
+      "bb-barbell-shrug"
+     ]
+    },
+    {
+     "type": "slot",
+     "id": "pst-1",
+     "pool": [
+      "bb-machine-chest-press",
+      "bb-incline-barbell-press",
+      "bb-pec-deck-fly",
+      "cable-chest-press"
+     ],
+     "role": "Chest",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "practice note",
+      "reps": "20-26",
+      "restPause": "9-11",
+      "rounds": 1
+     },
+     "variants": [
+      "bb-machine-chest-press",
+      "bb-incline-barbell-press",
+      "bb-pec-deck-fly"
+     ]
+    },
+    {
+     "type": "slot",
+     "id": "pst-5",
+     "pool": [
+      "bb-ez-bar-skull-crusher",
+      "bb-cable-pressdown",
+      "dip",
+      "bb-straight-bar-pressdown"
+     ],
+     "role": "Triceps",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "practice note",
+      "reps": "26-34",
+      "restPause": "13-17",
+      "rounds": 1
+     },
+     "variants": [
+      "bb-ez-bar-skull-crusher",
+      "bb-cable-pressdown",
+      "dip"
+     ]
+    },
+    {
+     "type": "slot",
+     "id": "pst-3",
+     "pool": [
+      "bb-seated-dumbbell-shoulder-press",
+      "bb-barbell-overhead-press",
+      "bb-cable-face-pull",
+      "bb-dumbbell-shrug"
+     ],
+     "role": "Shoulders",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "practice note, per side",
+      "reps": "28-40",
+      "restPause": "12-16",
+      "rounds": 1
+     },
+     "variants": [
+      "bb-seated-dumbbell-shoulder-press",
+      "bb-barbell-overhead-press",
+      "bb-cable-face-pull"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "strength",
+   "id": "ps-legs-arms",
+   "name": "Legs & Arms · Biceps, Hamstrings, Quads, Calves & Trunk",
+   "ordering": "slotMajor",
+   "restSeconds": 120,
+   "roundStyle": "stations",
+   "items": [
+    {
+     "type": "slot",
+     "id": "psl-3",
+     "pool": [
+      "bb-hack-squat",
+      "bb-goblet-squat",
+      "bb-walking-lunge",
+      "bb-step-up"
+     ],
+     "role": "Quads",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "practice note",
+      "reps": "4-7",
+      "rounds": 3,
+      "sets": [
+       {
+        "note": "one heavy straight set",
+        "reps": "5-7"
+       },
+       {
+        "loadFactor": 0.8,
+        "note": "lighter set with a slow lowering",
+        "reps": "12-14"
+       }
+      ]
+     },
+     "variants": [
+      "bb-hack-squat",
+      "bb-goblet-squat",
+      "bb-walking-lunge"
+     ]
+    },
+    {
+     "type": "slot",
+     "id": "psl-1",
+     "pool": [
+      "bb-barbell-curl",
+      "bb-cable-curl",
+      "bb-dumbbell-curl",
+      "bb-hammer-curl"
+     ],
+     "role": "Biceps",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "practice note",
+      "reps": "21-27",
+      "restPause": "9-13",
+      "rounds": 1
+     },
+     "variants": [
+      "bb-barbell-curl",
+      "bb-cable-curl",
+      "bb-dumbbell-curl"
+     ]
+    },
+    {
+     "type": "slot",
+     "id": "psl-5",
+     "pool": [
+      "bb-ab-wheel-rollout",
+      "bb-cable-crunch",
+      "hanging-knee-raise",
+      "garhammer-raise"
+     ],
+     "role": "Trunk",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "practice note",
+      "reps": "7-11",
+      "rounds": 3
+     },
+     "variants": [
+      "bb-ab-wheel-rollout",
+      "bb-cable-crunch",
+      "hanging-knee-raise"
+     ]
+    },
+    {
+     "type": "slot",
+     "id": "psl-2",
+     "pool": [
+      "bb-seated-leg-curl",
+      "bb-lying-leg-curl",
+      "bb-nordic-curl",
+      "ring-hamstring-curl"
+     ],
+     "role": "Hamstrings",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "practice note, per side",
+      "reps": "17-23",
+      "restPause": "7-9",
+      "rounds": 1
+     },
+     "variants": [
+      "bb-seated-leg-curl",
+      "bb-lying-leg-curl",
+      "bb-nordic-curl"
+     ]
+    },
+    {
+     "type": "slot",
+     "id": "psl-4",
+     "pool": [
+      "bb-standing-calf-raise",
+      "bb-single-leg-calf-raise",
+      "bb-barbell-calf-raise",
+      "bb-seated-dumbbell-calf-raise"
+     ],
+     "role": "Calves",
+     "rotates": "exposure",
+     "scheme": {
+      "note": "practice note",
+      "reps": "16-22",
+      "rounds": 3
+     },
+     "variants": [
+      "bb-standing-calf-raise",
+      "bb-single-leg-calf-raise",
+      "bb-barbell-calf-raise"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "cardio",
+   "id": "ps-rest",
+   "name": "Rest & Recovery",
+   "roundStyle": "circuit",
+   "items": [
+    {
+     "type": "exercise",
+     "exerciseId": "practice-rest-walk"
+    }
+   ]
+  }
+ ],
+ "id": "practice-split",
+ "kind": "program",
+ "name": "Practice Split",
+ "narrative": {
+  "pillars": [
+   {
+    "category": "strength",
+    "dayIds": [
+     "ps-torso",
+     "ps-legs-arms"
+    ],
+    "focus": "A made-up pillar for the tests.",
+    "name": "Practice Strength",
+    "weeklyTarget": "3 sessions"
+   }
+  ],
+  "progression": {
+   "name": "Made up for the tests.",
+   "rules": [
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests."
+   ],
+   "summary": "Made up for the tests."
+  }
+ },
+ "periodization": {
+  "deloadWeeks": [
+   13
+  ],
+  "pivotWeeks": 1,
+  "wavesPerCycle": 3,
+  "weeksPerWave": 4
+ },
+ "schedule": {
+  "days": {
+   "friday": [
+    "ps-torso",
+    "ps-legs-arms"
+   ],
+   "monday": [
+    "ps-torso",
+    "ps-legs-arms"
+   ],
+   "saturday": "ps-rest",
+   "sunday": "ps-rest",
+   "thursday": "ps-rest",
+   "tuesday": "ps-rest",
+   "wednesday": [
+    "ps-legs-arms",
+    "ps-torso"
+   ]
+  }
+ },
+ "schema_version": 1,
+ "subtitle": "Made-up program for the tests: two days alternating over a two-week cycle.",
+ "trackedRotations": [
+  {
+   "dayId": "ps-torso",
+   "label": "Torso · Chest",
+   "slotId": "pst-1"
+  },
+  {
+   "dayId": "ps-torso",
+   "label": "Torso · Back width",
+   "slotId": "pst-2"
+  },
+  {
+   "dayId": "ps-legs-arms",
+   "label": "Legs · Quads",
+   "slotId": "psl-3"
+  }
+ ]
+}

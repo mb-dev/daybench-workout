@@ -1,0 +1,58 @@
+{
+  "category" : "Cardio",
+  "dayID" : "sunday",
+  "dayName" : "Zone-2 Base Ride",
+  "isTestWeek" : false,
+  "items" : [
+    {
+      "exerciseID" : "base-ride-easy-start",
+      "exerciseName" : "Bike Easy Start",
+      "id" : "sunday-base-ride-easy-start",
+      "optional" : false,
+      "prescription" : {
+        "timed" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 0,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "base-ride-main-set",
+      "exerciseName" : "Main Set",
+      "id" : "sunday-base-ride-main-set",
+      "optional" : false,
+      "prescription" : {
+        "timed" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 0,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "base-ride-cooldown",
+      "exerciseName" : "Cool-down",
+      "id" : "sunday-base-ride-cooldown",
+      "optional" : false,
+      "prescription" : {
+        "timed" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 0,
+      "swapPool" : [
+
+      ]
+    }
+  ],
+  "roundStyle" : "circuit",
+  "wave" : 2
+}

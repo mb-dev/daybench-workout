@@ -1,0 +1,694 @@
+{
+ "schema_version": 1,
+ "kind": "program",
+ "id": "practice-waves",
+ "name": "Practice Waves",
+ "subtitle": "Made-up program for the tests: two runs and three strength days over six weekly waves.",
+ "schedule": {
+  "days": {
+   "sunday": "pw-run-easy",
+   "monday": "pw-run-recovery",
+   "tuesday": "pw-strength-a",
+   "wednesday": "pw-rest",
+   "thursday": "pw-strength-b",
+   "friday": "pw-strength-c",
+   "saturday": "pw-rest"
+  }
+ },
+ "periodization": {
+  "weeksPerWave": 1,
+  "wavesPerCycle": 6,
+  "deloadWeeks": [
+   6
+  ]
+ },
+ "narrative": {
+  "progression": {
+   "name": "Made up for the tests.",
+   "summary": "Made up for the tests.",
+   "rules": [
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests."
+   ]
+  },
+  "pillars": [
+   {
+    "category": "cardio",
+    "name": "Practice Cardio",
+    "weeklyTarget": "3 sessions",
+    "focus": "A made-up pillar for the tests.",
+    "dayIds": [
+     "pw-run-easy",
+     "pw-run-recovery",
+     "pw-strength-a",
+     "pw-strength-b",
+     "pw-strength-c"
+    ]
+   },
+   {
+    "category": "strength",
+    "name": "Practice Strength",
+    "weeklyTarget": "3 sessions",
+    "focus": "A made-up pillar for the tests.",
+    "dayIds": [
+     "pw-strength-a",
+     "pw-strength-b",
+     "pw-strength-c"
+    ]
+   }
+  ]
+ },
+ "days": [
+  {
+   "id": "pw-run-easy",
+   "name": "Sunday · Easy 3-Mile Run",
+   "category": "cardio",
+   "roundStyle": "circuit",
+   "items": [
+    {
+     "type": "exercise",
+     "exerciseId": "practice-road-run"
+    }
+   ]
+  },
+  {
+   "id": "pw-run-recovery",
+   "name": "Monday · Recovery 3-Mile Run",
+   "category": "cardio",
+   "roundStyle": "circuit",
+   "items": [
+    {
+     "type": "exercise",
+     "exerciseId": "practice-road-run",
+     "note": "Practice note."
+    }
+   ]
+  },
+  {
+   "id": "pw-strength-a",
+   "name": "Tuesday · Upper A + Stairs",
+   "category": "strength",
+   "roundStyle": "stations",
+   "items": [
+    {
+     "type": "exercise",
+     "exerciseId": "practice-stair-block",
+     "note": "Practice note."
+    },
+    {
+     "type": "rounds",
+     "count": 4,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pw-a-curl",
+       "role": "Biceps",
+       "pool": [
+        "bb-hammer-curl",
+        "bb-ez-bar-curl",
+        "bb-barbell-curl"
+       ],
+       "variants": [
+        "bb-hammer-curl",
+        "bb-ez-bar-curl",
+        "bb-barbell-curl"
+       ],
+       "cadenceWaves": 2,
+       "scheme": {
+        "rounds": 4,
+        "reps": "11-16",
+        "progressionGate": "allSets"
+       },
+       "schemeByWave": {
+        "1": {
+         "rounds": 4,
+         "reps": "14-18",
+         "progressionGate": "allSets"
+        },
+        "2": {
+         "rounds": 4,
+         "reps": "11-16",
+         "progressionGate": "allSets"
+        },
+        "3": {
+         "rounds": 4,
+         "reps": "9-13",
+         "progressionGate": "allSets"
+        },
+        "4": {
+         "rounds": 4,
+         "reps": "14-18",
+         "progressionGate": "allSets"
+        },
+        "5": {
+         "rounds": 4,
+         "reps": "11-16",
+         "progressionGate": "allSets"
+        },
+        "6": {
+         "rounds": 2,
+         "reps": "11-16",
+         "progressionGate": "allSets",
+         "note": "Easy week: stop well short of failure."
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pw-a-press",
+       "role": "Flat press",
+       "pool": [
+        "bb-machine-chest-press",
+        "cable-chest-press",
+        "practice-floor-press-up"
+       ],
+       "variants": [
+        "bb-machine-chest-press",
+        "cable-chest-press",
+        "practice-floor-press-up"
+       ],
+       "cadenceWaves": 2,
+       "scheme": {
+        "rounds": 4,
+        "reps": "7-11",
+        "progressionGate": "allSets",
+        "note": "practice note"
+       },
+       "schemeByWave": {
+        "1": {
+         "rounds": 4,
+         "reps": "9-11",
+         "progressionGate": "allSets"
+        },
+        "2": {
+         "rounds": 4,
+         "reps": "7-11",
+         "progressionGate": "allSets"
+        },
+        "3": {
+         "rounds": 4,
+         "reps": "6-9",
+         "progressionGate": "allSets"
+        },
+        "4": {
+         "rounds": 4,
+         "reps": "9-13",
+         "progressionGate": "allSets"
+        },
+        "5": {
+         "rounds": 4,
+         "reps": "7-9",
+         "progressionGate": "allSets"
+        },
+        "6": {
+         "rounds": 2,
+         "reps": "9-11",
+         "progressionGate": "allSets",
+         "note": "Easy week: stop well short of failure."
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pw-a-pull",
+       "role": "Vertical pull",
+       "pool": [
+        "bb-single-arm-kneeling-pulldown",
+        "straight-arm-pulldown"
+       ],
+       "variants": [
+        "bb-single-arm-kneeling-pulldown",
+        "straight-arm-pulldown"
+       ],
+       "cadenceWaves": 2,
+       "scheme": {
+        "rounds": 4,
+        "reps": "6-10",
+        "progressionGate": "allSets"
+       },
+       "schemeByWave": {
+        "1": {
+         "rounds": 4,
+         "reps": "8-10",
+         "progressionGate": "allSets"
+        },
+        "2": {
+         "rounds": 4,
+         "reps": "6-10",
+         "progressionGate": "allSets"
+        },
+        "3": {
+         "rounds": 4,
+         "reps": "5-8",
+         "progressionGate": "allSets"
+        },
+        "4": {
+         "rounds": 4,
+         "reps": "8-10",
+         "progressionGate": "allSets"
+        },
+        "5": {
+         "rounds": 4,
+         "reps": "6-10",
+         "progressionGate": "allSets"
+        },
+        "6": {
+         "rounds": 2,
+         "reps": "8-10",
+         "progressionGate": "allSets",
+         "note": "Easy week: stop well short of failure."
+        }
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 75
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw-strength-b",
+   "name": "Thursday · Full Body + Stairs",
+   "category": "strength",
+   "roundStyle": "stations",
+   "items": [
+    {
+     "type": "exercise",
+     "exerciseId": "practice-stair-block",
+     "note": "Practice note."
+    },
+    {
+     "type": "rounds",
+     "count": 4,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pw-b-pull",
+       "role": "Vertical pull",
+       "pool": [
+        "straight-arm-pulldown",
+        "lat-pulldown-neutral-close"
+       ],
+       "variants": [
+        "straight-arm-pulldown",
+        "lat-pulldown-neutral-close"
+       ],
+       "cadenceWaves": 2,
+       "scheme": {
+        "rounds": 4,
+        "reps": "6-10",
+        "progressionGate": "allSets"
+       },
+       "schemeByWave": {
+        "1": {
+         "rounds": 4,
+         "reps": "8-10",
+         "progressionGate": "allSets"
+        },
+        "2": {
+         "rounds": 4,
+         "reps": "6-10",
+         "progressionGate": "allSets"
+        },
+        "3": {
+         "rounds": 4,
+         "reps": "5-8",
+         "progressionGate": "allSets"
+        },
+        "4": {
+         "rounds": 4,
+         "reps": "8-10",
+         "progressionGate": "allSets"
+        },
+        "5": {
+         "rounds": 4,
+         "reps": "6-10",
+         "progressionGate": "allSets"
+        },
+        "6": {
+         "rounds": 2,
+         "reps": "8-10",
+         "progressionGate": "allSets",
+         "note": "Easy week: stop well short of failure."
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pw-b-legs",
+       "role": "Leg press",
+       "pool": [
+        "bb-hack-squat"
+       ],
+       "variants": [
+        "bb-hack-squat"
+       ],
+       "scheme": {
+        "rounds": 4,
+        "reps": "9-14",
+        "progressionGate": "allSets",
+        "note": "practice note"
+       },
+       "schemeByWave": {
+        "1": {
+         "rounds": 4,
+         "reps": "11-14",
+         "progressionGate": "allSets"
+        },
+        "2": {
+         "rounds": 4,
+         "reps": "9-14",
+         "progressionGate": "allSets"
+        },
+        "3": {
+         "rounds": 4,
+         "reps": "7-10",
+         "progressionGate": "allSets"
+        },
+        "4": {
+         "rounds": 4,
+         "reps": "11-14",
+         "progressionGate": "allSets"
+        },
+        "5": {
+         "rounds": 4,
+         "reps": "9-14",
+         "progressionGate": "allSets"
+        },
+        "6": {
+         "rounds": 2,
+         "reps": "9-14",
+         "progressionGate": "allSets",
+         "note": "Easy week: stop well short of failure."
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pw-b-push-up",
+       "role": "A1 · Press-Up",
+       "pool": [
+        "practice-floor-press-up",
+        "bb-machine-chest-press"
+       ],
+       "variants": [
+        "practice-floor-press-up",
+        "bb-machine-chest-press"
+       ],
+       "cadenceWaves": 2,
+       "scheme": {
+        "rounds": 4,
+        "reps": "8-18",
+        "progressionGate": "allSets",
+        "note": "practice note"
+       },
+       "schemeByWave": {
+        "1": {
+         "rounds": 4,
+         "reps": "10-18",
+         "progressionGate": "allSets"
+        },
+        "2": {
+         "rounds": 4,
+         "reps": "8-18",
+         "progressionGate": "allSets"
+        },
+        "3": {
+         "rounds": 4,
+         "reps": "6-14",
+         "progressionGate": "allSets"
+        },
+        "4": {
+         "rounds": 4,
+         "reps": "10-18",
+         "progressionGate": "allSets"
+        },
+        "5": {
+         "rounds": 4,
+         "reps": "8-18",
+         "progressionGate": "allSets"
+        },
+        "6": {
+         "rounds": 2,
+         "reps": "6-14",
+         "progressionGate": "allSets",
+         "note": "Easy week: stop well short of failure."
+        }
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 75
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw-strength-c",
+   "name": "Friday · Upper B + Stairs",
+   "category": "strength",
+   "roundStyle": "stations",
+   "items": [
+    {
+     "type": "exercise",
+     "exerciseId": "practice-stair-block",
+     "note": "Practice note."
+    },
+    {
+     "type": "rounds",
+     "count": 4,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pw-c-triceps",
+       "role": "Triceps",
+       "pool": [
+        "bb-ez-bar-skull-crusher",
+        "dip",
+        "bb-cable-pressdown"
+       ],
+       "variants": [
+        "bb-ez-bar-skull-crusher",
+        "dip",
+        "bb-cable-pressdown"
+       ],
+       "cadenceWaves": 2,
+       "scheme": {
+        "rounds": 4,
+        "reps": "14-20",
+        "progressionGate": "allSets"
+       },
+       "schemeByWave": {
+        "1": {
+         "rounds": 4,
+         "reps": "16-20",
+         "progressionGate": "allSets"
+        },
+        "2": {
+         "rounds": 4,
+         "reps": "14-20",
+         "progressionGate": "allSets"
+        },
+        "3": {
+         "rounds": 4,
+         "reps": "11-15",
+         "progressionGate": "allSets"
+        },
+        "4": {
+         "rounds": 4,
+         "reps": "16-20",
+         "progressionGate": "allSets"
+        },
+        "5": {
+         "rounds": 4,
+         "reps": "14-20",
+         "progressionGate": "allSets"
+        },
+        "6": {
+         "rounds": 2,
+         "reps": "14-20",
+         "progressionGate": "allSets",
+         "note": "Easy week: stop well short of failure."
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pw-c-press",
+       "role": "Incline press",
+       "pool": [
+        "bb-incline-barbell-press",
+        "bb-pec-deck-fly",
+        "practice-floor-press-up"
+       ],
+       "variants": [
+        "bb-incline-barbell-press",
+        "bb-pec-deck-fly",
+        "practice-floor-press-up"
+       ],
+       "cadenceWaves": 2,
+       "scheme": {
+        "rounds": 4,
+        "reps": "7-11",
+        "progressionGate": "allSets"
+       },
+       "schemeByWave": {
+        "1": {
+         "rounds": 4,
+         "reps": "9-11",
+         "progressionGate": "allSets"
+        },
+        "2": {
+         "rounds": 4,
+         "reps": "7-11",
+         "progressionGate": "allSets"
+        },
+        "3": {
+         "rounds": 4,
+         "reps": "6-9",
+         "progressionGate": "allSets"
+        },
+        "4": {
+         "rounds": 4,
+         "reps": "9-13",
+         "progressionGate": "allSets"
+        },
+        "5": {
+         "rounds": 4,
+         "reps": "7-9",
+         "progressionGate": "allSets"
+        },
+        "6": {
+         "rounds": 2,
+         "reps": "9-11",
+         "progressionGate": "allSets",
+         "note": "Easy week: stop well short of failure."
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pw-c-pull",
+       "role": "Vertical pull",
+       "pool": [
+        "lat-pulldown-neutral-close",
+        "bb-single-arm-kneeling-pulldown"
+       ],
+       "variants": [
+        "lat-pulldown-neutral-close",
+        "bb-single-arm-kneeling-pulldown"
+       ],
+       "cadenceWaves": 2,
+       "scheme": {
+        "rounds": 4,
+        "reps": "6-10",
+        "progressionGate": "allSets"
+       },
+       "schemeByWave": {
+        "1": {
+         "rounds": 4,
+         "reps": "8-10",
+         "progressionGate": "allSets"
+        },
+        "2": {
+         "rounds": 4,
+         "reps": "6-10",
+         "progressionGate": "allSets"
+        },
+        "3": {
+         "rounds": 4,
+         "reps": "5-8",
+         "progressionGate": "allSets"
+        },
+        "4": {
+         "rounds": 4,
+         "reps": "8-10",
+         "progressionGate": "allSets"
+        },
+        "5": {
+         "rounds": 4,
+         "reps": "6-10",
+         "progressionGate": "allSets"
+        },
+        "6": {
+         "rounds": 2,
+         "reps": "8-10",
+         "progressionGate": "allSets",
+         "note": "Easy week: stop well short of failure."
+        }
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 75
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw-rest",
+   "name": "Rest",
+   "category": "mobility",
+   "roundStyle": "circuit",
+   "items": []
+  }
+ ],
+ "trackedRotations": [
+  {
+   "dayId": "pw-strength-a",
+   "label": "Tue · Press",
+   "slotId": "pw-a-press"
+  },
+  {
+   "dayId": "pw-strength-a",
+   "label": "Tue · Pulldown",
+   "slotId": "pw-a-pull"
+  },
+  {
+   "dayId": "pw-strength-a",
+   "label": "Tue · Curl",
+   "slotId": "pw-a-curl"
+  },
+  {
+   "dayId": "pw-strength-b",
+   "label": "Thu · Press",
+   "slotId": "pw-b-push-up"
+  },
+  {
+   "dayId": "pw-strength-b",
+   "label": "Thu · Pulldown",
+   "slotId": "pw-b-pull"
+  },
+  {
+   "dayId": "pw-strength-c",
+   "label": "Fri · Press",
+   "slotId": "pw-c-press"
+  },
+  {
+   "dayId": "pw-strength-c",
+   "label": "Fri · Pulldown",
+   "slotId": "pw-c-pull"
+  },
+  {
+   "dayId": "pw-strength-c",
+   "label": "Fri · Triceps",
+   "slotId": "pw-c-triceps"
+  }
+ ]
+}

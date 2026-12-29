@@ -1,0 +1,31 @@
+{
+  "expected" : {
+    "displayText" : "70 lb × 35 m",
+    "effortValue" : 35,
+    "loadValue" : 70,
+    "source" : "doubleProgression"
+  },
+  "input" : {
+    "effortStep" : 5,
+    "effortUnitLabel" : "m",
+    "fallback" : {
+      "isSameExercise" : true
+    },
+    "hasLoad" : true,
+    "history" : [
+      {
+        "dayOffset" : 0,
+        "effortValue" : 30,
+        "loadValue" : 70
+      }
+    ],
+    "kind" : {
+      "type" : "directEffort"
+    },
+    "loadDirection" : "moreIsProgress",
+    "loadStep" : 5,
+    "loadUnitLabel" : "lb",
+    "minimumLoad" : 0
+  },
+  "name" : "direct-effort-carry"
+}

@@ -1,0 +1,162 @@
+{
+  "category" : "Mobility",
+  "dayID" : "saturday",
+  "dayName" : "Mobility · Hips",
+  "isTestWeek" : false,
+  "items" : [
+    {
+      "exerciseID" : "mobility-zone-two-spin",
+      "exerciseName" : "Zone-2 Spin",
+      "id" : "saturday-mobility-zone-two-spin",
+      "optional" : false,
+      "prescription" : {
+        "timed" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 0,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "practice-straddle-fold",
+      "exerciseName" : "Straddle Fold",
+      "id" : "saturday-r1-sat-m4",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "sat-m4",
+      "swapPool" : [
+        "practice-inner-thigh-fly",
+        "practice-wide-squat",
+        "practice-straddle-fold"
+      ]
+    },
+    {
+      "exerciseID" : "practice-butterfly-press",
+      "exerciseName" : "Loaded Butterfly",
+      "id" : "saturday-r1-sat-m1",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "sat-m1",
+      "swapPool" : [
+        "practice-butterfly-press"
+      ]
+    },
+    {
+      "id" : "saturday-r1-rest-45",
+      "optional" : false,
+      "prescription" : {
+        "rest" : {
+          "seconds" : 45
+        }
+      },
+      "role" : "rest",
+      "round" : 1,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "practice-straddle-fold",
+      "exerciseName" : "Straddle Fold",
+      "id" : "saturday-r2-sat-m4",
+      "optional" : true,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "sat-m4",
+      "swapPool" : [
+        "practice-inner-thigh-fly",
+        "practice-wide-squat",
+        "practice-straddle-fold"
+      ]
+    },
+    {
+      "exerciseID" : "practice-butterfly-press",
+      "exerciseName" : "Loaded Butterfly",
+      "id" : "saturday-r2-sat-m1",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "sat-m1",
+      "swapPool" : [
+        "practice-butterfly-press"
+      ]
+    },
+    {
+      "id" : "saturday-r2-rest-45",
+      "optional" : false,
+      "prescription" : {
+        "rest" : {
+          "seconds" : 45
+        }
+      },
+      "role" : "rest",
+      "round" : 2,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "practice-straddle-fold",
+      "exerciseName" : "Straddle Fold",
+      "id" : "saturday-r3-sat-m4",
+      "optional" : true,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "sat-m4",
+      "swapPool" : [
+        "practice-inner-thigh-fly",
+        "practice-wide-squat",
+        "practice-straddle-fold"
+      ]
+    },
+    {
+      "exerciseID" : "practice-butterfly-press",
+      "exerciseName" : "Loaded Butterfly",
+      "id" : "saturday-r3-sat-m1",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "sat-m1",
+      "swapPool" : [
+        "practice-butterfly-press"
+      ]
+    }
+  ],
+  "roundStyle" : "circuit",
+  "wave" : 2
+}

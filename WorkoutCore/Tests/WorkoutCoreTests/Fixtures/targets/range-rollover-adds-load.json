@@ -1,0 +1,33 @@
+{
+  "expected" : {
+    "displayText" : "beat 120×6",
+    "effortValue" : 6,
+    "loadValue" : 120,
+    "source" : "doubleProgression"
+  },
+  "input" : {
+    "effortStep" : 1,
+    "effortUnitLabel" : "reps",
+    "fallback" : {
+      "isSameExercise" : true
+    },
+    "hasLoad" : true,
+    "history" : [
+      {
+        "dayOffset" : 0,
+        "effortValue" : 10,
+        "loadValue" : 115
+      }
+    ],
+    "kind" : {
+      "lower" : 6,
+      "type" : "rangedEffort",
+      "upper" : 10
+    },
+    "loadDirection" : "moreIsProgress",
+    "loadStep" : 5,
+    "loadUnitLabel" : "lb",
+    "minimumLoad" : 0
+  },
+  "name" : "range-rollover-adds-load"
+}

@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "kind": "program",
+  "id": "sample-five-day",
+  "name": "Sample Five Day",
+  "subtitle": "A made-up program for the format tests",
+  "schedule": {
+    "days": {
+      "monday": "sample-walk",
+      "tuesday": "sample-strength-a",
+      "wednesday": "sample-rest",
+      "thursday": "sample-strength-b",
+      "friday": "sample-strength-c",
+      "saturday": "sample-rest",
+      "sunday": "sample-walk"
+    }
+  },
+  "periodization": {
+    "weeksPerWave": 1,
+    "wavesPerCycle": 3,
+    "deloadWeeks": [
+      3
+    ]
+  },
+  "narrative": {
+    "pillars": [
+      {
+        "name": "Strength",
+        "category": "strength",
+        "weeklyTarget": "Three days",
+        "focus": "Press and pull",
+        "dayIds": [
+          "sample-strength-a",
+          "sample-strength-b"
+        ]
+      }
+    ]
+  },
+  "days": [
+    {
+      "id": "sample-walk",
+      "name": "Walk",
+      "category": "cardio",
+      "roundStyle": "circuit",
+      "items": [
+        {
+          "type": "exercise",
+          "exerciseId": "bb-easy-walk"
+        }
+      ]
+    },
+    {
+      "id": "sample-rest",
+      "name": "Rest",
+      "category": "cardio",
+      "roundStyle": "circuit",
+      "items": [
+        {
+          "type": "exercise",
+          "exerciseId": "bb-easy-walk"
+        }
+      ]
+    },
+    {
+      "id": "sample-strength-a",
+      "name": "Upper A",
+      "category": "strength",
+      "roundStyle": "stations",
+      "items": [
+        {
+          "type": "exercise",
+          "exerciseId": "bb-easy-walk"
+        },
+        {
+          "type": "rounds",
+          "count": 3,
+          "betweenRounds": [
+            {
+              "type": "rest",
+              "seconds": 90
+            }
+          ],
+          "betweenRoundsCadence": "cycle",
+          "items": [
+            {
+              "type": "slot",
+              "id": "sample-a-press",
+              "role": "Press",
+              "pool": [
+                "dumbbell-bench-press",
+                "incline-dumbbell-press"
+              ],
+              "variants": [
+                "dumbbell-bench-press"
+              ],
+              "scheme": {
+                "rounds": 3,
+                "reps": "8-12",
+                "progressionGate": "allSets"
+              },
+              "schemeByWave": {
+                "1": {
+                  "rounds": 3,
+                  "reps": "10-12",
+                  "progressionGate": "allSets"
+                },
+                "2": {
+                  "rounds": 3,
+                  "reps": "8-10",
+                  "progressionGate": "allSets"
+                }
+              }
+            },
+            {
+              "type": "slot",
+              "id": "sample-a-pull",
+              "role": "Pull",
+              "pool": [
+                "lat-pulldown"
+              ],
+              "variants": [
+                {
+                  "exerciseId": "lat-pulldown",
+                  "grip": "neutral"
+                }
+              ],
+              "scheme": {
+                "rounds": 3,
+                "reps": "8-12",
+                "progressionGate": "allSets"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sample-strength-b",
+      "name": "Upper B",
+      "category": "strength",
+      "roundStyle": "stations",
+      "items": [
+        {
+          "type": "exercise",
+          "exerciseId": "bb-easy-walk"
+        },
+        {
+          "type": "rounds",
+          "count": 3,
+          "betweenRounds": [
+            {
+              "type": "rest",
+              "seconds": 90
+            }
+          ],
+          "betweenRoundsCadence": "cycle",
+          "items": [
+            {
+              "type": "slot",
+              "id": "sample-b-press",
+              "role": "Press",
+              "pool": [
+                "dumbbell-bench-press",
+                "incline-dumbbell-press"
+              ],
+              "variants": [
+                "dumbbell-bench-press"
+              ],
+              "scheme": {
+                "rounds": 3,
+                "reps": "8-12",
+                "progressionGate": "allSets"
+              },
+              "schemeByWave": {
+                "1": {
+                  "rounds": 3,
+                  "reps": "10-12",
+                  "progressionGate": "allSets"
+                },
+                "2": {
+                  "rounds": 3,
+                  "reps": "8-10",
+                  "progressionGate": "allSets"
+                }
+              }
+            },
+            {
+              "type": "slot",
+              "id": "sample-b-pull",
+              "role": "Pull",
+              "pool": [
+                "lat-pulldown"
+              ],
+              "variants": [
+                {
+                  "exerciseId": "lat-pulldown",
+                  "grip": "neutral"
+                }
+              ],
+              "scheme": {
+                "rounds": 3,
+                "reps": "8-12",
+                "progressionGate": "allSets"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sample-strength-c",
+      "name": "Upper C",
+      "category": "strength",
+      "roundStyle": "stations",
+      "items": [
+        {
+          "type": "exercise",
+          "exerciseId": "bb-easy-walk"
+        },
+        {
+          "type": "rounds",
+          "count": 3,
+          "betweenRounds": [
+            {
+              "type": "rest",
+              "seconds": 90
+            }
+          ],
+          "betweenRoundsCadence": "cycle",
+          "items": [
+            {
+              "type": "slot",
+              "id": "sample-c-press",
+              "role": "Press",
+              "pool": [
+                "dumbbell-bench-press",
+                "incline-dumbbell-press"
+              ],
+              "variants": [
+                "dumbbell-bench-press"
+              ],
+              "scheme": {
+                "rounds": 3,
+                "reps": "8-12",
+                "progressionGate": "allSets"
+              },
+              "schemeByWave": {
+                "1": {
+                  "rounds": 3,
+                  "reps": "10-12",
+                  "progressionGate": "allSets"
+                },
+                "2": {
+                  "rounds": 3,
+                  "reps": "8-10",
+                  "progressionGate": "allSets"
+                }
+              }
+            },
+            {
+              "type": "slot",
+              "id": "sample-c-pull",
+              "role": "Pull",
+              "pool": [
+                "lat-pulldown"
+              ],
+              "variants": [
+                {
+                  "exerciseId": "lat-pulldown",
+                  "grip": "neutral"
+                }
+              ],
+              "scheme": {
+                "rounds": 3,
+                "reps": "8-12",
+                "progressionGate": "allSets"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sample-spin",
+      "name": "Spin",
+      "category": "cardio",
+      "roundStyle": "circuit",
+      "items": [
+        {
+          "type": "exercise",
+          "exerciseId": "bb-easy-walk"
+        }
+      ]
+    }
+  ],
+  "trackedRotations": [
+    {
+      "dayId": "sample-strength-a",
+      "label": "Press",
+      "slotId": "sample-a-press"
+    }
+  ]
+}

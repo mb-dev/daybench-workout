@@ -1,0 +1,27 @@
+{
+  "expected" : {
+    "displayText" : "",
+    "source" : "empty"
+  },
+  "input" : {
+    "effortStep" : 1,
+    "effortUnitLabel" : "reps",
+    "fallback" : {
+      "isSameExercise" : true
+    },
+    "hasLoad" : true,
+    "history" : [
+
+    ],
+    "kind" : {
+      "lower" : 6,
+      "type" : "rangedEffort",
+      "upper" : 10
+    },
+    "loadDirection" : "moreIsProgress",
+    "loadStep" : 5,
+    "loadUnitLabel" : "lb",
+    "minimumLoad" : 0
+  },
+  "name" : "empty-first-exposure"
+}

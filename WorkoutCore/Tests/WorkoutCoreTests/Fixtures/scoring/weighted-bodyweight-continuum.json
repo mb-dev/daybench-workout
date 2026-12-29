@@ -1,0 +1,54 @@
+{
+  "expected" : {
+    "assistanceLoadKg" : 0,
+    "contributesToHardSetVolume" : true,
+    "contributesToLoadedDurationProgress" : false,
+    "contributesToRelativeStrengthProgress" : true,
+    "contributesToStrengthProgress" : false,
+    "effectiveReps" : 8,
+    "effortDisplay" : "8 reps",
+    "effortLabel" : "reps",
+    "estimated1RMKg" : 31.666666666666664,
+    "estimatedProgress1RMKg" : 133,
+    "isDurationBased" : false,
+    "isRepetitionBased" : true,
+    "loadDurationScoreKgSeconds" : 200,
+    "percentOfBodyweightSingle" : 1.6625,
+    "relativeStrengthLoadKg" : 105,
+    "reps" : 8,
+    "requiresBodyWeightForStrengthProgress" : true,
+    "resultDisplay" : "25 kg x 8 reps",
+    "tonnageKg" : 200,
+    "totalLoadKg" : 25,
+    "totalLoadLbs" : 55.1155
+  },
+  "input" : {
+    "bodyWeight" : {
+      "unit" : "kg",
+      "value" : 80
+    },
+    "displayUnit" : "kg",
+    "exerciseID" : "assisted-dip",
+    "fields" : [
+      {
+        "contributesToTotalLoad" : true,
+        "id" : "total-load",
+        "kind" : "weight",
+        "label" : "added",
+        "weightValue" : {
+          "unit" : "kg",
+          "value" : 25
+        }
+      },
+      {
+        "contributesToTotalLoad" : false,
+        "id" : "reps",
+        "kind" : "number",
+        "label" : "reps",
+        "numberValue" : 8
+      }
+    ],
+    "intent" : "work"
+  },
+  "name" : "weighted-bodyweight-continuum"
+}

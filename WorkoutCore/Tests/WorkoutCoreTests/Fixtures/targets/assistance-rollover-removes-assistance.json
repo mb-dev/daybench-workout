@@ -1,0 +1,34 @@
+{
+  "expected" : {
+    "displayText" : "score bw +130",
+    "effortValue" : 6,
+    "loadValue" : 25,
+    "source" : "doubleProgression"
+  },
+  "input" : {
+    "bodyWeight" : 155,
+    "effortStep" : 1,
+    "effortUnitLabel" : "reps",
+    "fallback" : {
+      "isSameExercise" : true
+    },
+    "hasLoad" : true,
+    "history" : [
+      {
+        "dayOffset" : 0,
+        "effortValue" : 10,
+        "loadValue" : 30
+      }
+    ],
+    "kind" : {
+      "lower" : 6,
+      "type" : "rangedEffort",
+      "upper" : 10
+    },
+    "loadDirection" : "lessIsProgress",
+    "loadStep" : 5,
+    "loadUnitLabel" : "assist",
+    "minimumLoad" : 0
+  },
+  "name" : "assistance-rollover-removes-assistance"
+}

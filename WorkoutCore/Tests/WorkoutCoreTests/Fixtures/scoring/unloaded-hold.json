@@ -1,0 +1,37 @@
+{
+  "expected" : {
+    "assistanceLoadKg" : 0,
+    "contributesToHardSetVolume" : true,
+    "contributesToLoadedDurationProgress" : false,
+    "contributesToRelativeStrengthProgress" : false,
+    "contributesToStrengthProgress" : false,
+    "effectiveReps" : 45,
+    "effortDisplay" : "45 sec",
+    "effortLabel" : "sec",
+    "estimated1RMKg" : 0,
+    "isDurationBased" : true,
+    "isRepetitionBased" : false,
+    "loadDurationScoreKgSeconds" : 0,
+    "reps" : 45,
+    "requiresBodyWeightForStrengthProgress" : false,
+    "resultDisplay" : "45 sec",
+    "tonnageKg" : 0,
+    "totalLoadKg" : 0,
+    "totalLoadLbs" : 0
+  },
+  "input" : {
+    "displayUnit" : "lbs",
+    "exerciseID" : "dead-hang",
+    "fields" : [
+      {
+        "contributesToTotalLoad" : false,
+        "id" : "reps",
+        "kind" : "number",
+        "label" : "sec",
+        "numberValue" : 45
+      }
+    ],
+    "intent" : "work"
+  },
+  "name" : "unloaded-hold"
+}

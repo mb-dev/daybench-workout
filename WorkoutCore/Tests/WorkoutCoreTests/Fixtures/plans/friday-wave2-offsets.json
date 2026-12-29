@@ -1,0 +1,406 @@
+{
+  "category" : "Strength",
+  "dayID" : "friday",
+  "dayName" : "Hinge Day · Zone A+B",
+  "isTestWeek" : false,
+  "items" : [
+    {
+      "exerciseID" : "bb-hip-thrust",
+      "exerciseName" : "Barbell Hip Thrust",
+      "id" : "friday-r1-fri-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            5,
+            7
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "fri-a1",
+      "swapPool" : [
+        "trap-bar-deadlift",
+        "bb-seated-leg-curl",
+        "bb-hip-thrust",
+        "kb-romanian-deadlift",
+        "barbell-deadlift"
+      ]
+    },
+    {
+      "exerciseID" : "band-assisted-reverse-nordic",
+      "exerciseName" : "Band-Assisted Reverse Nordic",
+      "id" : "friday-r1-fri-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            12
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "fri-a4",
+      "swapPool" : [
+        "bb-cable-crunch",
+        "ring-knee-raise",
+        "bb-ab-wheel-rollout",
+        "band-assisted-reverse-nordic",
+        "garhammer-raise",
+        "hanging-knee-raise"
+      ]
+    },
+    {
+      "exerciseID" : "single-arm-dumbbell-press",
+      "exerciseName" : "Single-Arm Dumbbell Press",
+      "id" : "friday-r1-fri-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            7,
+            9
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "fri-a2",
+      "swapPool" : [
+        "bb-barbell-overhead-press",
+        "push-press",
+        "single-arm-dumbbell-press",
+        "kb-shoulder-press-single-arm",
+        "dumbbell-shoulder-press"
+      ]
+    },
+    {
+      "exerciseID" : "practice-slow-calf-raise",
+      "exerciseName" : "Slow Calf Raise",
+      "id" : "friday-r1-fri-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            12,
+            18
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "fri-a5",
+      "swapPool" : [
+        "practice-seated-calf-raise",
+        "practice-kettlebell-calf-raise",
+        "practice-slow-calf-raise",
+        "practice-one-leg-calf-raise"
+      ]
+    },
+    {
+      "exerciseID" : "straight-arm-pulldown",
+      "exerciseName" : "Straight-Arm Pulldown",
+      "id" : "friday-r1-fri-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            13
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "fri-a3",
+      "swapPool" : [
+        "dumbbell-pullover",
+        "lat-pulldown-neutral-close",
+        "straight-arm-pulldown",
+        "lat-pulldown",
+        "ring-pullup-feet-assisted"
+      ]
+    },
+    {
+      "exerciseID" : "practice-rest-side-reach",
+      "exerciseName" : "Resting Side Reach",
+      "id" : "friday-r1-practice-rest-side-reach",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "restStretch",
+      "round" : 1,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "bb-hip-thrust",
+      "exerciseName" : "Barbell Hip Thrust",
+      "id" : "friday-r2-fri-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            5,
+            7
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "fri-a1",
+      "swapPool" : [
+        "trap-bar-deadlift",
+        "bb-seated-leg-curl",
+        "bb-hip-thrust",
+        "kb-romanian-deadlift",
+        "barbell-deadlift"
+      ]
+    },
+    {
+      "exerciseID" : "band-assisted-reverse-nordic",
+      "exerciseName" : "Band-Assisted Reverse Nordic",
+      "id" : "friday-r2-fri-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            12
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "fri-a4",
+      "swapPool" : [
+        "bb-cable-crunch",
+        "ring-knee-raise",
+        "bb-ab-wheel-rollout",
+        "band-assisted-reverse-nordic",
+        "garhammer-raise",
+        "hanging-knee-raise"
+      ]
+    },
+    {
+      "exerciseID" : "single-arm-dumbbell-press",
+      "exerciseName" : "Single-Arm Dumbbell Press",
+      "id" : "friday-r2-fri-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            7,
+            9
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "fri-a2",
+      "swapPool" : [
+        "bb-barbell-overhead-press",
+        "push-press",
+        "single-arm-dumbbell-press",
+        "kb-shoulder-press-single-arm",
+        "dumbbell-shoulder-press"
+      ]
+    },
+    {
+      "exerciseID" : "practice-slow-calf-raise",
+      "exerciseName" : "Slow Calf Raise",
+      "id" : "friday-r2-fri-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            12,
+            18
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "fri-a5",
+      "swapPool" : [
+        "practice-seated-calf-raise",
+        "practice-kettlebell-calf-raise",
+        "practice-slow-calf-raise",
+        "practice-one-leg-calf-raise"
+      ]
+    },
+    {
+      "exerciseID" : "straight-arm-pulldown",
+      "exerciseName" : "Straight-Arm Pulldown",
+      "id" : "friday-r2-fri-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            13
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "fri-a3",
+      "swapPool" : [
+        "dumbbell-pullover",
+        "lat-pulldown-neutral-close",
+        "straight-arm-pulldown",
+        "lat-pulldown",
+        "ring-pullup-feet-assisted"
+      ]
+    },
+    {
+      "exerciseID" : "practice-rest-stick-turn",
+      "exerciseName" : "Resting Stick Turn",
+      "id" : "friday-r2-practice-rest-stick-turn",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "restStretch",
+      "round" : 2,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "bb-hip-thrust",
+      "exerciseName" : "Barbell Hip Thrust",
+      "id" : "friday-r3-fri-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            5,
+            7
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "fri-a1",
+      "swapPool" : [
+        "trap-bar-deadlift",
+        "bb-seated-leg-curl",
+        "bb-hip-thrust",
+        "kb-romanian-deadlift",
+        "barbell-deadlift"
+      ]
+    },
+    {
+      "exerciseID" : "band-assisted-reverse-nordic",
+      "exerciseName" : "Band-Assisted Reverse Nordic",
+      "id" : "friday-r3-fri-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            12
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "fri-a4",
+      "swapPool" : [
+        "bb-cable-crunch",
+        "ring-knee-raise",
+        "bb-ab-wheel-rollout",
+        "band-assisted-reverse-nordic",
+        "garhammer-raise",
+        "hanging-knee-raise"
+      ]
+    },
+    {
+      "exerciseID" : "single-arm-dumbbell-press",
+      "exerciseName" : "Single-Arm Dumbbell Press",
+      "id" : "friday-r3-fri-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            7,
+            9
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "fri-a2",
+      "swapPool" : [
+        "bb-barbell-overhead-press",
+        "push-press",
+        "single-arm-dumbbell-press",
+        "kb-shoulder-press-single-arm",
+        "dumbbell-shoulder-press"
+      ]
+    },
+    {
+      "exerciseID" : "practice-slow-calf-raise",
+      "exerciseName" : "Slow Calf Raise",
+      "id" : "friday-r3-fri-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            12,
+            18
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "fri-a5",
+      "swapPool" : [
+        "practice-seated-calf-raise",
+        "practice-kettlebell-calf-raise",
+        "practice-slow-calf-raise",
+        "practice-one-leg-calf-raise"
+      ]
+    },
+    {
+      "exerciseID" : "straight-arm-pulldown",
+      "exerciseName" : "Straight-Arm Pulldown",
+      "id" : "friday-r3-fri-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            13
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "fri-a3",
+      "swapPool" : [
+        "dumbbell-pullover",
+        "lat-pulldown-neutral-close",
+        "straight-arm-pulldown",
+        "lat-pulldown",
+        "ring-pullup-feet-assisted"
+      ]
+    }
+  ],
+  "notes" : "Between rounds: resting side reach, 30 s per side",
+  "roundStyle" : "stations",
+  "wave" : 3
+}

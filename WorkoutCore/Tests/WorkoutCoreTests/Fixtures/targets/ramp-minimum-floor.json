@@ -1,0 +1,14 @@
+{
+  "expected" : {
+    "half" : 45,
+    "threeQuarter" : 45
+  },
+  "input" : {
+    "loadStep" : 5,
+    "minimumLoad" : 45,
+    "targetEffortValue" : 8,
+    "targetLoadValue" : 20,
+    "targetSource" : "doubleProgression"
+  },
+  "name" : "ramp-minimum-floor"
+}

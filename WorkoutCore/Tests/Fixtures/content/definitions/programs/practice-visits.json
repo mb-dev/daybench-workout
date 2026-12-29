@@ -1,0 +1,1148 @@
+{
+ "schema_version": 1,
+ "kind": "program",
+ "id": "practice-visits",
+ "version": "1.1",
+ "name": "Practice Visits",
+ "subtitle": "Made-up program for the tests: sessions chosen by visit order.",
+ "schedule": {
+  "days": {
+   "friday": "friday",
+   "monday": "monday",
+   "saturday": "saturday",
+   "sunday": "sunday",
+   "thursday": "thursday",
+   "tuesday": "tuesday",
+   "wednesday": "wednesday"
+  },
+  "visitOrder": {
+   "priority": "monday",
+   "bonus": [
+    "wednesday",
+    "friday"
+   ]
+  },
+  "dateOverrides": {
+   "2026-09-16": {
+    "day": "home-bonus-c",
+    "replaces": "wednesday"
+   }
+  }
+ },
+ "periodization": {
+  "weeksPerWave": 3,
+  "wavesPerCycle": 4,
+  "deloadWeeks": [],
+  "testWeeks": []
+ },
+ "narrative": {
+  "pillars": [
+   {
+    "category": "strength",
+    "dayIds": [
+     "monday",
+     "wednesday",
+     "friday"
+    ],
+    "name": "Practice Strength",
+    "weeklyTarget": "3 sessions",
+    "focus": "A made-up pillar for the tests."
+   },
+   {
+    "category": "mobility",
+    "dayIds": [
+     "tuesday",
+     "thursday",
+     "saturday"
+    ],
+    "name": "Practice Mobility",
+    "weeklyTarget": "3 sessions",
+    "focus": "A made-up pillar for the tests."
+   },
+   {
+    "category": "cardio",
+    "dayIds": [
+     "sunday"
+    ],
+    "name": "Practice Cardio",
+    "weeklyTarget": "3 sessions",
+    "focus": "A made-up pillar for the tests."
+   }
+  ],
+  "progression": {
+   "name": "Made up for the tests.",
+   "summary": "Made up for the tests.",
+   "rules": [
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests.",
+    "Made up for the tests."
+   ]
+  }
+ },
+ "trackedRotations": [
+  {
+   "dayId": "monday",
+   "label": "Priority · Squat",
+   "slotId": "pv-pri-squat"
+  },
+  {
+   "dayId": "wednesday",
+   "label": "Bonus C · Vertical pull",
+   "slotId": "pv-c-pull"
+  },
+  {
+   "dayId": "friday",
+   "label": "Bonus A+B · Hinge",
+   "slotId": "pv-ab-hinge"
+  }
+ ],
+ "days": [
+  {
+   "id": "monday",
+   "name": "Priority · Zone A",
+   "category": "strength",
+   "roundStyle": "stations",
+   "items": [
+    {
+     "type": "rounds",
+     "id": "monday-main",
+     "count": 4,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-pri-press",
+       "role": "Flat press",
+       "rotates": "planner",
+       "variants": [
+        "bb-machine-chest-press",
+        "bb-incline-barbell-press"
+       ],
+       "scheme": {
+        "reps": "6-10",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "clean reps on every set"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-pri-pull",
+       "role": "Horizontal pull",
+       "rotates": "planner",
+       "variants": [
+        "bb-barbell-row",
+        "bb-seated-cable-row"
+       ],
+       "scheme": {
+        "reps": "10-14",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "clean reps on every set"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-pri-squat",
+       "role": "Squat",
+       "rotates": "planner",
+       "variants": [
+        "bb-hack-squat",
+        "bb-landmine-squat"
+       ],
+       "scheme": {
+        "reps": "5-7",
+        "rounds": 4,
+        "progressionGate": "topSet",
+        "note": "practice note"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "exercise",
+       "exerciseId": "practice-long-hang",
+       "note": "Between rounds: long hang, 30 s per side"
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 90
+    },
+    {
+     "type": "rounds",
+     "id": "monday-accessory",
+     "count": 3,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-pri-shoulders",
+       "role": "Shoulders",
+       "rotates": "planner",
+       "variants": [
+        "bb-cable-face-pull",
+        "elbow-on-knee-external-rotation",
+        "bb-reverse-pec-deck",
+        "practice-prone-y-raise"
+       ],
+       "scheme": {
+        "reps": "12-18",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       },
+       "schemeByVariant": {
+        "bb-cable-face-pull": {
+         "reps": "12-18",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        },
+        "elbow-on-knee-external-rotation": {
+         "reps": "12-18",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        },
+        "bb-reverse-pec-deck": {
+         "reps": "12-18",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        },
+        "practice-prone-y-raise": {
+         "reps": "8-11",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-pri-trunk",
+       "role": "Trunk",
+       "rotates": "planner",
+       "variants": [
+        "bb-cable-crunch",
+        "bb-plank",
+        "bb-ab-wheel-rollout",
+        "pallof-press"
+       ],
+       "scheme": {
+        "reps": "10-18",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       },
+       "schemeByVariant": {
+        "bb-cable-crunch": {
+         "reps": "10-18",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        },
+        "bb-plank": {
+         "reps": "20-35",
+         "note": "seconds",
+         "rounds": 3,
+         "progressionGate": "allSets"
+        },
+        "bb-ab-wheel-rollout": {
+         "reps": "10-18",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        },
+        "pallof-press": {
+         "reps": "10-18",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-pri-erectors",
+       "role": "Hinge · erectors",
+       "rotates": "planner",
+       "variants": [
+        "bb-hip-thrust",
+        "bb-sliding-leg-curl",
+        "bb-romanian-deadlift"
+       ],
+       "scheme": {
+        "reps": "9-13",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 90
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "category": "mobility",
+   "id": "tuesday",
+   "name": "Mobility · Fold",
+   "roundStyle": "circuit",
+   "items": [
+    {
+     "type": "rounds",
+     "count": 1,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-tuesday-touch-before",
+       "role": "A1 · Fold Reach Check",
+       "variants": [
+        "practice-fold-check"
+       ],
+       "scheme": {
+        "reps": "1",
+        "rounds": 1,
+        "note": "practice note"
+       }
+      }
+     ]
+    },
+    {
+     "type": "rounds",
+     "count": 3,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-tuesday-rolldown",
+       "role": "A1 · Wide Roll Down",
+       "variants": [
+        "practice-straddle-fold"
+       ],
+       "scheme": {
+        "reps": "4",
+        "rounds": 3,
+        "note": "practice note"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 45
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 45
+    },
+    {
+     "type": "rounds",
+     "count": 2,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-tuesday-fold",
+       "role": "A1 · Raised Fold Lift",
+       "variants": [
+        "practice-fold-lift"
+       ],
+       "scheme": {
+        "reps": "4",
+        "rounds": 2,
+        "note": "practice note, per side"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 45
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 45
+    },
+    {
+     "type": "rounds",
+     "count": 1,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-tuesday-hold",
+       "role": "A1 · Rear Thigh Hold",
+       "variants": [
+        "practice-hold-inner-thigh"
+       ],
+       "scheme": {
+        "reps": "150",
+        "rounds": 1,
+        "note": "practice note, per side"
+       }
+      }
+     ]
+    },
+    {
+     "type": "rounds",
+     "count": 1,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-tuesday-touch-after",
+       "role": "A1 · Fold Reach Check",
+       "variants": [
+        "practice-fold-check"
+       ],
+       "scheme": {
+        "reps": "1",
+        "rounds": 1,
+        "note": "practice note"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wednesday",
+   "name": "Bonus C · Zone C",
+   "category": "strength",
+   "roundStyle": "stations",
+   "items": [
+    {
+     "type": "rounds",
+     "id": "wednesday-main",
+     "count": 4,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-c-press",
+       "role": "Overhead press",
+       "rotates": "planner",
+       "variants": [
+        "keiser-single-arm-shoulder-press",
+        "bb-seated-dumbbell-shoulder-press"
+       ],
+       "scheme": {
+        "reps": "7-9",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "clean reps on every set"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-c-legs",
+       "role": "Leg compound",
+       "rotates": "planner",
+       "variants": [
+        "bb-walking-lunge"
+       ],
+       "scheme": {
+        "reps": "12-15",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "clean reps on every set"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-c-pull",
+       "role": "Vertical pull",
+       "rotates": "planner",
+       "variants": [
+        {
+         "exerciseId": "pull-up",
+         "grip": "supinated"
+        },
+        {
+         "exerciseId": "pull-up",
+         "grip": "pronated"
+        }
+       ],
+       "scheme": {
+        "reps": "3-5",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "clean reps on every set"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "exercise",
+       "exerciseId": "practice-rest-hip-switch",
+       "note": "Between rounds: resting hip switch, 30 s per side"
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 90
+    },
+    {
+     "type": "rounds",
+     "id": "wednesday-accessory",
+     "count": 3,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-c-hips",
+       "role": "Hips",
+       "rotates": "planner",
+       "variants": [
+        "leg-extension",
+        "adduction-machine",
+        "copenhagen-plank"
+       ],
+       "scheme": {
+        "reps": "8-12",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       },
+       "schemeByVariant": {
+        "adduction-machine": {
+         "reps": "8-12",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        },
+        "leg-extension": {
+         "reps": "8-12",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        },
+        "copenhagen-plank": {
+         "reps": "12-20",
+         "note": "seconds",
+         "rounds": 3,
+         "progressionGate": "allSets"
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-c-triceps",
+       "role": "Triceps",
+       "rotates": "planner",
+       "variants": [
+        "bb-cable-pressdown",
+        "dip",
+        "bb-ez-bar-skull-crusher"
+       ],
+       "scheme": {
+        "reps": "12-18",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       },
+       "schemeByVariant": {
+        "bb-cable-pressdown": {
+         "reps": "12-18",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        },
+        "dip": {
+         "reps": "7-10",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        },
+        "bb-ez-bar-skull-crusher": {
+         "reps": "12-18",
+         "rounds": 3,
+         "note": "practice note",
+         "progressionGate": "allSets"
+        }
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-c-curl",
+       "role": "Knee flexion",
+       "rotates": "planner",
+       "variants": [
+        "bb-seated-leg-curl"
+       ],
+       "scheme": {
+        "reps": "9-12",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 90
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "category": "mobility",
+   "id": "thursday",
+   "name": "Mobility · Shoulder",
+   "roundStyle": "circuit",
+   "items": [
+    {
+     "type": "rounds",
+     "count": 1,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-thursday-hang-max",
+       "role": "A1 · Long Hang",
+       "variants": [
+        "practice-long-hang"
+       ],
+       "scheme": {
+        "reps": "20-50",
+        "rounds": 1,
+        "note": "practice note"
+       }
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 60
+    },
+    {
+     "type": "rounds",
+     "count": 4,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-thursday-trap",
+       "role": "A1 · Prone Y Raise",
+       "variants": [
+        "practice-blade-raise"
+       ],
+       "scheme": {
+        "reps": "8-11",
+        "rounds": 4,
+        "note": "practice note, per side"
+       }
+      },
+      {
+       "type": "rest",
+       "seconds": 60
+      },
+      {
+       "type": "slot",
+       "id": "pv-thursday-lat",
+       "role": "A1 · Rack Side Stretch",
+       "variants": [
+        "practice-doorway-chest"
+       ],
+       "scheme": {
+        "reps": "3",
+        "rounds": 4,
+        "note": "practice note, per side"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 60
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 60
+    },
+    {
+     "type": "rounds",
+     "count": 3,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-thursday-hang",
+       "role": "A1 · Long Hang",
+       "variants": [
+        "practice-long-hang"
+       ],
+       "scheme": {
+        "reps": "20-50",
+        "rounds": 3,
+        "note": "practice note"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 110
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "friday",
+   "name": "Bonus A+B · Zone A then B",
+   "category": "strength",
+   "roundStyle": "stations",
+   "items": [
+    {
+     "type": "rounds",
+     "id": "friday-main",
+     "count": 4,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-ab-press",
+       "role": "Incline press",
+       "rotates": "planner",
+       "variants": [
+        "bb-cable-chest-fly",
+        "bb-pec-deck-fly"
+       ],
+       "scheme": {
+        "reps": "6-9",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "clean reps on every set"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-ab-pull",
+       "role": "Pull",
+       "rotates": "planner",
+       "variants": [
+        "bb-machine-row",
+        "bb-single-arm-kneeling-pulldown"
+       ],
+       "scheme": {
+        "reps": "10-13",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "clean reps on every set"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-ab-hinge",
+       "role": "Hinge",
+       "rotates": "planner",
+       "variants": [
+        "trap-bar-deadlift",
+        "bb-romanian-deadlift"
+       ],
+       "scheme": {
+        "reps": "4-7",
+        "rounds": 4,
+        "progressionGate": "topSet",
+        "note": "practice note"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "exercise",
+       "exerciseId": "practice-rest-side-reach",
+       "note": "Between rounds: resting side reach, 30 s per side"
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 90
+    },
+    {
+     "type": "rounds",
+     "id": "friday-accessory",
+     "count": 3,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-ab-calves",
+       "role": "Calves · Seated Calf Press",
+       "rotates": "planner",
+       "variants": [
+        "practice-kettlebell-calf-raise",
+        "practice-one-leg-calf-raise",
+        "practice-slow-calf-raise"
+       ],
+       "scheme": {
+        "reps": "14-18",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-ab-biceps",
+       "role": "Biceps · Zone B",
+       "rotates": "planner",
+       "variants": [
+        "bb-barbell-curl",
+        "bb-preacher-curl",
+        "bb-ez-bar-curl"
+       ],
+       "scheme": {
+        "reps": "12-16",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-ab-single-leg",
+       "role": "Single leg · Zone A",
+       "rotates": "planner",
+       "variants": [
+        "bb-goblet-squat",
+        "bb-step-up"
+       ],
+       "scheme": {
+        "reps": "6-9",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note, per side"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 90
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "category": "mobility",
+   "id": "saturday",
+   "name": "Mobility · Fold",
+   "roundStyle": "circuit",
+   "items": [
+    {
+     "type": "rounds",
+     "count": 1,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-saturday-touch-before",
+       "role": "A1 · Fold Reach Check",
+       "variants": [
+        "practice-fold-check"
+       ],
+       "scheme": {
+        "reps": "1",
+        "rounds": 1,
+        "note": "practice note"
+       }
+      }
+     ]
+    },
+    {
+     "type": "rounds",
+     "count": 3,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-saturday-rolldown",
+       "role": "A1 · Wide Roll Down",
+       "variants": [
+        "practice-roll-down"
+       ],
+       "scheme": {
+        "reps": "4",
+        "rounds": 3,
+        "note": "practice note"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 45
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 45
+    },
+    {
+     "type": "rounds",
+     "count": 2,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-saturday-fold",
+       "role": "A1 · Raised Fold Lift",
+       "variants": [
+        "practice-wide-squat"
+       ],
+       "scheme": {
+        "reps": "4",
+        "rounds": 2,
+        "note": "practice note, per side"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 45
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 45
+    },
+    {
+     "type": "rounds",
+     "count": 1,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-saturday-hold",
+       "role": "A1 · Rear Thigh Hold",
+       "variants": [
+        "practice-hold-hip-front"
+       ],
+       "scheme": {
+        "reps": "150",
+        "rounds": 1,
+        "note": "practice note, per side"
+       }
+      }
+     ]
+    },
+    {
+     "type": "rounds",
+     "count": 1,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-saturday-touch-after",
+       "role": "A1 · Fold Reach Check",
+       "variants": [
+        "practice-fold-check"
+       ],
+       "scheme": {
+        "reps": "1",
+        "rounds": 1,
+        "note": "practice note"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "category": "cardio",
+   "id": "sunday",
+   "name": "Zone-2 Base Ride",
+   "roundStyle": "circuit",
+   "items": [
+    {
+     "type": "exercise",
+     "exerciseId": "base-ride-easy-start"
+    },
+    {
+     "type": "exercise",
+     "exerciseId": "base-ride-main-set"
+    },
+    {
+     "type": "exercise",
+     "exerciseId": "base-ride-cooldown"
+    }
+   ]
+  },
+  {
+   "id": "home-bonus-c",
+   "name": "Home",
+   "category": "strength",
+   "roundStyle": "stations",
+   "items": [
+    {
+     "type": "rounds",
+     "id": "home-bonus-c-main",
+     "count": 4,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-hc-press",
+       "role": "Overhead press",
+       "rotates": "planner",
+       "variants": [
+        "home-db-shoulder-press"
+       ],
+       "scheme": {
+        "reps": "7-10",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "clean reps on every set"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-hc-legs",
+       "role": "Leg compound",
+       "rotates": "planner",
+       "variants": [
+        "home-db-rfe-split-squat"
+       ],
+       "scheme": {
+        "reps": "9-14",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "practice note, per side"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-hc-pull",
+       "role": "Vertical pull",
+       "rotates": "planner",
+       "variants": [
+        "ring-pullup-feet-assisted"
+       ],
+       "scheme": {
+        "reps": "5-8",
+        "rounds": 4,
+        "progressionGate": "allSets",
+        "note": "clean reps on every set"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "exercise",
+       "exerciseId": "practice-rest-hip-switch",
+       "note": "Between rounds: resting hip switch, 30 s per side"
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "seconds": 90
+    },
+    {
+     "type": "rounds",
+     "id": "home-bonus-c-accessory",
+     "count": 3,
+     "items": [
+      {
+       "type": "slot",
+       "id": "pv-hc-hips",
+       "role": "Hips",
+       "rotates": "planner",
+       "variants": [
+        "copenhagen-plank"
+       ],
+       "scheme": {
+        "reps": "18-28",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note, per side"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-hc-triceps",
+       "role": "Triceps",
+       "rotates": "planner",
+       "variants": [
+        "home-db-overhead-triceps-extension"
+       ],
+       "scheme": {
+        "reps": "14-20",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       }
+      },
+      {
+       "type": "slot",
+       "id": "pv-hc-curl",
+       "role": "Knee flexion",
+       "rotates": "planner",
+       "variants": [
+        "ring-hamstring-curl"
+       ],
+       "scheme": {
+        "reps": "10-12",
+        "rounds": 3,
+        "progressionGate": "allSets",
+        "note": "practice note"
+       }
+      }
+     ],
+     "betweenRounds": [
+      {
+       "type": "rest",
+       "seconds": 90
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "category": "mobility",
+   "id": "break-hold",
+   "name": "Two-Minute Hold",
+   "purpose": "movement_break",
+   "roundStyle": "circuit",
+   "items": [
+    {
+     "type": "rounds",
+     "count": 1,
+     "items": [
+      {
+       "type": "slot",
+       "id": "break-hold-a1",
+       "role": "A1 · Rear Thigh Hold",
+       "variants": [
+        "practice-hold-inner-thigh",
+        "practice-hold-rear-thigh",
+        "practice-hold-side",
+        "practice-hold-calf-straight",
+        "practice-hold-calf-in",
+        "practice-hold-calf-out",
+        "practice-hold-hip-front",
+        "practice-hold-outer-hip"
+       ],
+       "scheme": {
+        "reps": "150",
+        "rounds": 1,
+        "note": "practice note"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "expected" : {
+    "assistanceLoadKg" : 0,
+    "contributesToHardSetVolume" : true,
+    "contributesToLoadedDurationProgress" : true,
+    "contributesToRelativeStrengthProgress" : false,
+    "contributesToStrengthProgress" : false,
+    "effectiveReps" : 30,
+    "effortDisplay" : "30 sec",
+    "effortLabel" : "sec",
+    "estimated1RMKg" : 45.35929094356398,
+    "isDurationBased" : true,
+    "isRepetitionBased" : false,
+    "loadDurationScoreKgSeconds" : 680.3893641534596,
+    "reps" : 30,
+    "requiresBodyWeightForStrengthProgress" : false,
+    "resultDisplay" : "50 lbs x 30 sec",
+    "tonnageKg" : 0,
+    "totalLoadKg" : 22.67964547178199,
+    "totalLoadLbs" : 50
+  },
+  "input" : {
+    "displayUnit" : "lbs",
+    "exerciseID" : "suitcase-hold-carry",
+    "fields" : [
+      {
+        "contributesToTotalLoad" : true,
+        "id" : "total-load",
+        "kind" : "weight",
+        "label" : "load",
+        "weightValue" : {
+          "unit" : "lbs",
+          "value" : 50
+        }
+      },
+      {
+        "contributesToTotalLoad" : false,
+        "id" : "reps",
+        "kind" : "number",
+        "label" : "sec",
+        "numberValue" : 30
+      }
+    ],
+    "intent" : "work"
+  },
+  "name" : "loaded-hold-duration"
+}

@@ -1,0 +1,3 @@
+// The developer's team, from a file git ignores (see
+// scripts/local.xcconfig.example). Simulator builds need none.
+#include? "../scripts/local.xcconfig"

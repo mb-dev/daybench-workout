@@ -1,0 +1,12 @@
+{
+  "expected" : {
+
+  },
+  "input" : {
+    "loadStep" : 5,
+    "minimumLoad" : 0,
+    "targetEffortValue" : 12,
+    "targetSource" : "doubleProgression"
+  },
+  "name" : "ramp-bodyweight"
+}

@@ -1,0 +1,594 @@
+{
+ "comment": "Mutations of scripts/program-schema/sample-program.json that the schema validator must refuse. \"swift\" says what the app's importer does with the same file: both test suites read this list, so the two validators cannot drift apart unnoticed. \"accept\" marks the places where the schema is deliberately stricter than the app.",
+ "base": "scripts/program-schema/sample-program.json",
+ "cases": [
+  {
+   "name": "unknown exercise in a slot",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "variants",
+      0
+     ],
+     "value": "bb-made-up-press"
+    },
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "pool",
+      0
+     ],
+     "value": "bb-made-up-press"
+    }
+   ]
+  },
+  {
+   "name": "fixed item needs a timed exercise",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      0,
+      "exerciseId"
+     ],
+     "value": "dumbbell-bench-press"
+    }
+   ]
+  },
+  {
+   "name": "weekday missing from the schedule",
+   "swift": "refuse",
+   "expect": "missing \"saturday\"",
+   "ops": [
+    {
+     "delete": [
+      "schedule",
+      "days",
+      "saturday"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "schedule points at an unknown day",
+   "swift": "refuse",
+   "expect": "no day with id",
+   "ops": [
+    {
+     "set": [
+      "schedule",
+      "days",
+      "saturday"
+     ],
+     "value": "sample-nowhere"
+    }
+   ]
+  },
+  {
+   "name": "schedule uses an unknown weekday",
+   "swift": "refuse",
+   "expect": "unknown key",
+   "ops": [
+    {
+     "set": [
+      "schedule",
+      "days",
+      "caturday"
+     ],
+     "value": "sample-rest"
+    }
+   ]
+  },
+  {
+   "name": "duplicate day id",
+   "swift": "refuse",
+   "expect": "used twice",
+   "ops": [
+    {
+     "set": [
+      "days",
+      5,
+      "id"
+     ],
+     "value": "sample-strength-a"
+    }
+   ]
+  },
+  {
+   "name": "duplicate slot id",
+   "swift": "refuse",
+   "expect": "already used",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      1,
+      "id"
+     ],
+     "value": "sample-a-press"
+    }
+   ]
+  },
+  {
+   "name": "variant missing from its pool",
+   "swift": "refuse",
+   "expect": "pool is missing",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "pool"
+     ],
+     "value": [
+      "incline-dumbbell-press"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rounds count of zero",
+   "swift": "refuse",
+   "expect": "at least 1",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "count"
+     ],
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "negative rest",
+   "swift": "refuse",
+   "expect": "at least 0",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "betweenRounds",
+      0,
+      "seconds"
+     ],
+     "value": -5
+    }
+   ]
+  },
+  {
+   "name": "unknown category",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "category"
+     ],
+     "value": "yoga"
+    }
+   ]
+  },
+  {
+   "name": "unknown round style",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "roundStyle"
+     ],
+     "value": "ladder"
+    }
+   ]
+  },
+  {
+   "name": "unknown ordering",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "ordering"
+     ],
+     "value": "random"
+    }
+   ]
+  },
+  {
+   "name": "unknown grip",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      1,
+      "variants",
+      0,
+      "grip"
+     ],
+     "value": "hook"
+    }
+   ]
+  },
+  {
+   "name": "unknown progression gate",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "scheme",
+      "progressionGate"
+     ],
+     "value": "someSets"
+    }
+   ]
+  },
+  {
+   "name": "unknown rotation mode",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "rotates"
+     ],
+     "value": "monthly"
+    }
+   ]
+  },
+  {
+   "name": "unknown between-rounds cadence",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "betweenRoundsCadence"
+     ],
+     "value": "random"
+    }
+   ]
+  },
+  {
+   "name": "unknown item type",
+   "swift": "refuse",
+   "expect": "is not allowed",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "type"
+     ],
+     "value": "superset"
+    }
+   ]
+  },
+  {
+   "name": "rep range runs high to low",
+   "swift": "refuse",
+   "expect": "high to low",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "scheme",
+      "reps"
+     ],
+     "value": "12-8"
+    }
+   ]
+  },
+  {
+   "name": "rep range is not a number",
+   "swift": "refuse",
+   "expect": "does not look like",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "scheme",
+      "reps"
+     ],
+     "value": "eight"
+    }
+   ]
+  },
+  {
+   "name": "slot without a role",
+   "swift": "refuse",
+   "expect": "missing \"role\"",
+   "ops": [
+    {
+     "delete": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "role"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wave key is not a number",
+   "swift": "refuse",
+   "expect": "key",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "schemeByWave",
+      "one"
+     ],
+     "value": {
+      "rounds": 3,
+      "reps": "8-12"
+     }
+    }
+   ]
+  },
+  {
+   "name": "tracked rotation points at an unknown day",
+   "swift": "refuse",
+   "expect": "no day with id",
+   "ops": [
+    {
+     "set": [
+      "trackedRotations",
+      0,
+      "dayId"
+     ],
+     "value": "sample-nowhere"
+    }
+   ]
+  },
+  {
+   "name": "pillar points at an unknown day",
+   "swift": "refuse",
+   "expect": "no day with id",
+   "ops": [
+    {
+     "set": [
+      "narrative",
+      "pillars",
+      0,
+      "dayIds",
+      0
+     ],
+     "value": "sample-nowhere"
+    }
+   ]
+  },
+  {
+   "name": "newer schema version",
+   "swift": "refuse",
+   "expect": "must be 1",
+   "ops": [
+    {
+     "set": [
+      "schema_version"
+     ],
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "wrong kind",
+   "swift": "refuse",
+   "expect": "must be \"program\"",
+   "ops": [
+    {
+     "set": [
+      "kind"
+     ],
+     "value": "programme"
+    }
+   ]
+  },
+  {
+   "name": "visit order names an unknown day",
+   "swift": "refuse",
+   "expect": "no day with id",
+   "ops": [
+    {
+     "set": [
+      "schedule",
+      "visitOrder"
+     ],
+     "value": {
+      "priority": "sample-strength-a",
+      "bonus": [
+       "sample-nowhere"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "date override on an impossible date",
+   "swift": "refuse",
+   "expect": "not a real calendar date",
+   "ops": [
+    {
+     "set": [
+      "schedule",
+      "dateOverrides"
+     ],
+     "value": {
+      "2026-02-30": {
+       "day": "sample-strength-a",
+       "replaces": "sample-strength-b"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "malformed version",
+   "swift": "refuse",
+   "expect": "does not look like",
+   "ops": [
+    {
+     "set": [
+      "version"
+     ],
+     "value": "v2"
+    }
+   ]
+  },
+  {
+   "name": "misspelled key on a slot",
+   "swift": "accept",
+   "expect": "unknown key",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "schemByWave"
+     ],
+     "value": {}
+    }
+   ]
+  },
+  {
+   "name": "unknown top-level key",
+   "swift": "accept",
+   "expect": "unknown key",
+   "ops": [
+    {
+     "set": [
+      "requires_packs"
+     ],
+     "value": [
+      "exercises-bodybuilding"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tracked rotation names a slot the day lacks",
+   "swift": "accept",
+   "expect": "has no slot",
+   "ops": [
+    {
+     "set": [
+      "trackedRotations",
+      0,
+      "slotId"
+     ],
+     "value": "sample-a-nothing"
+    }
+   ]
+  },
+  {
+   "name": "wave beyond the cycle",
+   "swift": "accept",
+   "expect": "only has waves",
+   "ops": [
+    {
+     "set": [
+      "days",
+      2,
+      "items",
+      1,
+      "items",
+      0,
+      "schemeByWave",
+      "9"
+     ],
+     "value": {
+      "rounds": 3,
+      "reps": "8-12"
+     }
+    }
+   ]
+  }
+ ]
+}

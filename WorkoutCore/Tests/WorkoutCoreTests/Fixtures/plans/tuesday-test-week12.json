@@ -1,0 +1,162 @@
+{
+  "category" : "Mobility",
+  "dayID" : "tuesday",
+  "dayName" : "Mobility · Upper",
+  "isTestWeek" : true,
+  "items" : [
+    {
+      "exerciseID" : "mobility-zone-two-spin",
+      "exerciseName" : "Zone-2 Spin",
+      "id" : "tuesday-mobility-zone-two-spin",
+      "optional" : false,
+      "prescription" : {
+        "timed" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 0,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "practice-post-side-easy",
+      "exerciseName" : "Easy Post Side Stretch",
+      "id" : "tuesday-r1-tue-m1",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "tue-m1",
+      "swapPool" : [
+        "practice-rack-side-stretch"
+      ]
+    },
+    {
+      "exerciseID" : "practice-bar-hang",
+      "exerciseName" : "Easy Bar Hang",
+      "id" : "tuesday-r1-tue-m4",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "tue-m4",
+      "swapPool" : [
+        "practice-upper-back-arch",
+        "practice-bar-hang",
+        "practice-post-side-stretch"
+      ]
+    },
+    {
+      "id" : "tuesday-r1-rest-45",
+      "optional" : false,
+      "prescription" : {
+        "rest" : {
+          "seconds" : 45
+        }
+      },
+      "role" : "rest",
+      "round" : 1,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "practice-post-side-easy",
+      "exerciseName" : "Easy Post Side Stretch",
+      "id" : "tuesday-r2-tue-m1",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "tue-m1",
+      "swapPool" : [
+        "practice-rack-side-stretch"
+      ]
+    },
+    {
+      "exerciseID" : "practice-bar-hang",
+      "exerciseName" : "Easy Bar Hang",
+      "id" : "tuesday-r2-tue-m4",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "tue-m4",
+      "swapPool" : [
+        "practice-upper-back-arch",
+        "practice-bar-hang",
+        "practice-post-side-stretch"
+      ]
+    },
+    {
+      "id" : "tuesday-r2-rest-45",
+      "optional" : false,
+      "prescription" : {
+        "rest" : {
+          "seconds" : 45
+        }
+      },
+      "role" : "rest",
+      "round" : 2,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "practice-post-side-easy",
+      "exerciseName" : "Easy Post Side Stretch",
+      "id" : "tuesday-r3-tue-m1",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "tue-m1",
+      "swapPool" : [
+        "practice-rack-side-stretch"
+      ]
+    },
+    {
+      "exerciseID" : "practice-bar-hang",
+      "exerciseName" : "Easy Bar Hang",
+      "id" : "tuesday-r3-tue-m4",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "tue-m4",
+      "swapPool" : [
+        "practice-upper-back-arch",
+        "practice-bar-hang",
+        "practice-post-side-stretch"
+      ]
+    }
+  ],
+  "roundStyle" : "circuit",
+  "wave" : 4
+}

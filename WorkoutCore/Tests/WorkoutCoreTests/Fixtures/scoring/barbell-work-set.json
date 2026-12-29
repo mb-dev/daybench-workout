@@ -1,0 +1,48 @@
+{
+  "expected" : {
+    "assistanceLoadKg" : 0,
+    "contributesToHardSetVolume" : true,
+    "contributesToLoadedDurationProgress" : false,
+    "contributesToRelativeStrengthProgress" : false,
+    "contributesToStrengthProgress" : true,
+    "effectiveReps" : 5,
+    "effortDisplay" : "5 reps",
+    "effortLabel" : "reps",
+    "estimated1RMKg" : 95.25451098148436,
+    "estimatedProgress1RMKg" : 95.25451098148436,
+    "isDurationBased" : false,
+    "isRepetitionBased" : true,
+    "loadDurationScoreKgSeconds" : 408.2336184920758,
+    "reps" : 5,
+    "requiresBodyWeightForStrengthProgress" : false,
+    "resultDisplay" : "180 lbs x 5 reps",
+    "tonnageKg" : 408.2336184920758,
+    "totalLoadKg" : 81.64672369841516,
+    "totalLoadLbs" : 180
+  },
+  "input" : {
+    "displayUnit" : "lbs",
+    "exerciseID" : "barbell-back-squat",
+    "fields" : [
+      {
+        "contributesToTotalLoad" : true,
+        "id" : "total-load",
+        "kind" : "weight",
+        "label" : "load",
+        "weightValue" : {
+          "unit" : "lbs",
+          "value" : 180
+        }
+      },
+      {
+        "contributesToTotalLoad" : false,
+        "id" : "reps",
+        "kind" : "number",
+        "label" : "reps",
+        "numberValue" : 5
+      }
+    ],
+    "intent" : "work"
+  },
+  "name" : "barbell-work-set"
+}

@@ -1,0 +1,1623 @@
+{
+  "exercises" : [
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=T08aJvhyj_M",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Sit in the adduction machine with the pads on the inside of the knees and the legs spread to the starting stretch. Squeeze the knees together, pause 1 second, then let the legs open slowly.",
+      "id" : "adduction-machine",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Adduction Machine",
+      "pattern" : "Adduction",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "machine-cluster",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Adduction pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=5O_Y9l__iao",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Sit in the abduction machine with the pads on the outside of the knees and the legs together. Push the knees apart, pause 1 second, then return slowly without letting the stack rest.",
+      "id" : "hip-abduction-machine",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Hip Abduction Machine",
+      "pattern" : "Abduction",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "machine-cluster",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Abduction pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "Grip rotates by program occurrence: pronated, neutral, or supinated; one shared progression history",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=gx0RWT7WbmA",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Set the assist weight (more assist = easier). Pull until the chin clears the bar; lower to a full hang.",
+      "id" : "pull-up",
+      "progressionType" : "assistance",
+      "load" : [
+        {
+          "field" : "assistance"
+        },
+        {
+          "field" : "added"
+        }
+      ],
+      "movesBodyweight" : true,
+      "name" : "Pull-Up",
+      "pattern" : "Vertical Pull",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Vertical Pull / Chin-Up",
+        "programRole" : "Anchor / Relative Strength",
+        "station" : "assisted-station",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Use bodyweight-aware effective load; assistance is subtracted, not rewarded."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=uW8aNI6EN30",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Set the assist weight (more assist = easier). Press to straight arms; lower until the shoulders pass the elbows.",
+      "id" : "dip",
+      "progressionType" : "assistance",
+      "load" : [
+        {
+          "field" : "assistance"
+        },
+        {
+          "field" : "added"
+        }
+      ],
+      "movesBodyweight" : true,
+      "name" : "Dip",
+      "pattern" : "Horizontal Push",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Horizontal Push / Dip",
+        "programRole" : "Relative Strength Target",
+        "station" : "assisted-station",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Score as bodyweight minus assistance; higher assistance is not stronger."
+      }
+    },
+    {
+      "authorNote" : "Start unloaded and add a held plate as needed",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=7Z-FQ_yA7uM",
+      "equipment" : [
+        "machine",
+        "plate"
+      ],
+      "howTo" : "Hips on the pad of a 45° back extension bench, ankles locked under the rollers, torso hanging down in a straight line off the hips. Start with no load; when needed, hold a plate flat against the chest. Hinge back up by squeezing the glutes and driving the hips forward until the body is a straight line, without hyperextending the lower back at the top. Lower back down under control to the same starting fold.",
+      "id" : "back-extension-bodyweight",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total",
+          "optional" : true
+        }
+      ],
+      "name" : "45° Back Extension",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=vXyQfubr6qE",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Hips on the pad of a 45° back extension bench, ankles locked under the rollers, one leg lifted off the footplate and floating free. Hinge back up on the working leg alone by squeezing the glute until the body is a straight line, then lower under control. Use bodyweight only.",
+      "id" : "back-extension-single-leg",
+      "progressionType" : "effort",
+      "name" : "45° Back Extension - Single-Leg",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=q6d-qN9Or3o",
+      "equipment" : [
+        "rack"
+      ],
+      "howTo" : "Kneel with a band anchored in front at chest height and looped around the torso. Lean back from the knees in a straight line as far as control allows, then use the band to return to upright.",
+      "id" : "band-assisted-reverse-nordic",
+      "progressionType" : "effort",
+      "name" : "Band-Assisted Reverse Nordic",
+      "notePrompt" : "For band-assisted levels, record band color or resistance and anchor height.",
+      "pattern" : "Knee Extension",
+      "progressionOptions" : [
+        {
+          "id" : "band-high-heavy",
+          "label" : "Band — High/Heavy"
+        },
+        {
+          "id" : "band-lower-lighter",
+          "label" : "Band — Lower/Lighter"
+        },
+        {
+          "id" : "bodyweight-arms-sides",
+          "label" : "Bodyweight — Arms at Sides"
+        },
+        {
+          "id" : "bodyweight-arms-chest",
+          "label" : "Bodyweight — Arms Crossed"
+        },
+        {
+          "id" : "bodyweight-arms-overhead",
+          "label" : "Bodyweight — Arms Overhead"
+        },
+        {
+          "id" : "weighted",
+          "label" : "Weighted — Plate at Chest",
+          "load" : {
+            "field" : "added",
+            "optional" : false
+          }
+        }
+      ],
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "assisted-station",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Use bodyweight-aware effective load; assistance is subtracted, not rewarded."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=my0tLDaWyDU",
+      "equipment" : [
+        "barbell",
+        "rack"
+      ],
+      "howTo" : "Bar set high on the traps (not the neck), feet shoulder-width, toes turned out slightly. Take a big breath, brace the trunk, and sit the hips back and down while keeping the chest tall and the bar path vertical over mid-foot. Drive up through the whole foot, hips and shoulders rising together — never hips-first, which turns the squat into a hinge.",
+      "id" : "barbell-back-squat",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Barbell Back Squat",
+      "pattern" : "Squat",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Squat / Knee-Dominant",
+        "programRole" : "Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare only to back squat variants."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=hQgFixeXdZo",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Hold dumbbells in both hands, standing in the same rack/DB area. Push the hips straight back while the dumbbells track down the front of the thighs, knees staying soft but not bending forward, until a strong hamstring stretch is felt. Drive the hips forward to stand tall, keeping the spine long and the dumbbells close. Lower for 3 s and pause 2 s at the bottom of the stretch.",
+      "id" : "barbell-romanian-deadlift",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell RDL · Two Dumbbells",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "One dumbbell held with both hands; logged load is that single dumbbell",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=qhbyMUADZUc",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Hold one dumbbell vertically with both hands in front of the hips. Keep the knees soft and push the hips straight back while the dumbbell drops between the thighs, close to the body. Stop at a strong hamstring stretch, then drive the hips forward to stand tall without leaning back.",
+      "id" : "single-dumbbell-romanian-deadlift",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Single-Dumbbell RDL",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "dumbbell",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact single-dumbbell exercise history; entered load is the one dumbbell's weight."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=VAtKKIl0v5Q",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Cables set at chest height, staggered stance for stability. Press both handles forward until the arms are extended, squeezing the chest at full extension, then control the return until the hands are back at chest level — the cable keeps tension on through the whole range, unlike a dumbbell press which unloads at the bottom.",
+      "id" : "cable-chest-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Cable Chest Press",
+      "pattern" : "Horizontal Push",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Horizontal Push / Dip",
+        "programRole" : "Anchor / Secondary",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=7BkgqzC6WsM",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Seated at the cable row station, knees soft, torso upright. Row the handle to the lower ribs by driving the elbows back and pinching the shoulder blades together, keeping the torso still rather than rocking back to add momentum, then let the arms extend fully forward under control.",
+      "id" : "cable-row",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Cable Row",
+      "pattern" : "Horizontal Pull",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Horizontal Pull / Row",
+        "programRole" : "Anchor / Balance",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=9zkP4Cd_cz0",
+      "equipment" : [
+        "dumbbell",
+        "bench"
+      ],
+      "howTo" : "Chest and torso supported flat against an incline bench set at 30-45°, a dumbbell in each hand hanging straight down. Row both dumbbells up toward the hips by driving the elbows back and squeezing the shoulder blades together, then lower under control to a full stretch. The chest support removes any lower-back involvement, so the lats and upper back do all the work.",
+      "id" : "chest-supported-db-row",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Chest-Supported DB Row",
+      "pattern" : "Horizontal Pull",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Horizontal Pull / Row",
+        "programRole" : "Anchor / Balance",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Horizontal Pull pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=5cTh21BfXzI",
+      "effortUnit" : "seconds",
+      "equipment" : [
+        "bench",
+        "bodyweight"
+      ],
+      "howTo" : "Top leg on the bench, hips lifted in a straight line. Hold 8-15 s per side. Three levels: knee on the bench, then ankle on the bench with the leg straight, then the same with a dumbbell resting on the top hip. Move up a level once both sides reach 15 s on every set. Start the stopwatch for the left side, stop it when you come down, switch, and start it again for the right.",
+      "id" : "copenhagen-plank",
+      "progressionType" : "effort",
+      "name" : "Copenhagen Plank",
+      "pattern" : "Adduction",
+      "progressionOptions" : [
+        {
+          "id" : "short-lever",
+          "label" : "Short Lever — Knee on Bench"
+        },
+        {
+          "id" : "long-lever",
+          "label" : "Long Lever — Ankle on Bench"
+        },
+        {
+          "id" : "long-lever-weighted",
+          "label" : "Long Lever — Dumbbell on Hip",
+          "load" : {
+            "field" : "added",
+            "optional" : false
+          }
+        }
+      ],
+      "sides" : "blocked",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Adduction pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=jX5uOMaSC4g",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Seated in the Cybex Bravo with the handles set at shoulder height, back flat against the pad. Press the handles up and slightly forward along the machine's guided path until the arms extend, then control the return to shoulder height. The cam's counterweighting varies resistance through the range, so focus on a smooth press rather than fighting a sticking point.",
+      "id" : "cybex-bravo-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Cybex Bravo Press",
+      "pattern" : "Vertical Push",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Vertical Push / Shoulder Press",
+        "programRole" : "Secondary / Anchor",
+        "station" : "functional-cable",
+        "sources" : [
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "Life Fitness Cybex Bravo Advanced",
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=5dr9GnW1wrU",
+      "effortUnit" : "seconds",
+      "equipment" : [
+        "rack",
+        "bodyweight"
+      ],
+      "howTo" : "Hang from a pull-up bar with a full grip, arms straight, shoulders relaxed down away from the ears rather than shrugged up. Let the whole body hang passively — spine, shoulders, and grip all decompressing under bodyweight — for the prescribed time. Stay passive; end the hang when grip, not shoulders, gives out.",
+      "id" : "dead-hang",
+      "progressionType" : "effort",
+      "name" : "Dead Hang",
+      "pattern" : "Core",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Grip / Shoulder Capacity",
+        "programRole" : "Core / Shoulder Support",
+        "station" : "assisted-station",
+        "sources" : [
+          "StrongFirst: Seven Basic Human Movements",
+          "NASM OPT Model update",
+          "Strength training versus stretching ROM review",
+          "Science for Sport: Basic Movement Patterns"
+        ],
+        "trackingRule" : "Track seconds and bodyweight context; do not force load-based strength scoring."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=CWsxP4xat9M",
+      "equipment" : [
+        "barbell",
+        "plate"
+      ],
+      "howTo" : "Set the bar on the floor over mid-foot. Brace, hinge down with a long spine, take the slack out of the bar, and drive the floor away. Stand tall without leaning back, then return the bar under control. Pull from the floor without standing on a plate or riser.",
+      "id" : "barbell-deadlift",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Barbell Deadlift",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=ZaDlbm8E8Tg",
+      "equipment" : [
+        "dumbbell",
+        "bench"
+      ],
+      "howTo" : "Flat bench, a dumbbell in each hand at chest level, elbows under the wrists at roughly 45-75° from the torso. Press up and slightly in until the arms are extended without the dumbbells touching, then lower under control back to chest height. Keep the shoulder blades pinned to the bench throughout rather than letting them roll forward at the top.",
+      "id" : "dumbbell-bench-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell Bench Press",
+      "pattern" : "Horizontal Push",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Horizontal Push / Dip",
+        "programRole" : "Anchor / Secondary",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Horizontal Push pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=Qc4L9I3pHnw",
+      "equipment" : [
+        "dumbbell",
+        "bench"
+      ],
+      "howTo" : "Lying across a bench with just the upper back supported, holding one dumbbell with both hands straight above the chest. Keeping a slight bend in the elbows, lower the dumbbell back and down in an arc until a stretch is felt across the lats and chest, then pull it back over the chest along the same arc. Hips stay low throughout rather than rising to help.",
+      "id" : "dumbbell-pullover",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell Pullover",
+      "pattern" : "Vertical Pull",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Vertical Pull / Chin-Up",
+        "programRole" : "Anchor / Relative Strength",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Pull pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=qEwKCR5JCog",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Standing, a dumbbell in each hand at shoulder height, palms facing forward. Brace the trunk and press both dumbbells straight overhead until the arms are extended, without leaning back to help — that's the lower back bailing out the shoulders. Lower under control back to shoulder height.",
+      "id" : "dumbbell-shoulder-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell Shoulder Press",
+      "pattern" : "Vertical Push",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Vertical Push / Shoulder Press",
+        "programRole" : "Secondary / Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Push pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=mjnHCfFCV2k",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Seated, working-side elbow braced on the same-side knee, forearm starting across the body holding a light dumbbell. Rotate the forearm outward like opening a door, keeping the elbow pinned to the knee so only the shoulder rotates, then return under control. Light load is the point here — this is rotator-cuff capacity work, not a strength lift.",
+      "id" : "elbow-on-knee-external-rotation",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Elbow-on-Knee External Rotation",
+      "pattern" : "Rotator Cuff",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Rotator Cuff pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=7pyxT5hqmQY",
+      "equipment" : [
+        "barbell",
+        "rack"
+      ],
+      "howTo" : "Bar racked across the front delts, elbows lifted high to make a shelf — if the elbows drop, the bar rolls forward and the set is over. The front load forces a more upright torso than a back squat, so sit straight down between the heels rather than hinging back. Stand by driving the elbows up first, which keeps the torso vertical through the sticking point.",
+      "id" : "front-squat",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Front Squat",
+      "pattern" : "Squat",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Squat / Knee-Dominant",
+        "programRole" : "Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Squat pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=5ofUYbge_hg",
+      "equipment" : [
+        "rack",
+        "bodyweight"
+      ],
+      "howTo" : "Hang from a rack bar or pull-up bar, arms straight, legs straight. Raise the straight legs toward horizontal by tilting the pelvis and flexing the hips, resisting any swing, then lower under control. Harder than the bent-knee version.",
+      "id" : "garhammer-raise",
+      "progressionType" : "effort",
+      "name" : "Garhammer Raise",
+      "pattern" : "Core",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Core / Trunk Control",
+        "programRole" : "Core / Fallback",
+        "station" : "open-floor",
+        "sources" : [
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Core pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=l7OroezzX9k",
+      "equipment" : [
+        "rack",
+        "bodyweight"
+      ],
+      "howTo" : "Hang from a rack bar or pull-up bar, arms straight. Curl the knees up toward the chest by posteriorly tilting the pelvis first, then flexing the hips, keeping the motion controlled rather than swinging the legs up with momentum. Lower back to a full hang under control before the next rep.",
+      "id" : "hanging-knee-raise",
+      "progressionType" : "effort",
+      "name" : "Hanging Knee Raise",
+      "pattern" : "Core",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Core / Trunk Control",
+        "programRole" : "Core / Fallback",
+        "station" : "assisted-station",
+        "sources" : [
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Core pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=SGHnCftrZkA",
+      "equipment" : [
+        "bodyweight",
+        "dumbbell"
+      ],
+      "howTo" : "Long split stance, back leg straight-ish with just the ball of the foot down, front shin roughly vertical at the bottom. Lower straight down until the back knee nearly grazes the floor, staying tall through the torso, then drive up through the front heel. Holding dumbbells at the sides or a barbell on the back adds load once bodyweight depth is easy.",
+      "id" : "heavy-split-squat",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Heavy Split Squat",
+      "pattern" : "Squat",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Squat / Knee-Dominant",
+        "programRole" : "Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Squat pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=8iPEnn-ltC8",
+      "equipment" : [
+        "dumbbell",
+        "bench"
+      ],
+      "howTo" : "Set an incline bench to 30-45° and hold a dumbbell in each hand at chest level. Press up and slightly together over the upper chest, not straight over the face, then lower to the same start point each rep. The incline shifts emphasis toward the upper chest and front delts.",
+      "id" : "incline-dumbbell-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Incline Dumbbell Press",
+      "pattern" : "Horizontal Push",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Horizontal Push / Dip",
+        "programRole" : "Anchor / Secondary",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Horizontal Push pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=9inxLLbsQPw",
+      "equipment" : [
+        "kettlebell"
+      ],
+      "howTo" : "Hold one kettlebell in the hand opposite the standing leg. Push the hips straight back, free leg reaching behind, until the hamstring loads hard, then drive the hips forward to stand. Keep hips and shoulders square; finish one side, then switch.",
+      "id" : "kb-romanian-deadlift",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Single-Leg KB Romanian Deadlift",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=L9VlR9yq904",
+      "equipment" : [
+        "kettlebell"
+      ],
+      "howTo" : "Kettlebell racked at one shoulder, elbow tucked close to the ribs. Press straight overhead until the arm is extended, resisting any lean or side-bend away from the load, then lower back to the racked position under control. Complete all reps on one side before switching to the other.",
+      "id" : "kb-shoulder-press-single-arm",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "KB Shoulder Press, Single-Arm",
+      "pattern" : "Vertical Push",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Vertical Push / Shoulder Press",
+        "programRole" : "Secondary / Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Push pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=uIqBBwJsdas",
+      "equipment" : [
+        "keiser"
+      ],
+      "howTo" : "Standing at the Keiser cable/hip-extension attachment, the cuff around one ankle, standing leg slightly bent. Hinge forward at the hip while the cuffed leg extends straight back, keeping the standing knee soft and the back flat, then squeeze the glute to return to standing. The standing leg's balance demand is as much the point as the working leg's hip extension.",
+      "id" : "keiser-hip-extension-one-leg-rdl",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "air"
+        }
+      ],
+      "name" : "Keiser Hip Extension / One-Leg RDL",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "keiser-rack",
+        "sources" : [
+          "Keiser rack exercise menu",
+          "Keiser Infinity functional trainer equipment context",
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Keep Keiser resistance as its own variant; do not compare directly with plates."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=2QA6ssvIdUo",
+      "equipment" : [
+        "keiser",
+        "rack"
+      ],
+      "howTo" : "Keiser rack attachment set at hip height, gripping the handles with a flat back and soft knees. Push the hips straight back while the torso hinges forward, keeping the handles close to the body, until a stretch is felt through the hamstrings, then drive the hips forward to stand tall. The pneumatic resistance keeps tension through the whole range the way a barbell RDL does.",
+      "id" : "keiser-rack-rdl",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "air"
+        }
+      ],
+      "name" : "Keiser-Rack RDL",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "keiser-rack",
+        "sources" : [
+          "Keiser rack exercise menu",
+          "Keiser Infinity functional trainer equipment context",
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Keep Keiser resistance as its own variant; do not compare directly with plates."
+      }
+    },
+    {
+      "category" : "strength",
+      "equipment" : [
+        "keiser"
+      ],
+      "howTo" : "Stand with feet hip-width at the Keiser press, one handle in the working hand. Press straight overhead without leaning or crunching sideways toward the working arm; that resisted side-bend is the added demand over the two-arm press. Lower under control and switch sides after the prescribed reps.",
+      "id" : "keiser-single-arm-shoulder-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "air"
+        }
+      ],
+      "name" : "Keiser Single-Arm Shoulder Press",
+      "pattern" : "Vertical Push",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Vertical Push / Shoulder Press",
+        "programRole" : "Secondary / Anchor",
+        "station" : "keiser-rack",
+        "sources" : [
+          "Keiser rack exercise menu",
+          "Keiser Infinity functional trainer equipment context",
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Keep Keiser resistance as its own variant; do not compare directly with plates."
+      }
+    },
+    {
+      "authorNote" : "Standing Power Rack press with the Keiser lightweight bar; 1 lb pneumatic steps",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=ozqgzQi2ibE",
+      "equipment" : [
+        "keiser",
+        "barbell",
+        "rack"
+      ],
+      "howTo" : "At the Keiser Power Rack, reduce resistance to zero before connecting the Keiser lightweight bar to both pulley links with the overhead extension straps. Set the catches around shoulder height. Stand inside the rack with hands just outside shoulder width, brace the trunk, and press the lightweight bar overhead without leaning back. Lower under control to shoulder height. Use the displayed pneumatic resistance as the logged load; this setup does not use plates or the Olympic-bar attachment.",
+      "id" : "keiser-standing-shoulder-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "air"
+        }
+      ],
+      "name" : "Keiser Rack Shoulder Press",
+      "pattern" : "Vertical Push",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Vertical Push / Shoulder Press",
+        "programRole" : "Secondary / Anchor",
+        "station" : "keiser-rack",
+        "sources" : [
+          "Keiser rack exercise menu",
+          "Keiser Power Rack Operation Manual",
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Log the Power Rack's displayed pneumatic resistance in 1 lb steps; the lightweight bar is constant."
+      }
+    },
+    {
+      "authorNote" : "Cable, wide overhand grip",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=CAwf7n6Luuc",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Seated at the lat pulldown, thighs braced under the pad, overhand (pronated) grip just outside shoulder width — the wide overhand grip biases lat width and keeps the biceps out of the pull; grip is part of the exercise, so a different grip is logged as its own variant. Pull the bar down to the upper chest by driving the elbows down and back, leading with the lats rather than the arms, then let the bar rise back to full arm extension under control without shrugging the shoulders up to meet it.",
+      "id" : "lat-pulldown",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Lat Pulldown (Wide Overhand)",
+      "pattern" : "Vertical Pull",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Vertical Pull / Chin-Up",
+        "programRole" : "Anchor / Relative Strength",
+        "station" : "machine-cluster",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Pull pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "V-handle, neutral grip",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=CAwf7n6Luuc",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Seated at the lat pulldown with the V-handle, thighs braced under the pad, palms facing each other, hands close. The neutral grip is the shoulder-friendliest and biases the lower lats, so loads run heavier than the wide overhand version. Pull the handle to the upper chest with the elbows driving down in front of the body, then return to full extension under control. A different grip is a different exercise - strength histories stay separate.",
+      "id" : "lat-pulldown-neutral-close",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Lat Pulldown (Neutral Close-Grip)",
+      "pattern" : "Vertical Pull",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Vertical Pull / Chin-Up",
+        "programRole" : "Anchor / Relative Strength",
+        "station" : "machine-cluster",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Pull pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=_95-vz83X4M",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Seated in the leg extension machine, pad resting just above the ankles, back flat against the seat. Extend both knees until the legs are straight, pausing briefly at the top, then lower under control back to the starting bend. A straightforward knee-extension-only movement — the point is isolating that capacity, not chasing heavy load.",
+      "id" : "leg-extension",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Leg Extension",
+      "pattern" : "Knee Extension",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Knee Extension pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=PgpQ4-jHiq4",
+      "equipment" : [
+        "dumbbell",
+        "bench"
+      ],
+      "howTo" : "One knee and hand braced on a bench, torso roughly parallel to the floor, the working arm hanging straight down holding a dumbbell. Row the elbow back past the ribs without letting the torso rotate open toward the working side, then lower to a full stretch. Bracing the free hand against rotation is the main technical demand this row adds over a two-arm version.",
+      "id" : "one-arm-db-row",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "1-Arm DB Row",
+      "pattern" : "Horizontal Pull",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Horizontal Pull / Row",
+        "programRole" : "Anchor / Balance",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Horizontal Pull pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=axgv7H_VQOo",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Stand sideways to a cable or band anchor, holding the handle at the chest with both hands. Press the handle straight out in front of the chest and hold briefly, resisting the anchor's pull trying to rotate the torso toward it, then pull back to the chest under control. All the work is in NOT rotating — the arms pressing out are just what creates the rotational pull to resist.",
+      "id" : "pallof-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Pallof Press",
+      "pattern" : "Carry / Core",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Core / Anti-Rotation / Carry",
+        "programRole" : "Core / Fourth Slot",
+        "station" : "varies",
+        "sources" : [
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Carry / Core pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=a8HQo8z20Uo",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Dumbbells racked at the shoulders, feet hip-width. Dip straight down a few inches by bending the knees, then drive up hard through the legs and use that momentum to help press the dumbbells overhead — the legs, not just the shoulders, are what makes this heavier than a strict press. Lower back to the shoulders under control between reps.",
+      "id" : "push-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Push Press",
+      "pattern" : "Vertical Push",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Vertical Push / Shoulder Press",
+        "programRole" : "Secondary / Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Push pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "Two dumbbells; log the weight of ONE dumbbell. Separate from the gym dumbbell press so home loads never feed gym targets",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=e_f5oodNEcI",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Stand tall with a dumbbell in each hand at shoulder height, palms facing forward, ribs down and glutes squeezed. Press both dumbbells straight overhead until the arms are extended, without leaning back to help, then lower under control to shoulder height. Log the weight of one dumbbell.",
+      "id" : "home-db-shoulder-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell Shoulder Press, Standing (Home)",
+      "pattern" : "Vertical Push",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Vertical Push / Shoulder Press",
+        "programRole" : "Secondary / Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Push pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "Two levels: both feet on the floor, then back foot on a chair or couch. Bodyweight until 12 per side, then two dumbbells; log the weight of ONE dumbbell, or leave load empty for bodyweight",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=yAsy-VHC9VM",
+      "equipment" : [
+        "dumbbell",
+        "bodyweight"
+      ],
+      "howTo" : "Pick the level where you can get at least 8 clean reps per side. Both feet on floor: long split stance, back heel up, lower straight down until the back knee nearly touches the floor with the front shin roughly vertical, then drive up through the front heel. Rear foot elevated: the same, with the back foot resting laces-down on a chair or couch. Lower for 3 seconds. Finish all reps on one leg, then switch. Start with no weight and leave the load empty; once every set reaches 12 per side, move up a level, and at the top level add a dumbbell in each hand and log the weight of one dumbbell.",
+      "id" : "home-db-rfe-split-squat",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total",
+          "optional" : true
+        }
+      ],
+      "name" : "Split Squat (Home)",
+      "pattern" : "Single-Leg Squat",
+      "progressionOptions" : [
+        {
+          "id" : "feet-on-floor",
+          "label" : "Both Feet on Floor"
+        },
+        {
+          "id" : "rear-foot-elevated",
+          "label" : "Rear Foot Elevated"
+        }
+      ],
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Single-Leg Squat / Quad Strength",
+        "programRole" : "Anchor / Unilateral",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Single-Leg Squat pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "Bodyweight, heels in low rings",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=gnQeG5LXUbI",
+      "equipment" : [
+        "rings",
+        "bodyweight"
+      ],
+      "howTo" : "Lie on your back with the heels in rings hung low, legs straight, hips lifted into a bridge. Pull the heels toward the glutes by bending the knees while keeping the hips high, then extend the legs back out slowly. Lowering the hips or sagging mid-rep means the set is over. Slow the way out to make it harder.",
+      "id" : "ring-hamstring-curl",
+      "progressionType" : "effort",
+      "name" : "Ring Hamstring Curl",
+      "pattern" : "Knee Flexion",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Knee Flexion / Hamstring Curl",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Knee Flexion pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "One dumbbell held with both hands; the logged load is that single dumbbell",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=7h3lG2WnLXg",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Stand or sit tall holding one dumbbell with both hands under its top plate, arms straight overhead and elbows pointing forward. Bend the elbows to lower the dumbbell behind the head as far as is comfortable, keeping the upper arms still, then extend back to full lockout. The stretch at the bottom is the point; do not cut it short.",
+      "id" : "home-db-overhead-triceps-extension",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Overhead Dumbbell Triceps Extension (Home)",
+      "pattern" : "Triceps Extension",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Triceps / Elbow Extension",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Triceps Extension pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "Bodyweight, hanging from rings",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=UW8qTHKB0-s",
+      "equipment" : [
+        "rings",
+        "bodyweight"
+      ],
+      "howTo" : "Hang from the rings, arms straight, rings turned out slightly for a stable grip. Curl the knees up toward the chest by tilting the pelvis first, then flexing the hips, controlling the motion rather than swinging — the rings' instability makes controlling the swing harder than on a fixed bar. Lower back to a full hang between reps.",
+      "id" : "ring-knee-raise",
+      "progressionType" : "effort",
+      "name" : "Ring Knee Raise",
+      "pattern" : "Core",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Core / Trunk Control",
+        "programRole" : "Core / Fallback",
+        "station" : "open-floor",
+        "sources" : [
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Core pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "Bodyweight; note foot position and assistance level each session (more upright, one foot, toes = less assistance)",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=AwkXY76KnJs",
+      "equipment" : [
+        "rings",
+        "bodyweight"
+      ],
+      "howTo" : "Rings hang in a neutral grip and rotate freely with the pull - the shoulder-friendliest vertical-pull grip there is. Set up overhead, feet on the ground out in front, body leaned back at an angle — the more upright the body, the more the legs assist and the easier the pull. Pull the chest up toward the rings by driving the elbows down and back, then lower under control. Progress by walking the feet forward (more lean, less leg help), standing on one foot, or coming up onto the toes.",
+      "id" : "ring-pullup-feet-assisted",
+      "progressionType" : "effort",
+      "name" : "Ring Pull-Up, Feet-Assisted (Neutral)",
+      "pattern" : "Vertical Pull",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Vertical Pull / Chin-Up",
+        "programRole" : "Anchor / Relative Strength",
+        "station" : "assisted-station",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Use bodyweight-aware effective load; assistance is subtracted, not rewarded."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=L9VlR9yq904",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Standing, one dumbbell at shoulder height. Press straight overhead while resisting the urge to lean or side-bend away from the load — the free hand can rest on the hip as a light check on trunk position, not to assist the press. Lower under control and complete all reps on one side before switching.",
+      "id" : "single-arm-dumbbell-press",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Single-Arm Dumbbell Press",
+      "pattern" : "Vertical Push",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Vertical Push / Shoulder Press",
+        "programRole" : "Secondary / Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Push pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=kwkO8pO6JCQ",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Facing a high cable, arms straight out in front holding the bar overhand, slight forward hinge at the hips (grip choice matters little here - the locked elbows already remove the biceps from the movement). Keeping the arms straight throughout, pull the bar down in an arc to the thighs by driving the shoulders down and back, then let it rise back to the start under control. The locked elbows isolate the lats without any biceps assistance.",
+      "id" : "straight-arm-pulldown",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Straight-Arm Pulldown",
+      "pattern" : "Vertical Pull",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Vertical Pull / Chin-Up",
+        "programRole" : "Anchor / Relative Strength",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Pull pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=y-hn_Ha1-RE",
+      "effortUnit" : "seconds",
+      "equipment" : [
+        "dumbbell",
+        "kettlebell"
+      ],
+      "howTo" : "Hold one heavy dumbbell or kettlebell at your side. Carry one heavy weight 30-40 s, tall and level, then switch hands. Start the stopwatch for the left hand, stop it when you set the weight down, switch, and start it again for the right.",
+      "id" : "suitcase-hold-carry",
+      "progressionType" : "effort",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Suitcase Carry",
+      "pattern" : "Carry / Core",
+      "sides" : "blocked",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Core / Anti-Lateral Flexion",
+        "programRole" : "Core / Fourth Slot",
+        "station" : "open-floor",
+        "sources" : [
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Track load-duration by side when possible; seconds are the effort unit."
+      }
+    },
+    {
+      "category" : "strength",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Facing away from the Synergy 360's low cable/rope attachment, feet shoulder-width, rope pulled through between the legs. Hinge forward at the hips, letting the rope pull back between the thighs while keeping the back flat and knees soft, then drive the hips forward to standing, finishing with a glute squeeze. This trains the hinge pattern without any weight to balance overhead.",
+      "id" : "synergy-360-pull-through",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Synergy 360 Pull-Through",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=PWJU5grrh4Y",
+      "equipment" : [
+        "barbell"
+      ],
+      "howTo" : "Stand inside the trap bar, hands on the neutral handles at the sides. The centered load lets the torso stay more upright than a barbell pull, splitting the difference between a squat and a hinge — push the floor away through the whole foot and stand up tall, keeping the bar close to the body throughout.",
+      "id" : "trap-bar-deadlift",
+      "progressionType" : "load",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Trap Bar Deadlift",
+      "pattern" : "Hinge",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "cardio",
+      "cue" : "Easy spin to open the session - settle into 125-135 bpm.",
+      "durationSeconds" : 600,
+      "equipment" : [
+        "bike"
+      ],
+      "id" : "mobility-zone-two-spin",
+      "metrics" : [
+        "resistance",
+        "cadence",
+        "wattage"
+      ],
+      "name" : "Zone-2 Spin",
+      "pattern" : "Bike",
+      "targetHeartRate" : "125-135",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Bike pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "cardio",
+      "durationSeconds" : 300,
+      "equipment" : [
+        "bike"
+      ],
+      "id" : "base-ride-easy-start",
+      "metrics" : [
+        "resistance",
+        "cadence",
+        "wattage"
+      ],
+      "name" : "Bike Easy Start",
+      "pattern" : "Bike",
+      "targetCadence" : "70-90",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Bike pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "cardio",
+      "durationSeconds" : 1320,
+      "equipment" : [
+        "bike"
+      ],
+      "id" : "base-ride-main-set",
+      "metrics" : [
+        "resistance",
+        "cadence",
+        "wattage"
+      ],
+      "name" : "Main Set",
+      "pattern" : "Bike",
+      "targetCadence" : "80-95",
+      "targetHeartRate" : "125-135",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Bike pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "cardio",
+      "durationSeconds" : 180,
+      "equipment" : [
+        "bike"
+      ],
+      "id" : "base-ride-cooldown",
+      "metrics" : [
+        "resistance",
+        "cadence",
+        "wattage"
+      ],
+      "name" : "Cool-down",
+      "pattern" : "Bike",
+      "targetCadence" : "60-85",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Bike pattern charts for coverage."
+      }
+    }
+  ],
+  "id" : "exercises-core",
+  "kind" : "exercise-pack",
+  "schema_version" : 2,
+  "version" : "2.0",
+  "since" : 2
+}

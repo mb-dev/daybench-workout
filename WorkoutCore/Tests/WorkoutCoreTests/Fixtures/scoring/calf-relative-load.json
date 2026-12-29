@@ -1,0 +1,54 @@
+{
+  "expected" : {
+    "assistanceLoadKg" : 0,
+    "contributesToHardSetVolume" : true,
+    "contributesToLoadedDurationProgress" : false,
+    "contributesToRelativeStrengthProgress" : true,
+    "contributesToStrengthProgress" : false,
+    "effectiveReps" : 8,
+    "effortDisplay" : "8 reps",
+    "effortLabel" : "reps",
+    "estimated1RMKg" : 11.49102037236954,
+    "estimatedProgress1RMKg" : 114.9102037236954,
+    "isDurationBased" : false,
+    "isRepetitionBased" : true,
+    "loadDurationScoreKgSeconds" : 72.57486550970236,
+    "percentOfBodyweightSingle" : 1.4074074074074074,
+    "relativeStrengthLoadKg" : 90.71858188712795,
+    "reps" : 8,
+    "requiresBodyWeightForStrengthProgress" : true,
+    "resultDisplay" : "20 lbs x 8 reps",
+    "tonnageKg" : 72.57486550970236,
+    "totalLoadKg" : 9.071858188712795,
+    "totalLoadLbs" : 20
+  },
+  "input" : {
+    "bodyWeight" : {
+      "unit" : "lbs",
+      "value" : 180
+    },
+    "displayUnit" : "lbs",
+    "exerciseID" : "practice-one-leg-calf-raise",
+    "fields" : [
+      {
+        "contributesToTotalLoad" : true,
+        "id" : "total-load",
+        "kind" : "weight",
+        "label" : "load",
+        "weightValue" : {
+          "unit" : "lbs",
+          "value" : 20
+        }
+      },
+      {
+        "contributesToTotalLoad" : false,
+        "id" : "reps",
+        "kind" : "number",
+        "label" : "reps",
+        "numberValue" : 8
+      }
+    ],
+    "intent" : "work"
+  },
+  "name" : "calf-relative-load"
+}

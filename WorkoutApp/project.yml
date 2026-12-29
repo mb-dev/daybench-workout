@@ -1,0 +1,339 @@
+name: WorkoutApp
+options:
+  bundleIdPrefix: com.moshechen.workoutapp
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+# The signing team is in the local settings file, which may be absent.
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    # deploy.py overrides this with a monotonically increasing local build
+    # number so watchOS recognizes every pushed companion as an update.
+    CURRENT_PROJECT_VERSION: 5
+
+packages:
+  WorkoutCore:
+    path: ../WorkoutCore
+  # Snapshot goldens: evaluated Prefire first — its codegen plugin
+  # (`#Preview` → test) needs a build-tool plugin wired into the target's
+  # build phases, more moving parts than was worth stabilizing.
+  # swift-snapshot-testing directly (`assertSnapshot(of:as:)`) needed
+  # nothing beyond an SPM dependency and a plain `import`, so that's what
+  # `DesignWallTests` uses.
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    from: 1.17.0
+
+# App tests run on the made-up programs the package tests use.
+schemes:
+  WorkoutApp:
+    build:
+      targets:
+        WorkoutApp: all
+    test:
+      macroExpansion: WorkoutApp
+      targets:
+        - WorkoutAppTests
+        - WorkoutAppUITests
+      environmentVariables:
+        WORKOUT_CONTENT_DIR: $(SRCROOT)/../WorkoutCore/Tests/Fixtures/content
+        WORKOUT_DEFAULT_PROGRAM: practice-week
+  # The snapshots use the made-up drills and the starter program.
+  DesignWall:
+    build:
+      targets:
+        DesignWall: all
+    test:
+      macroExpansion: DesignWall
+      targets:
+        - DesignWallTests
+      environmentVariables:
+        WORKOUT_CONTENT_DIR: $(SRCROOT)/../WorkoutCore/Tests/Fixtures/content
+
+targetTemplates:
+  WorkoutAppBase:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: App
+      - path: Models
+      - path: DesignSystem
+      - path: Views
+      - path: Services
+      - path: AppSupport
+      - path: Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.WorkoutApp
+        PRODUCT_NAME: WorkoutApp
+        INFOPLIST_FILE: SupportingFiles/Info.plist
+        # iPhone-only: the app is designed portrait-only for iPhone (+
+        # watch); shipping the iPad family would require all four
+        # orientations for multitasking (App Store validation).
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_EMIT_LOC_STRINGS: YES
+    entitlements:
+      path: SupportingFiles/WorkoutApp.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.moshechen.workoutapp
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.moshechen.workoutapp.WorkoutApp
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.developer.healthkit: true
+    dependencies:
+      - package: WorkoutCore
+      - package: WorkoutCore
+        product: WorkoutFlow
+
+targets:
+  WorkoutApp:
+    templates:
+      - WorkoutAppBase
+    dependencies:
+      - target: WorkoutWatchApp
+        embed: true
+      - target: WorkoutWidgets
+        embed: true
+    postCompileScripts:
+      # Style feedback only — never blocks a build. `.swiftlint.yml`'s
+      # comment-hygiene/glyph/Date()/ForEach custom rules are `error`
+      # severity there (so `scripts/lint.sh` and an agent's own pre-commit
+      # pass treat them as hard failures), but this phase downgrades every
+      # line to a warning before Xcode sees it — Xcode fails a build on
+      # any script-phase output matching `error:`, regardless of the
+      # script's own exit code.
+      - name: SwiftLint (warning-only)
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "${CONFIGURATION}" != "Debug" ]; then
+            echo "Skipping SwiftLint for ${CONFIGURATION}; run scripts/lint.sh before committing."
+            exit 0
+          fi
+
+          if which swiftlint > /dev/null; then
+            swiftlint lint --config "${SRCROOT}/../.swiftlint.yml" --quiet | sed -E 's/(: )error(:)/\1warning\2/'
+          else
+            echo "warning: SwiftLint not installed — run scripts/lint.sh or 'brew install swiftlint'"
+          fi
+          exit 0
+
+  WorkoutWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Widgets
+      # Task #2 (Live Activity): `SessionLiveActivityAttributes` is the
+      # ONE data contract between the app and this extension — listed
+      # explicitly here (rather than duplicated) so both targets compile
+      # the exact same file; `AppSupport` is already a WorkoutApp source
+      # path, this just adds the same file to this target too.
+      - path: AppSupport/LiveActivity/SessionLiveActivityAttributes.swift
+      # The shared theme tokens (judgment/zone/day colors) — the widget
+      # renders the same colors the app does, from the same file.
+      - path: DesignSystem/Theme.swift
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.WorkoutApp.WorkoutWidgets
+        PRODUCT_NAME: WorkoutWidgets
+        INFOPLIST_FILE: Widgets/SupportingFiles/Info.plist
+        SWIFT_EMIT_LOC_STRINGS: YES
+        SKIP_INSTALL: YES
+    # URGENT FIX (coordinator, device-build break): NO entitlements file
+    # at all for this target — the app-groups entitlement it carried was
+    # never actually needed for the Live Activity (ActivityKit delivers
+    # `ContentState` directly; this extension never reads a shared
+    # container) and its provisioning couldn't satisfy the capability on
+    # a real device ("No Accounts" for minting a new profile), breaking
+    # `xcodebuild ... -destination id=<device>` while simulator stayed
+    # fine (no provisioning enforcement there).
+    #
+    # Task #3 (home-screen widget) DOES genuinely need shared-container
+    # data — "today's workout" depends on `ProgramProgressStore`'s start
+    # date and "week adherence" depends on real `WorkoutSession` rows,
+    # neither of which the widget process can see any other way. The
+    # widget (`Widgets/HomeWidget.swift`) is fully built against
+    # `WorkoutFlow.makeSharedModelContainerIfAvailable()` and reads real
+    # data the moment this entitlement comes back — until then it falls
+    # back to an "Open WorkoutApp" placeholder rather than crashing. THE
+    # ONE-LINE RE-ENABLE, once the owner has done the one-time Xcode GUI
+    # step (signed-in account, App Groups capability registered for this
+    # target — a headless `xcodegen generate` + `xcodebuild` can't do
+    # that step for you): uncomment the block below.
+    # entitlements:
+    #   path: Widgets/SupportingFiles/WorkoutWidgets.entitlements
+    #   properties:
+    #     com.apple.security.application-groups:
+    #       - group.com.moshechen.workoutapp
+    dependencies:
+      - package: WorkoutCore
+      # Task #3 (home-screen widget): reads the shared SwiftData store
+      # (`WorkoutSession`) via `makeSharedModelContainerIfAvailable()` and
+      # the plan-vs-done judgment (`showingUpDays`) — both live in
+      # `WorkoutFlow`, not the base `WorkoutCore` product.
+      - package: WorkoutCore
+        product: WorkoutFlow
+
+  WorkoutWatchApp:
+    type: application
+    platform: watchOS
+    deploymentTarget: "11.0"
+    # No `AppSupport` — the watch is an HR broadcaster plus a read-only
+    # display of the phone's current sets (`WatchSessionCard`); it has no
+    # `SessionAnnouncing` implementation to supply and no SwiftData
+    # stack to build; `Watch/` is the whole app.
+    sources:
+      - path: Watch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.WorkoutApp.watchkitapp
+        PRODUCT_NAME: WorkoutWatchApp
+        INFOPLIST_FILE: SupportingFiles/Watch-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_EMIT_LOC_STRINGS: YES
+    entitlements:
+      path: SupportingFiles/WorkoutWatchApp.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.moshechen.workoutapp
+        com.apple.developer.healthkit: true
+    dependencies:
+      - package: WorkoutCore
+      - package: WorkoutCore
+        product: WorkoutFlow
+
+  WorkoutWatchAppTests:
+    type: bundle.unit-test
+    platform: watchOS
+    deploymentTarget: "11.0"
+    sources:
+      - path: Tests/WorkoutWatchAppTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.WorkoutWatchAppTests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: WorkoutWatchApp
+      - package: WorkoutCore
+
+  # Tracker #29: the Design Wall — one giant sectioned ScrollView rendering
+  # every screen of the app at 393pt width with deterministic fixture data,
+  # replacing `design/exploration/*.html` as the exploration medium (owner
+  # approves a cell on the Wall; approval promotes its rule into
+  # `docs/design-decisions.md` and its pixels into a snapshot golden).
+  # Runs on Apple Silicon Macs via "Designed for iPhone" (a plain iOS-
+  # platform app needs no special config for that run destination) — kept
+  # OUT of `WorkoutApp`'s `dependencies:` so it never ships in the app
+  # bundle. Shares `Views`/`Models`/`Services`/`AppSupport` with
+  # `WorkoutApp` (same pattern `WorkoutWidgets` already uses for one file,
+  # scaled up) rather than forking a second copy of every screen.
+  DesignWall:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Models
+      - path: DesignSystem
+      # Tracker #42 (native Mac via Catalyst): `RootView.swift` is the
+      # real app's tab-hosting entry point (`WorkoutApp.swift`'s
+      # `WindowGroup`) — DesignWall's own entry is `DesignWallApp` →
+      # `DesignWallRootView` and never instantiates it. Excluded here
+      # (rather than platform-gated with `#if`) because RootView pulls in
+      # app-only wiring — `WidgetCenter`, the HealthKit/watch-mirroring
+      # coordinators, Live Activity hooks — that has no reason to exist
+      # in the Wall's build at all, Catalyst or not. This only works
+      # because the four tabs' shared `AppTab` type lives in its own
+      # file (`Views/AppTab.swift`) instead of nested inside `RootView`
+      # — every other screen's `@Binding var selectedTab: AppTab` still
+      # resolves with `RootView.swift` absent.
+      - path: Views
+        excludes:
+          - "RootView.swift"
+      - path: Services
+      - path: AppSupport
+      - path: Assets.xcassets
+      - path: DesignWall
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.DesignWall
+        PRODUCT_NAME: DesignWall
+        INFOPLIST_FILE: DesignWall/SupportingFiles/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_EMIT_LOC_STRINGS: YES
+        # Tracker #42: a native, double-clickable, resizable Mac app —
+        # no simulator, no Xcode. DesignWall ONLY (never WorkoutApp/
+        # WorkoutWidgets/WorkoutWatchApp) — it has no HealthKit/CloudKit/
+        # widget/watch entitlements to reconcile with Catalyst, unlike
+        # the real app.
+        SUPPORTS_MACCATALYST: YES
+        DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
+    dependencies:
+      - package: WorkoutCore
+      - package: WorkoutCore
+        product: WorkoutFlow
+
+  # Tracker #29 step 6: the snapshot golden suite. A separate test target
+  # (rather than folding into `WorkoutAppTests`) because it depends on
+  # `DesignWall` (for `WallCell`/`DesignRuleCard`/`TempoBenchCatalog`) and
+  # on the `SnapshotTesting` package — neither of which the app's own unit
+  # tests need.
+  DesignWallTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: DesignWallTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.DesignWallTests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: DesignWall
+      - package: WorkoutCore
+      - package: WorkoutCore
+        product: WorkoutFlow
+      - package: SnapshotTesting
+
+  WorkoutAppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Tests/WorkoutAppUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.WorkoutAppUITests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: WorkoutApp
+
+  WorkoutAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Tests/WorkoutAppTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moshechen.workoutapp.WorkoutAppTests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: WorkoutApp
+      - package: WorkoutCore
+      - package: WorkoutCore
+        product: WorkoutFlow

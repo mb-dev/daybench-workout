@@ -1,0 +1,55 @@
+# Xcode
+**/*.xcodeproj/xcuserdata/
+**/*.xcodeproj/project.xcworkspace/xcuserdata/
+**/*.xcworkspace/xcuserdata/
+DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xccheckout
+*.moved-aside
+*.xcuserstate
+
+# Build
+build/
+/tmp/workout-build/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Android / Gradle
+android/.gradle/
+android/.kotlin/
+
+# macOS
+.DS_Store
+*.swp
+
+# idb / scripts
+/tmp/idb-companion.log
+/tmp/screen-*.png
+
+# Generated validation artifacts — point-in-time evidence plus the year audit,
+# which is regenerated deterministically by FullYearWalkScenarioTests.
+validation/
+
+# Local Claude Code state (.claude/agents/ IS committed — it defines the team)
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# CocoaPods (if ever added)
+Pods/
+
+# MCP todo list
+.mcp-todos.json
+phone-data/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Settings of one developer and one Mac, and their own notes.
+scripts/local.xcconfig
+CLAUDE.local.md

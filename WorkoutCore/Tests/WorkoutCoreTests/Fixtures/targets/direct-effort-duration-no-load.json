@@ -1,0 +1,29 @@
+{
+  "expected" : {
+    "displayText" : "45 sec",
+    "effortValue" : 45,
+    "source" : "doubleProgression"
+  },
+  "input" : {
+    "effortStep" : 5,
+    "effortUnitLabel" : "sec",
+    "fallback" : {
+      "isSameExercise" : true
+    },
+    "hasLoad" : false,
+    "history" : [
+      {
+        "dayOffset" : 0,
+        "effortValue" : 40
+      }
+    ],
+    "kind" : {
+      "type" : "directEffort"
+    },
+    "loadDirection" : "moreIsProgress",
+    "loadStep" : 5,
+    "loadUnitLabel" : "lb",
+    "minimumLoad" : 0
+  },
+  "name" : "direct-effort-duration-no-load"
+}

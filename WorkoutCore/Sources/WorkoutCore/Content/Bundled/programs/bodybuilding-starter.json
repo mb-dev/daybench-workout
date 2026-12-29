@@ -1,0 +1,380 @@
+{
+  "days": [
+    {
+      "category": "strength",
+      "id": "bb-push",
+      "name": "Push · Chest, Shoulders & Triceps",
+      "ordering": "slotMajor",
+      "restSeconds": 120,
+      "roundStyle": "stations",
+      "items": [
+        {
+          "type": "slot",
+          "id": "bb-push-1",
+          "pool": [
+            "bb-barbell-bench-press",
+            "dumbbell-bench-press",
+            "bb-machine-chest-press"
+          ],
+          "role": "Flat press",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "6-10",
+            "rounds": 4
+          },
+          "variants": [
+            "bb-barbell-bench-press"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-push-2",
+          "pool": [
+            "incline-dumbbell-press",
+            "bb-incline-barbell-press",
+            "bb-machine-chest-press"
+          ],
+          "role": "Incline press",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "8-12",
+            "rounds": 3
+          },
+          "variants": [
+            "incline-dumbbell-press"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-push-3",
+          "pool": [
+            "bb-seated-dumbbell-shoulder-press",
+            "bb-barbell-overhead-press",
+            "bb-machine-shoulder-press"
+          ],
+          "role": "Shoulder press",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "8-12",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-seated-dumbbell-shoulder-press"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-push-4",
+          "pool": [
+            "bb-dumbbell-lateral-raise",
+            "bb-cable-lateral-raise"
+          ],
+          "role": "Side delts",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "12-20",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-dumbbell-lateral-raise"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-push-5",
+          "pool": [
+            "bb-cable-pressdown",
+            "bb-overhead-cable-extension",
+            "bb-ez-bar-skull-crusher",
+            "dip"
+          ],
+          "role": "Triceps",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "10-15",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-cable-pressdown"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "strength",
+      "id": "bb-pull",
+      "name": "Pull · Back & Biceps",
+      "ordering": "slotMajor",
+      "restSeconds": 120,
+      "roundStyle": "stations",
+      "items": [
+        {
+          "type": "slot",
+          "id": "bb-pull-1",
+          "pool": [
+            "lat-pulldown",
+            "pull-up"
+          ],
+          "role": "Vertical pull",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "8-12",
+            "rounds": 4
+          },
+          "variants": [
+            { "exerciseId": "lat-pulldown", "grip": "pronated" }
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-pull-2",
+          "pool": [
+            "bb-seated-cable-row",
+            "chest-supported-db-row",
+            "bb-barbell-row",
+            "bb-machine-row"
+          ],
+          "role": "Row",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "8-12",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-seated-cable-row"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-pull-3",
+          "pool": [
+            "bb-reverse-pec-deck",
+            "bb-cable-face-pull",
+            "bb-dumbbell-rear-delt-fly"
+          ],
+          "role": "Rear delts",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "12-20",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-reverse-pec-deck"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-pull-4",
+          "pool": [
+            "bb-dumbbell-curl",
+            "bb-barbell-curl",
+            "bb-hammer-curl",
+            "bb-cable-curl",
+            "bb-preacher-curl"
+          ],
+          "role": "Biceps",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "10-15",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-dumbbell-curl"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-pull-5",
+          "pool": [
+            "bb-dumbbell-shrug",
+            "bb-barbell-shrug"
+          ],
+          "role": "Traps",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "10-15",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-dumbbell-shrug"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "strength",
+      "id": "bb-legs",
+      "name": "Legs · Quads, Hamstrings & Calves",
+      "ordering": "slotMajor",
+      "restSeconds": 120,
+      "roundStyle": "stations",
+      "items": [
+        {
+          "type": "slot",
+          "id": "bb-legs-1",
+          "pool": [
+            "barbell-back-squat",
+            "bb-goblet-squat",
+            "bb-leg-press",
+            "bb-hack-squat"
+          ],
+          "role": "Squat",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "6-10",
+            "rounds": 4
+          },
+          "variants": [
+            "barbell-back-squat"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-legs-2",
+          "pool": [
+            "bb-romanian-deadlift",
+            "barbell-romanian-deadlift",
+            "back-extension-bodyweight",
+            "bb-hip-thrust"
+          ],
+          "role": "Hinge",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "8-12",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-romanian-deadlift"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-legs-3",
+          "pool": [
+            "bb-walking-lunge",
+            "bb-bulgarian-split-squat",
+            "bb-step-up"
+          ],
+          "role": "Single leg",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "8-12",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-walking-lunge"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-legs-4",
+          "pool": [
+            "bb-seated-leg-curl",
+            "bb-lying-leg-curl",
+            "leg-extension"
+          ],
+          "role": "Hamstring curl",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "10-15",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-seated-leg-curl"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-legs-5",
+          "pool": [
+            "bb-standing-calf-raise",
+            "bb-seated-dumbbell-calf-raise"
+          ],
+          "role": "Calves",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "10-15",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-standing-calf-raise"
+          ]
+        },
+        {
+          "type": "slot",
+          "id": "bb-legs-6",
+          "pool": [
+            "bb-cable-crunch",
+            "hanging-knee-raise",
+            "bb-ab-wheel-rollout",
+            "bb-plank"
+          ],
+          "role": "Core",
+          "scheme": {
+            "progressionGate": "allSets",
+            "reps": "12-15",
+            "rounds": 3
+          },
+          "variants": [
+            "bb-cable-crunch"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "cardio",
+      "id": "bb-rest",
+      "name": "Rest & Recovery",
+      "roundStyle": "circuit",
+      "items": [
+        {
+          "type": "exercise",
+          "exerciseId": "bb-easy-walk"
+        }
+      ]
+    }
+  ],
+  "id": "bodybuilding-starter",
+  "kind": "program",
+  "name": "Bodybuilding Starter",
+  "narrative": {
+    "pillars": [
+      {
+        "category": "strength",
+        "dayIds": [
+          "bb-push",
+          "bb-pull",
+          "bb-legs"
+        ],
+        "focus": "Straight sets, full-body coverage across the week, double progression per exercise.",
+        "name": "Push / Pull / Legs",
+        "weeklyTarget": "3 sessions"
+      }
+    ],
+    "progression": {
+      "name": "Double Progression",
+      "rules": [
+        "Hit the top of the rep range on all sets before adding load.",
+        "Add the smallest jump the equipment allows, then earn the reps back.",
+        "Swap exercises inside the same slot when equipment is taken - progress carries by movement pattern.",
+        "Rest about two minutes between sets; longer on the big lifts is fine."
+      ],
+      "summary": "Work each exercise inside its rep range. When every set hits the top of the range with clean form, add weight next time and build back up."
+    }
+  },
+  "schedule": {
+    "days": {
+      "friday": "bb-legs",
+      "monday": "bb-push",
+      "saturday": "bb-rest",
+      "sunday": "bb-rest",
+      "thursday": "bb-rest",
+      "tuesday": "bb-rest",
+      "wednesday": "bb-pull"
+    }
+  },
+  "version": "2",
+  "schema_version": 1,
+  "subtitle": "Push, pull, legs — straight sets, three days a week, double progression.",
+  "trackedRotations": []
+}

@@ -1,0 +1,31 @@
+{
+  "expected" : {
+    "displayText" : "beat 70×8",
+    "effortValue" : 8,
+    "loadValue" : 70,
+    "source" : "bestPattern"
+  },
+  "input" : {
+    "effortStep" : 1,
+    "effortUnitLabel" : "reps",
+    "fallback" : {
+      "effortValue" : 8,
+      "isSameExercise" : false,
+      "loadValue" : 70
+    },
+    "hasLoad" : true,
+    "history" : [
+
+    ],
+    "kind" : {
+      "lower" : 6,
+      "type" : "rangedEffort",
+      "upper" : 10
+    },
+    "loadDirection" : "moreIsProgress",
+    "loadStep" : 5,
+    "loadUnitLabel" : "lb",
+    "minimumLoad" : 0
+  },
+  "name" : "fallback-best-pattern"
+}

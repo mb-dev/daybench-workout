@@ -1,0 +1,499 @@
+{
+  "category" : "Strength",
+  "dayID" : "monday",
+  "dayName" : "Squat Day · Zone A+B",
+  "isTestWeek" : false,
+  "items" : [
+    {
+      "exerciseID" : "bb-landmine-squat",
+      "exerciseName" : "Landmine Squat",
+      "id" : "monday-r1-mon-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            3,
+            5
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "mon-a1",
+      "swapPool" : [
+        "bb-landmine-squat",
+        "bb-goblet-squat",
+        "bb-hack-squat"
+      ]
+    },
+    {
+      "exerciseID" : "bb-barbell-row",
+      "exerciseName" : "Barbell Row",
+      "id" : "monday-r1-mon-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            12
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "mon-a3",
+      "swapPool" : [
+        "bb-barbell-row",
+        "bb-machine-row",
+        "bb-seated-cable-row"
+      ]
+    },
+    {
+      "exerciseID" : "bb-incline-barbell-press",
+      "exerciseName" : "Incline Barbell Press",
+      "id" : "monday-r1-mon-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            7,
+            10
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "mon-a2",
+      "swapPool" : [
+        "bb-incline-barbell-press",
+        "bb-machine-chest-press",
+        "cable-chest-press"
+      ]
+    },
+    {
+      "exerciseID" : "bb-plank",
+      "exerciseName" : "Plank",
+      "id" : "monday-r1-mon-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "seconds",
+          "reps" : [
+            35,
+            50
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "mon-a5",
+      "swapPool" : [
+        "bb-plank",
+        "suitcase-hold-carry",
+        "bb-cable-crunch"
+      ]
+    },
+    {
+      "exerciseID" : "bb-nordic-curl",
+      "exerciseName" : "Nordic Curl",
+      "id" : "monday-r1-mon-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            10,
+            14
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "mon-a4",
+      "swapPool" : [
+        "bb-romanian-deadlift",
+        "bb-nordic-curl"
+      ]
+    },
+    {
+      "exerciseID" : "practice-rest-chest",
+      "exerciseName" : "Resting Chest Stretch",
+      "id" : "monday-r1-practice-rest-chest",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "restStretch",
+      "round" : 1,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "bb-landmine-squat",
+      "exerciseName" : "Landmine Squat",
+      "id" : "monday-r2-mon-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            3,
+            5
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "mon-a1",
+      "swapPool" : [
+        "bb-landmine-squat",
+        "bb-goblet-squat",
+        "bb-hack-squat"
+      ]
+    },
+    {
+      "exerciseID" : "bb-barbell-row",
+      "exerciseName" : "Barbell Row",
+      "id" : "monday-r2-mon-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            12
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "mon-a3",
+      "swapPool" : [
+        "bb-barbell-row",
+        "bb-machine-row",
+        "bb-seated-cable-row"
+      ]
+    },
+    {
+      "exerciseID" : "bb-incline-barbell-press",
+      "exerciseName" : "Incline Barbell Press",
+      "id" : "monday-r2-mon-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            7,
+            10
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "mon-a2",
+      "swapPool" : [
+        "bb-incline-barbell-press",
+        "bb-machine-chest-press",
+        "cable-chest-press"
+      ]
+    },
+    {
+      "exerciseID" : "bb-plank",
+      "exerciseName" : "Plank",
+      "id" : "monday-r2-mon-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "seconds",
+          "reps" : [
+            35,
+            50
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "mon-a5",
+      "swapPool" : [
+        "bb-plank",
+        "suitcase-hold-carry",
+        "bb-cable-crunch"
+      ]
+    },
+    {
+      "exerciseID" : "bb-nordic-curl",
+      "exerciseName" : "Nordic Curl",
+      "id" : "monday-r2-mon-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            10,
+            14
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "mon-a4",
+      "swapPool" : [
+        "bb-romanian-deadlift",
+        "bb-nordic-curl"
+      ]
+    },
+    {
+      "exerciseID" : "practice-rest-chest",
+      "exerciseName" : "Resting Chest Stretch",
+      "id" : "monday-r2-practice-rest-chest",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "restStretch",
+      "round" : 2,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "bb-landmine-squat",
+      "exerciseName" : "Landmine Squat",
+      "id" : "monday-r3-mon-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            3,
+            5
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "mon-a1",
+      "swapPool" : [
+        "bb-landmine-squat",
+        "bb-goblet-squat",
+        "bb-hack-squat"
+      ]
+    },
+    {
+      "exerciseID" : "bb-barbell-row",
+      "exerciseName" : "Barbell Row",
+      "id" : "monday-r3-mon-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            12
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "mon-a3",
+      "swapPool" : [
+        "bb-barbell-row",
+        "bb-machine-row",
+        "bb-seated-cable-row"
+      ]
+    },
+    {
+      "exerciseID" : "bb-incline-barbell-press",
+      "exerciseName" : "Incline Barbell Press",
+      "id" : "monday-r3-mon-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            7,
+            10
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "mon-a2",
+      "swapPool" : [
+        "bb-incline-barbell-press",
+        "bb-machine-chest-press",
+        "cable-chest-press"
+      ]
+    },
+    {
+      "exerciseID" : "bb-plank",
+      "exerciseName" : "Plank",
+      "id" : "monday-r3-mon-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "seconds",
+          "reps" : [
+            35,
+            50
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "mon-a5",
+      "swapPool" : [
+        "bb-plank",
+        "suitcase-hold-carry",
+        "bb-cable-crunch"
+      ]
+    },
+    {
+      "exerciseID" : "bb-nordic-curl",
+      "exerciseName" : "Nordic Curl",
+      "id" : "monday-r3-mon-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            10,
+            14
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "mon-a4",
+      "swapPool" : [
+        "bb-romanian-deadlift",
+        "bb-nordic-curl"
+      ]
+    },
+    {
+      "exerciseID" : "practice-rest-chest",
+      "exerciseName" : "Resting Chest Stretch",
+      "id" : "monday-r3-practice-rest-chest",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "restStretch",
+      "round" : 3,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "bb-landmine-squat",
+      "exerciseName" : "Landmine Squat",
+      "id" : "monday-r4-mon-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            3,
+            5
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "mon-a1",
+      "swapPool" : [
+        "bb-landmine-squat",
+        "bb-goblet-squat",
+        "bb-hack-squat"
+      ]
+    },
+    {
+      "exerciseID" : "bb-barbell-row",
+      "exerciseName" : "Barbell Row",
+      "id" : "monday-r4-mon-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            12
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "mon-a3",
+      "swapPool" : [
+        "bb-barbell-row",
+        "bb-machine-row",
+        "bb-seated-cable-row"
+      ]
+    },
+    {
+      "exerciseID" : "bb-incline-barbell-press",
+      "exerciseName" : "Incline Barbell Press",
+      "id" : "monday-r4-mon-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            7,
+            10
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "mon-a2",
+      "swapPool" : [
+        "bb-incline-barbell-press",
+        "bb-machine-chest-press",
+        "cable-chest-press"
+      ]
+    },
+    {
+      "exerciseID" : "bb-plank",
+      "exerciseName" : "Plank",
+      "id" : "monday-r4-mon-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "seconds",
+          "reps" : [
+            35,
+            50
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "mon-a5",
+      "swapPool" : [
+        "bb-plank",
+        "suitcase-hold-carry",
+        "bb-cable-crunch"
+      ]
+    },
+    {
+      "exerciseID" : "bb-nordic-curl",
+      "exerciseName" : "Nordic Curl",
+      "id" : "monday-r4-mon-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            10,
+            14
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "mon-a4",
+      "swapPool" : [
+        "bb-romanian-deadlift",
+        "bb-nordic-curl"
+      ]
+    }
+  ],
+  "notes" : "Between rounds: resting chest stretch, 30 s per side",
+  "roundStyle" : "stations",
+  "wave" : 4
+}

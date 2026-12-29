@@ -1,0 +1,1738 @@
+{
+  "exercises" : [
+    {
+      "category" : "strength",
+      "cue" : "Row the bar down, drive up",
+      "demoUrl" : "https://www.youtube.com/watch?v=lWFknlOTbyM",
+      "equipment" : [
+        "barbell",
+        "bench",
+        "rack"
+      ],
+      "howTo" : "Set the safeties and unrack with the shoulder blades pinned. Lower to mid-chest, press to lockout.",
+      "id" : "bb-barbell-bench-press",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Barbell Bench Press",
+      "pattern" : "Horizontal Push",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Horizontal Press pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=P8Hx90LdGH4",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Set the seat so handles sit at mid-chest. Press to a soft lockout and resist the weight all the way back.",
+      "id" : "bb-machine-chest-press",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Machine Chest Press",
+      "pattern" : "Horizontal Press",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "machine-cluster",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Horizontal Press pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=TT0ZIuESaL0",
+      "equipment" : [
+        "barbell",
+        "bench",
+        "rack"
+      ],
+      "howTo" : "Bench at 30-45° in the rack. Lower the bar to the upper chest, press up and slightly back to lockout over the shoulders.",
+      "id" : "bb-incline-barbell-press",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Incline Barbell Press",
+      "pattern" : "Incline Press",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Incline Press pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=uJV_PE1V_PI",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Cables at chest height, slight forward lean. Sweep the handles together in a hug with a fixed elbow bend — the arc does the work, not a press.",
+      "id" : "bb-cable-chest-fly",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Cable Chest Fly",
+      "pattern" : "Chest Fly",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=3jYo5cMU3d4",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Forearms or hands on the pads, elbows slightly bent. Squeeze the pads together, pause a beat, open back to a comfortable stretch.",
+      "id" : "bb-pec-deck-fly",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Pec Deck Fly",
+      "pattern" : "Chest Fly",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Chest Fly pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=rO_iEImwHyo",
+      "equipment" : [
+        "dumbbell",
+        "bench"
+      ],
+      "howTo" : "Back supported, dumbbells at ear height. Press overhead until arms are straight; lower under control to the ears, not the shoulders.",
+      "id" : "bb-seated-dumbbell-shoulder-press",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Seated Dumbbell Shoulder Press",
+      "pattern" : "Vertical Press",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Press pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=KP1sYz2VICk",
+      "equipment" : [
+        "barbell",
+        "rack"
+      ],
+      "howTo" : "Standing, bar at the collarbone, glutes tight. Press overhead moving your head slightly back then through; lock out with the bar over mid-foot.",
+      "id" : "bb-barbell-overhead-press",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Barbell Overhead Press",
+      "pattern" : "Vertical Press",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Press pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=3R14MnZbcpw",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Seat set so handles start at ear height. Press to a soft lockout; lower until upper arms are just below parallel.",
+      "id" : "bb-machine-shoulder-press",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Machine Shoulder Press",
+      "pattern" : "Vertical Press",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "machine-cluster",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Press pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Lead with the elbows",
+      "demoUrl" : "https://www.youtube.com/watch?v=PzsMitRdI_8",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Slight elbow bend, raise the dumbbells out to shoulder height leading with the elbows, then lower slower than you lifted.",
+      "id" : "bb-dumbbell-lateral-raise",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell Lateral Raise",
+      "pattern" : "Lateral Raise",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Lateral Raise pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=qitQHqNZbeM",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Cable at the low setting, standing side-on. Raise the handle across your body out to shoulder height; constant tension beats momentum.",
+      "id" : "bb-cable-lateral-raise",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Cable Lateral Raise",
+      "pattern" : "Lateral Raise",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=-zLyUAo1gMw",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Elbows pinned to your sides, press the attachment down to full lockout and control it back to chest height without the elbows drifting.",
+      "id" : "bb-cable-pressdown",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Cable Pressdown",
+      "pattern" : "Triceps Extension",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=57fWTQID-1Y",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Facing away from a low cable, arms overhead with elbows tight. Extend to lockout — the stretch at the bottom is the point; don't cut it short.",
+      "id" : "bb-overhead-cable-extension",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Overhead Cable Extension",
+      "pattern" : "Triceps Extension",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=GaK2da6B2zM",
+      "equipment" : [
+        "barbell",
+        "bench"
+      ],
+      "howTo" : "Lying on a bench, lower the EZ bar to just behind the top of your head by bending only the elbows, then extend back to lockout.",
+      "id" : "bb-ez-bar-skull-crusher",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "EZ-Bar Skull Crusher",
+      "pattern" : "Triceps Extension",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Triceps Extension pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=7BkgqzC6WsM",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Chest tall, pull the handle to your lower ribs, squeeze the shoulder blades together, then let the weight pull you into a full stretch.",
+      "id" : "bb-seated-cable-row",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Seated Cable Row",
+      "pattern" : "Horizontal Row",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=FWJR5Ve8bnQ",
+      "equipment" : [
+        "barbell"
+      ],
+      "howTo" : "Hinge to roughly 45°, bar hanging at the knees. Row to the lower ribs without standing up; lower under control.",
+      "id" : "bb-barbell-row",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Barbell Row",
+      "pattern" : "Horizontal Row",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Horizontal Row pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=ATSe9hLlf1A",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Chest against the pad, pull the handles to your sides, drive the elbows back and squeeze before returning to a full stretch.",
+      "id" : "bb-machine-row",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Machine Row",
+      "pattern" : "Horizontal Row",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "machine-cluster",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Horizontal Row pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=dC7jhEk-29A",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Face the pad, arms slightly bent. Sweep the handles back until they're in line with your shoulders; pause, return slowly.",
+      "id" : "bb-reverse-pec-deck",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Reverse Pec Deck",
+      "pattern" : "Rear Delt Fly",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Rear Delt Fly pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=rep-qVOkqgk",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Rope at face height. Pull toward your eyes while spreading the rope, ending with upper arms in line with your shoulders and thumbs back.",
+      "id" : "bb-cable-face-pull",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Cable Face Pull",
+      "pattern" : "Rear Delt Fly",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=buuYPLVXsJg",
+      "equipment" : [
+        "dumbbell",
+        "bench"
+      ],
+      "howTo" : "Seated and folded forward or chest on an incline bench. With a slight elbow bend, raise the dumbbells out to the sides at shoulder line.",
+      "id" : "bb-dumbbell-rear-delt-fly",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell Rear Delt Fly",
+      "pattern" : "Rear Delt Fly",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Rear Delt Fly pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=cJRVVxmytaM",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Dumbbells at your sides, shrug straight up toward the ears, hold a beat at the top, lower fully. No rolling.",
+      "id" : "bb-dumbbell-shrug",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell Shrug",
+      "pattern" : "Shrug",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Shrug pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=NAqCVe2mwzM",
+      "equipment" : [
+        "barbell",
+        "rack"
+      ],
+      "howTo" : "Bar at arm's length from the rack. Shrug straight up, pause at the top, lower to a full stretch without bending the elbows.",
+      "id" : "bb-barbell-shrug",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Barbell Shrug",
+      "pattern" : "Shrug",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Shrug pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=ykJmrZ5v0Oo",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Curl both dumbbells with elbows staying at your sides, rotating palms up through the lift; lower slower than you lifted.",
+      "id" : "bb-dumbbell-curl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell Curl",
+      "pattern" : "Curl",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Curl pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=QZEqB6wUPxQ",
+      "equipment" : [
+        "barbell"
+      ],
+      "howTo" : "Shoulder-width grip, elbows pinned. Curl to shoulder height without swinging the torso; control the descent fully.",
+      "id" : "bb-barbell-curl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Barbell Curl",
+      "pattern" : "Curl",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Curl pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=BRVDS6HVR9Q",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Neutral grip, thumbs up the whole way. Curl and lower under control — hits the brachialis and forearms harder than a supinated curl.",
+      "id" : "bb-hammer-curl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Hammer Curl",
+      "pattern" : "Curl",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Curl pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=2MUEL4nL6hA",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Low cable with a straight or EZ attachment. Curl with pinned elbows; the cable keeps tension at the bottom where dumbbells go slack.",
+      "id" : "bb-cable-curl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Cable Curl",
+      "pattern" : "Curl",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=AR-oARBkYxI",
+      "equipment" : [
+        "machine",
+        "bench"
+      ],
+      "howTo" : "Upper arms fixed on the preacher pad. Curl to the top, lower to just short of straight — no bounce out of the stretch.",
+      "id" : "bb-preacher-curl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Preacher Curl",
+      "pattern" : "Curl",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Curl pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=CkFzgR55gho",
+      "equipment" : [
+        "dumbbell",
+        "kettlebell"
+      ],
+      "howTo" : "Hold one dumbbell vertically at your chest. Squat between your elbows to full depth, chest tall the whole way.",
+      "id" : "bb-goblet-squat",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Goblet Squat",
+      "pattern" : "Squat",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Squat / Knee-Dominant",
+        "programRole" : "Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Squat pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=K5n2vg3oZa4",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Feet shoulder width on the platform. Lower until knees reach about 90° without the lower back rolling off the pad, press through the whole foot.",
+      "id" : "bb-leg-press",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Leg Press",
+      "pattern" : "Squat",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Squat / Knee-Dominant",
+        "programRole" : "Anchor",
+        "station" : "machine-cluster",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Squat pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=0tn5K9NlCfo",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Back flat on the pad, feet low-ish on the platform for quads. Lower to at least parallel, drive up without locking the knees hard.",
+      "id" : "bb-hack-squat",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Hack Squat",
+      "pattern" : "Squat",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Squat / Knee-Dominant",
+        "programRole" : "Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Squat pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Hips back, bar on the thighs",
+      "demoUrl" : "https://www.youtube.com/watch?v=3VXmecChYYM",
+      "equipment" : [
+        "barbell"
+      ],
+      "howTo" : "Soft knees, push the hips back letting the bar slide down the thighs until the hamstrings stop you; stand up by driving the hips forward.",
+      "id" : "bb-romanian-deadlift",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Barbell Romanian Deadlift",
+      "pattern" : "Hinge",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=Zp26q4BY5HE",
+      "equipment" : [
+        "barbell",
+        "bench"
+      ],
+      "howTo" : "Upper back on a bench, bar over the hips. Drive the hips to full lockout with a posterior tilt, chin tucked; lower with control.",
+      "id" : "bb-hip-thrust",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Barbell Hip Thrust",
+      "pattern" : "Hinge",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "authorNote" : "Use the dedicated hip thrust machine; log the machine's displayed load.",
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=tztHvSLdXLA",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Set the machine pad or belt securely across the hips and brace against the back pad. Drive through the feet until the hips reach full extension, finish with a controlled glute squeeze without arching the lower back, then lower smoothly to the machine's comfortable bottom position.",
+      "id" : "bb-machine-hip-thrust",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Machine Hip Thrust",
+      "pattern" : "Hinge",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness"
+        ],
+        "trackingRule" : "Compare exact machine exercise history; do not merge loads with barbell hip thrusts."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Per leg",
+      "demoUrl" : "https://www.youtube.com/watch?v=_DLIS8SySzs",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Dumbbells at your sides, step forward into a lunge until the back knee kisses the floor, drive through the front foot into the next step.",
+      "id" : "bb-walking-lunge",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Walking Lunge",
+      "pattern" : "Single-Leg Squat",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Single-Leg Squat pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Per leg",
+      "demoUrl" : "https://www.youtube.com/watch?v=4Qnfw1FqWxQ",
+      "equipment" : [
+        "dumbbell",
+        "bench"
+      ],
+      "howTo" : "Rear foot on a bench, front foot far enough forward that the knee tracks over the toes. Lower straight down, drive up through the front heel.",
+      "id" : "bb-bulgarian-split-squat",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Bulgarian Split Squat",
+      "pattern" : "Single-Leg Squat",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Single-Leg Squat pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Per leg",
+      "demoUrl" : "https://www.youtube.com/watch?v=7AtIjR-QqVA",
+      "equipment" : [
+        "dumbbell",
+        "bench"
+      ],
+      "howTo" : "Step onto a knee-height box driving through the working leg only — don't push off the floor foot. Control the step down.",
+      "id" : "bb-step-up",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Dumbbell Step-Up",
+      "pattern" : "Single-Leg Squat",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Single-Leg Squat pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=Wy1SwoY2aaQ",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Pad above the heels, curl as far as the machine allows, pause, return slowly to a full quad-side stretch.",
+      "id" : "bb-seated-leg-curl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Seated Leg Curl",
+      "pattern" : "Knee Flexion",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Knee Flexion pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=vl5nUdE9mWM",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Hips pressed into the pad, curl the heels to the glutes without the hips rising, lower slower than you curled.",
+      "id" : "bb-lying-leg-curl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Lying Leg Curl",
+      "pattern" : "Knee Flexion",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Knee Flexion pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=VArtkSV3eN0",
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Balls of the feet on the edge, drop into a full stretch at the bottom, drive to a full squeeze at the top — pause at both ends.",
+      "id" : "bb-standing-calf-raise",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Standing Calf Raise",
+      "pattern" : "Calf Raise",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Calf Raise pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=kc0PRn372lo",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Kneeling below a rope attachment, crunch your ribs toward your hips — the hips stay still; only the spine flexes.",
+      "id" : "bb-cable-crunch",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Cable Crunch",
+      "pattern" : "Core Flexion",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "effortUnit" : "seconds",
+      "demoUrl" : "https://www.youtube.com/watch?v=A2b2EmIg0dA",
+      "equipment" : [
+        "bodyweight"
+      ],
+      "howTo" : "Forearms down, body one straight line from ears to ankles. Brace like you're about to be poked in the stomach and breathe shallow.",
+      "id" : "bb-plank",
+      "name" : "Plank",
+      "pattern" : "Core Brace",
+      "progressionType" : "effort",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Core Brace pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=A3uK5TPzHq8",
+      "equipment" : [
+        "bodyweight"
+      ],
+      "howTo" : "From the knees, roll out as far as you can keep the lower back from arching, then pull back with your abs, not your arms.",
+      "id" : "bb-ab-wheel-rollout",
+      "name" : "Ab Wheel Rollout",
+      "pattern" : "Core Brace",
+      "progressionType" : "effort",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Core Brace pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Per side",
+      "demoUrl" : "https://www.youtube.com/watch?v=LZB3hNc20Dw",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Kneel facing a high pulley, D-handle in one hand, neutral grip. Pull the elbow to the hip, full overhead stretch at the top. Start with the weaker side.",
+      "id" : "bb-single-arm-kneeling-pulldown",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Single-Arm Kneeling Cable Pulldown",
+      "pattern" : "Vertical Pull",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Vertical Pull / Chin-Up",
+        "programRole" : "Anchor / Relative Strength",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=5qCLfziROZI",
+      "equipment" : [
+        "dumbbell"
+      ],
+      "howTo" : "Neutral grip, palms facing each other, glutes tight so the ribs stay down. Press to lockout without over-arching; lower to ear height.",
+      "id" : "bb-standing-dumbbell-shoulder-press",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Standing Dumbbell Shoulder Press",
+      "pattern" : "Vertical Press",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Press pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Per side",
+      "demoUrl" : "https://www.youtube.com/watch?v=_ArzG9qz-yM",
+      "equipment" : [
+        "barbell",
+        "rack"
+      ],
+      "howTo" : "One knee down, bar sleeve in the same-side hand. Press up and forward along the bar's arc; ribs down — don't turn it into a standing back extension.",
+      "id" : "bb-half-kneeling-landmine-press",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Half-Kneeling Landmine Press",
+      "pattern" : "Vertical Press",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Vertical Press pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=yfi1xXXE7lA",
+      "equipment" : [
+        "barbell"
+      ],
+      "howTo" : "Neutral grip inside the trap bar, soft knees. Push the hips back until the hamstrings stop the range — a hinge, not a squat. Straps allowed.",
+      "id" : "bb-trap-bar-rdl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Trap-Bar RDL",
+      "pattern" : "Hinge",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Hinge / Posterior Chain",
+        "programRole" : "Anchor",
+        "station" : "varies",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Hinge pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Per side",
+      "demoUrl" : "https://www.youtube.com/watch?v=Y1dQUd6OKHk",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Ankle cuff on a low cable. Hips square, knee pointing down, curl the heel to the glute and control it back. Start with the weaker side.",
+      "id" : "bb-standing-cable-leg-curl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Standing Cable Leg Curl",
+      "pattern" : "Knee Flexion",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=6NCN6kOagfY",
+      "equipment" : [
+        "bench",
+        "bodyweight"
+      ],
+      "howTo" : "Ankles anchored, hands ready to catch. Lower the whole body under a 3-5 second brake, push lightly off the floor to return. Brutal — small doses.",
+      "id" : "bb-nordic-curl",
+      "name" : "Nordic Curl",
+      "pattern" : "Knee Flexion",
+      "progressionType" : "effort",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Knee Flexion pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=IUy32djSrxI",
+      "equipment" : [
+        "bodyweight"
+      ],
+      "howTo" : "Heels on sliders or a towel, hips bridged. Curl the heels in, keep the hips tall, and fight the slide back out — the eccentric is the exercise.",
+      "id" : "bb-sliding-leg-curl",
+      "name" : "Sliding Leg Curl",
+      "pattern" : "Knee Flexion",
+      "progressionType" : "effort",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Knee Flexion pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=_mfORB47xMs",
+      "equipment" : [
+        "barbell",
+        "rack"
+      ],
+      "howTo" : "Hold the bar sleeve at the chest, heels slightly elevated. Sit straight down with an upright torso, knees traveling forward into deep quad range.",
+      "id" : "bb-landmine-squat",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Landmine Squat",
+      "pattern" : "Squat",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Squat / Knee-Dominant",
+        "programRole" : "Anchor",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness",
+          "Science for Sport: Basic Movement Patterns",
+          "StrongFirst: Seven Basic Human Movements"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Squat pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=5NsFLGUf0Fo",
+      "equipment" : [
+        "barbell"
+      ],
+      "howTo" : "Angled supinated grip at shoulder width, elbows slightly forward. Curl without hip swing; lower slower than you lifted.",
+      "id" : "bb-ez-bar-curl",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "EZ-Bar Curl",
+      "pattern" : "Curl",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "varies",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Curl pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=plJhdb23rZg",
+      "equipment" : [
+        "cable"
+      ],
+      "howTo" : "Pronated grip on a short straight bar, elbows pinned to your sides. Press to a hard lockout, control back to chest height.",
+      "id" : "bb-straight-bar-pressdown",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Straight-Bar Cable Pressdown",
+      "pattern" : "Triceps Extension",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "functional-cable",
+        "sources" : [
+          "Keiser functional trainer exercise menu",
+          "Cybex Bravo product-line specs",
+          "Cybex Bravo cable-ratio support note",
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Keep cable machine history separate unless pulley ratio and setup are the same."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=0fnBGSLclOs",
+      "equipment" : [
+        "barbell",
+        "rack",
+        "plate"
+      ],
+      "howTo" : "Bar on the back in the rack, balls of the feet on a plate edge. Two-second stretch at the bottom, hard squeeze at the top — no bouncing.",
+      "id" : "bb-barbell-calf-raise",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Standing Barbell Calf Raise",
+      "pattern" : "Calf Raise",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Calf Raise pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "demoUrl" : "https://www.youtube.com/watch?v=fFWpWJy8ybU",
+      "equipment" : [
+        "dumbbell",
+        "bench",
+        "plate"
+      ],
+      "howTo" : "Seated, dumbbell on the knee, ball of the foot on a plate edge — knee bent biases the soleus. Full stretch, full squeeze, slow tempo.",
+      "id" : "bb-seated-dumbbell-calf-raise",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Seated Dumbbell Calf Raise",
+      "pattern" : "Calf Raise",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Calf Raise pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Per side",
+      "demoUrl" : "https://www.youtube.com/watch?v=u1Yc75YdiJA",
+      "equipment" : [
+        "dumbbell",
+        "plate"
+      ],
+      "howTo" : "One hand holds the dumbbell, the other supports balance on the rack. One leg at a time: deep stretch, tall squeeze.",
+      "id" : "bb-single-leg-calf-raise",
+      "load" : [
+        {
+          "field" : "total"
+        }
+      ],
+      "name" : "Single-Leg Dumbbell Calf Raise",
+      "pattern" : "Calf Raise",
+      "progressionType" : "load",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "rack-db",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Calf Raise pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "cardio",
+      "cue" : "Entirely optional. A 20-minute easy walk keeps you fresh between training days - skip freely.",
+      "durationSeconds" : 1200,
+      "equipment" : [
+        "bodyweight"
+      ],
+      "howTo" : "Walk at an easy conversational pace for 20 minutes. Keep breathing nasal or relaxed, stay below any leg fatigue, and stop if it starts to feel like conditioning work instead of recovery.",
+      "id" : "bb-easy-walk",
+      "name" : "Easy Walk (optional)",
+      "pattern" : "Walk",
+      "targetHeartRate" : "95-125",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Walk pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "cardio",
+      "cue" : "Entirely optional - a 20-minute walk between training days. Skip freely.",
+      "durationSeconds" : 1200,
+      "equipment" : [
+        "bodyweight"
+      ],
+      "howTo" : "Walk at an easy conversational pace for 20 minutes. Keep breathing nasal or relaxed, stay below any leg fatigue, and stop if it starts to feel like conditioning work instead of recovery.",
+      "id" : "wy-easy-walk",
+      "name" : "Easy Walk (optional)",
+      "pattern" : "Walk",
+      "targetHeartRate" : "95-125",
+      "evidence" : {
+        "usefulness" : 3,
+        "functionalArea" : "Supplemental",
+        "programRole" : "Accessory / Rotation",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM updated resistance-training guidelines",
+          "ACSM Resistance Training for Health and Fitness",
+          "NASM OPT Model update"
+        ],
+        "trackingRule" : "Compare exact exercise history; use Walk pattern charts for coverage."
+      }
+    },
+    {
+      "category" : "strength",
+      "cue" : "Keep a straight line from shoulders through heels. Lower under control, then press the floor away.",
+      "demoUrl" : "https://www.youtube.com/watch?v=IODxDxX7oi4",
+      "equipment" : [
+        "bodyweight"
+      ],
+      "effortUnit" : "reps",
+      "progressionType" : "effort",
+      "howTo" : "Set hands just outside shoulder width, brace the trunk and glutes, lower until the chest nearly reaches the floor, then press to full elbow extension without sagging or piking.",
+      "id" : "tj-push-up",
+      "name" : "Push-Up",
+      "pattern" : "Horizontal Press",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Horizontal Press",
+        "programRole" : "Anchor / Bodyweight",
+        "station" : "open-floor",
+        "sources" : [
+          "ACSM Resistance Training for Health and Fitness"
+        ],
+        "trackingRule" : "Progress reps within the prescribed range, then use a harder push-up variation or dumbbell press."
+      }
+    },
+    {
+      "category" : "cardio",
+      "cue" : "Run about 3 miles at a repeatable conversational effort. Finish early when distance is complete.",
+      "durationSeconds" : 3600,
+      "equipment" : [
+        "bodyweight"
+      ],
+      "howTo" : "Walk for three to five minutes, start the run easy, settle into a conversational pace for roughly three miles, then ease down. End the timer when the distance is complete and confirm miles afterward if Apple Health did not fill them.",
+      "id" : "tj-outdoor-run",
+      "name" : "3-Mile Run",
+      "pattern" : "Run",
+      "targetHeartRate" : "110-155",
+      "evidence" : {
+        "usefulness" : 5,
+        "functionalArea" : "Aerobic Conditioning",
+        "programRole" : "Primary Cardio",
+        "station" : "outdoors",
+        "sources" : [
+          "ACSM Guidelines for Exercise Testing and Prescription"
+        ],
+        "trackingRule" : "Track actual distance, duration, average pace, and heart rate from the completed session."
+      }
+    },
+    {
+      "category" : "cardio",
+      "cue" : "Thirty steady minutes. Use the rails only for balance and keep a pace you can repeat after strength work.",
+      "durationSeconds" : 1800,
+      "equipment" : [
+        "machine"
+      ],
+      "howTo" : "Stand tall on the StairMaster, take full controlled steps, and avoid supporting body weight through the rails. Keep the effort conversational enough to recover for the next training day.",
+      "id" : "tj-stairmaster-30",
+      "name" : "StairMaster",
+      "pattern" : "Stair Climbing",
+      "targetHeartRate" : "115-155",
+      "evidence" : {
+        "usefulness" : 4,
+        "functionalArea" : "Aerobic Conditioning",
+        "programRole" : "Primary Cardio",
+        "station" : "cardio-floor",
+        "sources" : [
+          "ACSM Guidelines for Exercise Testing and Prescription"
+        ],
+        "trackingRule" : "Track actual duration and heart rate; keep machine level in the session note when useful."
+      }
+    }
+  ],
+  "id" : "exercises-bodybuilding",
+  "kind" : "exercise-pack",
+  "schema_version" : 2
+}

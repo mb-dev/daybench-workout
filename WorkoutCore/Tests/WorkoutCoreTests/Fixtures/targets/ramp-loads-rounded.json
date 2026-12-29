@@ -1,0 +1,14 @@
+{
+  "expected" : {
+    "half" : 60,
+    "threeQuarter" : 85
+  },
+  "input" : {
+    "loadStep" : 5,
+    "minimumLoad" : 0,
+    "targetEffortValue" : 5,
+    "targetLoadValue" : 115,
+    "targetSource" : "doubleProgression"
+  },
+  "name" : "ramp-loads-rounded"
+}

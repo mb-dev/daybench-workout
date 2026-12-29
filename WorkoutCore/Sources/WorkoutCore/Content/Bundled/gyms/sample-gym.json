@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "gym",
+  "id": "sample-gym",
+  "name": "Sample Gym",
+  "units": "lbs",
+  "sections": [
+    { "id": "free", "name": "Free weights", "order": 1 },
+    { "id": "machines", "name": "Machines", "order": 2 }
+  ],
+  "machines": [
+    {
+      "id": "sample-leg-extension",
+      "name": "Leg Extension",
+      "exerciseIds": ["leg-extension"],
+      "loads": [{ "field": "total", "unit": "lbs", "stackValues": [20, 30, 40, 50, 60, 70, 80, 90, 100] }],
+      "section": "machines"
+    },
+    {
+      "id": "sample-cable-tower",
+      "name": "Cable Tower",
+      "exerciseIds": ["bb-cable-crunch"],
+      "loads": [{ "field": "total", "unit": "lbs", "stackValues": [10, 20, 30, 40, 50, 60, 70, 80] }],
+      "section": "machines"
+    }
+  ],
+  "racks": [
+    { "id": "dumbbells", "name": "Dumbbell rack", "section": "free", "kind": "dumbbell", "sizes": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+    { "id": "rack", "name": "Squat rack", "section": "free", "kind": "plates", "bar": 45, "sizes": [2.5, 5, 10, 25, 35, 45] }
+  ],
+  "equipment": ["barbell", "bench", "rack", "cable", "machine", "dumbbell", "plate", "bike"]
+}

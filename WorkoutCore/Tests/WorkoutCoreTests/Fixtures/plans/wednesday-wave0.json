@@ -1,0 +1,523 @@
+{
+  "category" : "Strength",
+  "dayID" : "wednesday",
+  "dayName" : "Relative Strength · Zone C",
+  "isTestWeek" : false,
+  "items" : [
+    {
+      "exerciseID" : "keiser-single-arm-shoulder-press",
+      "exerciseName" : "Keiser Single-Arm Shoulder Press",
+      "id" : "wednesday-r1-wed-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            8,
+            10
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "wed-a2",
+      "swapPool" : [
+        "keiser-single-arm-shoulder-press",
+        "bb-machine-shoulder-press",
+        "keiser-standing-shoulder-press"
+      ]
+    },
+    {
+      "exerciseID" : "elbow-on-knee-external-rotation",
+      "exerciseName" : "Elbow-on-Knee External Rotation",
+      "id" : "wednesday-r1-wed-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            12,
+            16
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "wed-a4",
+      "swapPool" : [
+        "elbow-on-knee-external-rotation",
+        "copenhagen-plank",
+        "bb-walking-lunge",
+        "adduction-machine"
+      ]
+    },
+    {
+      "exerciseID" : "pull-up",
+      "exerciseName" : "Pull-Up",
+      "grip" : "supinated",
+      "id" : "wednesday-r1-wed-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            5,
+            7
+          ]
+        }
+      },
+      "progressionGateRaw" : "allSets",
+      "progressionSetCountRaw" : 4,
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "wed-a1",
+      "swapPool" : [
+        "pull-up"
+      ]
+    },
+    {
+      "exerciseID" : "dip",
+      "exerciseName" : "Dip",
+      "id" : "wednesday-r1-wed-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            6,
+            9
+          ]
+        }
+      },
+      "progressionGateRaw" : "allSets",
+      "progressionSetCountRaw" : 4,
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "wed-a5",
+      "swapPool" : [
+        "dip",
+        "bb-pec-deck-fly"
+      ]
+    },
+    {
+      "exerciseID" : "synergy-360-pull-through",
+      "exerciseName" : "Synergy 360 Pull-Through",
+      "id" : "wednesday-r1-wed-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            11
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "wed-a3",
+      "swapPool" : [
+        "synergy-360-pull-through",
+        "keiser-rack-rdl",
+        "keiser-hip-extension-one-leg-rdl",
+        "kb-romanian-deadlift"
+      ]
+    },
+    {
+      "exerciseID" : "practice-rest-hip-switch",
+      "exerciseName" : "Resting Hip Switch",
+      "id" : "wednesday-r1-practice-rest-hip-switch",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "restStretch",
+      "round" : 1,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "keiser-single-arm-shoulder-press",
+      "exerciseName" : "Keiser Single-Arm Shoulder Press",
+      "id" : "wednesday-r2-wed-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            8,
+            10
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "wed-a2",
+      "swapPool" : [
+        "keiser-single-arm-shoulder-press",
+        "bb-machine-shoulder-press",
+        "keiser-standing-shoulder-press"
+      ]
+    },
+    {
+      "exerciseID" : "elbow-on-knee-external-rotation",
+      "exerciseName" : "Elbow-on-Knee External Rotation",
+      "id" : "wednesday-r2-wed-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            12,
+            16
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "wed-a4",
+      "swapPool" : [
+        "elbow-on-knee-external-rotation",
+        "copenhagen-plank",
+        "bb-walking-lunge",
+        "adduction-machine"
+      ]
+    },
+    {
+      "exerciseID" : "pull-up",
+      "exerciseName" : "Pull-Up",
+      "grip" : "supinated",
+      "id" : "wednesday-r2-wed-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            5,
+            7
+          ]
+        }
+      },
+      "progressionGateRaw" : "allSets",
+      "progressionSetCountRaw" : 4,
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "wed-a1",
+      "swapPool" : [
+        "pull-up"
+      ]
+    },
+    {
+      "exerciseID" : "dip",
+      "exerciseName" : "Dip",
+      "id" : "wednesday-r2-wed-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            6,
+            9
+          ]
+        }
+      },
+      "progressionGateRaw" : "allSets",
+      "progressionSetCountRaw" : 4,
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "wed-a5",
+      "swapPool" : [
+        "dip",
+        "bb-pec-deck-fly"
+      ]
+    },
+    {
+      "exerciseID" : "synergy-360-pull-through",
+      "exerciseName" : "Synergy 360 Pull-Through",
+      "id" : "wednesday-r2-wed-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            11
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "wed-a3",
+      "swapPool" : [
+        "synergy-360-pull-through",
+        "keiser-rack-rdl",
+        "keiser-hip-extension-one-leg-rdl",
+        "kb-romanian-deadlift"
+      ]
+    },
+    {
+      "exerciseID" : "practice-rest-hip-turn",
+      "exerciseName" : "Resting Hip Turn",
+      "id" : "wednesday-r2-practice-rest-hip-turn",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "restStretch",
+      "round" : 2,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "keiser-single-arm-shoulder-press",
+      "exerciseName" : "Keiser Single-Arm Shoulder Press",
+      "id" : "wednesday-r3-wed-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            8,
+            10
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "wed-a2",
+      "swapPool" : [
+        "keiser-single-arm-shoulder-press",
+        "bb-machine-shoulder-press",
+        "keiser-standing-shoulder-press"
+      ]
+    },
+    {
+      "exerciseID" : "elbow-on-knee-external-rotation",
+      "exerciseName" : "Elbow-on-Knee External Rotation",
+      "id" : "wednesday-r3-wed-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            12,
+            16
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "wed-a4",
+      "swapPool" : [
+        "elbow-on-knee-external-rotation",
+        "copenhagen-plank",
+        "bb-walking-lunge",
+        "adduction-machine"
+      ]
+    },
+    {
+      "exerciseID" : "pull-up",
+      "exerciseName" : "Pull-Up",
+      "grip" : "supinated",
+      "id" : "wednesday-r3-wed-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            5,
+            7
+          ]
+        }
+      },
+      "progressionGateRaw" : "allSets",
+      "progressionSetCountRaw" : 4,
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "wed-a1",
+      "swapPool" : [
+        "pull-up"
+      ]
+    },
+    {
+      "exerciseID" : "dip",
+      "exerciseName" : "Dip",
+      "id" : "wednesday-r3-wed-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            6,
+            9
+          ]
+        }
+      },
+      "progressionGateRaw" : "allSets",
+      "progressionSetCountRaw" : 4,
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "wed-a5",
+      "swapPool" : [
+        "dip",
+        "bb-pec-deck-fly"
+      ]
+    },
+    {
+      "exerciseID" : "synergy-360-pull-through",
+      "exerciseName" : "Synergy 360 Pull-Through",
+      "id" : "wednesday-r3-wed-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            11
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "wed-a3",
+      "swapPool" : [
+        "synergy-360-pull-through",
+        "keiser-rack-rdl",
+        "keiser-hip-extension-one-leg-rdl",
+        "kb-romanian-deadlift"
+      ]
+    },
+    {
+      "exerciseID" : "practice-rest-hip-switch",
+      "exerciseName" : "Resting Hip Switch",
+      "id" : "wednesday-r3-practice-rest-hip-switch",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "restStretch",
+      "round" : 3,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "keiser-single-arm-shoulder-press",
+      "exerciseName" : "Keiser Single-Arm Shoulder Press",
+      "id" : "wednesday-r4-wed-a2",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            8,
+            10
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "wed-a2",
+      "swapPool" : [
+        "keiser-single-arm-shoulder-press",
+        "bb-machine-shoulder-press",
+        "keiser-standing-shoulder-press"
+      ]
+    },
+    {
+      "exerciseID" : "elbow-on-knee-external-rotation",
+      "exerciseName" : "Elbow-on-Knee External Rotation",
+      "id" : "wednesday-r4-wed-a4",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            12,
+            16
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "wed-a4",
+      "swapPool" : [
+        "elbow-on-knee-external-rotation",
+        "copenhagen-plank",
+        "bb-walking-lunge",
+        "adduction-machine"
+      ]
+    },
+    {
+      "exerciseID" : "pull-up",
+      "exerciseName" : "Pull-Up",
+      "grip" : "supinated",
+      "id" : "wednesday-r4-wed-a1",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            5,
+            7
+          ]
+        }
+      },
+      "progressionGateRaw" : "allSets",
+      "progressionSetCountRaw" : 4,
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "wed-a1",
+      "swapPool" : [
+        "pull-up"
+      ]
+    },
+    {
+      "exerciseID" : "dip",
+      "exerciseName" : "Dip",
+      "id" : "wednesday-r4-wed-a5",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "note" : "practice note",
+          "reps" : [
+            6,
+            9
+          ]
+        }
+      },
+      "progressionGateRaw" : "allSets",
+      "progressionSetCountRaw" : 4,
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "wed-a5",
+      "swapPool" : [
+        "dip",
+        "bb-pec-deck-fly"
+      ]
+    },
+    {
+      "exerciseID" : "synergy-360-pull-through",
+      "exerciseName" : "Synergy 360 Pull-Through",
+      "id" : "wednesday-r4-wed-a3",
+      "optional" : false,
+      "prescription" : {
+        "effort" : {
+          "reps" : [
+            9,
+            11
+          ]
+        }
+      },
+      "role" : "work",
+      "round" : 4,
+      "slotID" : "wed-a3",
+      "swapPool" : [
+        "synergy-360-pull-through",
+        "keiser-rack-rdl",
+        "keiser-hip-extension-one-leg-rdl",
+        "kb-romanian-deadlift"
+      ]
+    }
+  ],
+  "notes" : "Between rounds: resting hip switch, 30 s per side",
+  "roundStyle" : "stations",
+  "wave" : 1
+}

@@ -1,0 +1,33 @@
+{
+  "expected" : {
+    "displayText" : "beat 50×9",
+    "effortValue" : 9,
+    "loadValue" : 50,
+    "source" : "doubleProgression"
+  },
+  "input" : {
+    "effortStep" : 1,
+    "effortUnitLabel" : "reps",
+    "fallback" : {
+      "isSameExercise" : true
+    },
+    "hasLoad" : true,
+    "history" : [
+      {
+        "dayOffset" : 0,
+        "effortValue" : 8,
+        "loadValue" : 50
+      }
+    ],
+    "kind" : {
+      "lower" : 6,
+      "type" : "rangedEffort",
+      "upper" : 10
+    },
+    "loadDirection" : "moreIsProgress",
+    "loadStep" : 5,
+    "loadUnitLabel" : "lb",
+    "minimumLoad" : 0
+  },
+  "name" : "ranged-effort-within-range"
+}

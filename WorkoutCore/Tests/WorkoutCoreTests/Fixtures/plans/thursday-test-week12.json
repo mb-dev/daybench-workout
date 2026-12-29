@@ -1,0 +1,162 @@
+{
+  "category" : "Mobility",
+  "dayID" : "thursday",
+  "dayName" : "Mobility · Legs",
+  "isTestWeek" : true,
+  "items" : [
+    {
+      "exerciseID" : "mobility-zone-two-spin",
+      "exerciseName" : "Zone-2 Spin",
+      "id" : "thursday-mobility-zone-two-spin",
+      "optional" : false,
+      "prescription" : {
+        "timed" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 0,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "practice-fold-rest",
+      "exerciseName" : "Resting Fold",
+      "id" : "thursday-r1-thu-m4",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "thu-m4",
+      "swapPool" : [
+        "practice-roll-down",
+        "practice-fold-lift",
+        "practice-ankle-glide"
+      ]
+    },
+    {
+      "exerciseID" : "practice-hip-turn-seated",
+      "exerciseName" : "Seated Hip Turn",
+      "id" : "thursday-r1-thu-m2",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 1,
+      "slotID" : "thu-m2",
+      "swapPool" : [
+        "practice-hip-turn-seated"
+      ]
+    },
+    {
+      "id" : "thursday-r1-rest-45",
+      "optional" : false,
+      "prescription" : {
+        "rest" : {
+          "seconds" : 45
+        }
+      },
+      "role" : "rest",
+      "round" : 1,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "practice-fold-rest",
+      "exerciseName" : "Resting Fold",
+      "id" : "thursday-r2-thu-m4",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "thu-m4",
+      "swapPool" : [
+        "practice-roll-down",
+        "practice-fold-lift",
+        "practice-ankle-glide"
+      ]
+    },
+    {
+      "exerciseID" : "practice-hip-turn-seated",
+      "exerciseName" : "Seated Hip Turn",
+      "id" : "thursday-r2-thu-m2",
+      "optional" : true,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 2,
+      "slotID" : "thu-m2",
+      "swapPool" : [
+        "practice-hip-turn-seated"
+      ]
+    },
+    {
+      "id" : "thursday-r2-rest-45",
+      "optional" : false,
+      "prescription" : {
+        "rest" : {
+          "seconds" : 45
+        }
+      },
+      "role" : "rest",
+      "round" : 2,
+      "swapPool" : [
+
+      ]
+    },
+    {
+      "exerciseID" : "practice-fold-rest",
+      "exerciseName" : "Resting Fold",
+      "id" : "thursday-r3-thu-m4",
+      "optional" : false,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "thu-m4",
+      "swapPool" : [
+        "practice-roll-down",
+        "practice-fold-lift",
+        "practice-ankle-glide"
+      ]
+    },
+    {
+      "exerciseID" : "practice-hip-turn-seated",
+      "exerciseName" : "Seated Hip Turn",
+      "id" : "thursday-r3-thu-m2",
+      "optional" : true,
+      "prescription" : {
+        "tempo" : {
+
+        }
+      },
+      "role" : "work",
+      "round" : 3,
+      "slotID" : "thu-m2",
+      "swapPool" : [
+        "practice-hip-turn-seated"
+      ]
+    }
+  ],
+  "roundStyle" : "circuit",
+  "wave" : 4
+}

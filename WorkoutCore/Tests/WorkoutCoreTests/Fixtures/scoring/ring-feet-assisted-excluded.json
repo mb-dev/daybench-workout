@@ -1,0 +1,41 @@
+{
+  "expected" : {
+    "assistanceLoadKg" : 0,
+    "contributesToHardSetVolume" : true,
+    "contributesToLoadedDurationProgress" : false,
+    "contributesToRelativeStrengthProgress" : false,
+    "contributesToStrengthProgress" : false,
+    "effectiveReps" : 8,
+    "effortDisplay" : "8 reps",
+    "effortLabel" : "reps",
+    "estimated1RMKg" : 0,
+    "isDurationBased" : false,
+    "isRepetitionBased" : true,
+    "loadDurationScoreKgSeconds" : 0,
+    "reps" : 8,
+    "requiresBodyWeightForStrengthProgress" : false,
+    "resultDisplay" : "8 reps",
+    "tonnageKg" : 0,
+    "totalLoadKg" : 0,
+    "totalLoadLbs" : 0
+  },
+  "input" : {
+    "bodyWeight" : {
+      "unit" : "kg",
+      "value" : 80
+    },
+    "displayUnit" : "lbs",
+    "exerciseID" : "ring-pullup-feet-assisted",
+    "fields" : [
+      {
+        "contributesToTotalLoad" : false,
+        "id" : "reps",
+        "kind" : "number",
+        "label" : "reps",
+        "numberValue" : 8
+      }
+    ],
+    "intent" : "work"
+  },
+  "name" : "ring-feet-assisted-excluded"
+}

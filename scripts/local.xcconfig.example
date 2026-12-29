@@ -1,0 +1,28 @@
+// Settings of one developer and one Mac. Copy to scripts/local.xcconfig, which
+// git ignores, or to ~/.config/workout-app/local.xcconfig to serve every
+// checkout. An environment variable of the same name wins over both.
+//
+// The scripts read either file. Xcode itself reads only scripts/local.xcconfig,
+// so to run on a device from the Xcode window, keep the team there or pick it
+// under Signing & Capabilities.
+
+// Signing
+DEVELOPMENT_TEAM = ABCDE12345
+SIGNING_KEYCHAIN = workout-build.keychain-db
+PROFILE_APP = WorkoutApp AppStore
+PROFILE_WATCH = WorkoutWatch AppStore
+PROFILE_WIDGETS = WorkoutWidgets AppStore
+
+// App Store Connect API key (the .p8 stays in ~/.appstoreconnect/private_keys)
+ASC_KEY_ID = XXXXXXXXXX
+ASC_ISSUER_ID = 00000000-0000-0000-0000-000000000000
+
+// Devices: `xcrun xctrace list devices` and `xcrun devicectl list devices`
+PHONE_UDID = 00000000-0000000000000000
+PHONE_COREDEVICE_ID = 00000000-0000-0000-0000-000000000000
+WATCH_ID = 00000000-0000-0000-0000-000000000000
+SIM_UDID = 00000000-0000-0000-0000-000000000000
+
+// Where pull-data.py and load-sim-data.py keep the store copied off the phone,
+// for example ~/workout-phone-data. Without it: phone-data/, which git ignores.
+// PHONE_DATA_DIR = ~/workout-phone-data

@@ -1,0 +1,2596 @@
+{
+ "schema_version": 1,
+ "kind": "exercise-pack",
+ "version": "1",
+ "id": "practice-drills",
+ "exercises": [
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight",
+    "dumbbell"
+   ],
+   "id": "practice-hip-front-hold",
+   "load": [
+    {
+     "field": "total",
+     "optional": true
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Cushion Gap",
+    "max": 18,
+    "maxLabel": "Practice measure",
+    "min": 2,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Hip Front Hold",
+   "notePrompt": "Note the setup",
+   "pattern": "Hip Flexor",
+   "region": "hip-flexors",
+   "setRange": "1-2",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "label": "Hold",
+      "seconds": 45
+     },
+     {
+      "label": "Exit",
+      "seconds": 2
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the hip front hold at an easy effort and keep breathing.",
+   "cue": "Hip Front Hold: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "plate"
+   ],
+   "id": "practice-upper-back-arch",
+   "load": [
+    {
+     "field": "total"
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Arch Reach",
+    "max": 28,
+    "min": -4,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Upper Back Arch",
+   "notePrompt": "Note the setup",
+   "pattern": "Spine",
+   "setRange": "3",
+   "tempo": {
+    "repetitions": 7,
+    "steps": [
+     {
+      "label": "Lower",
+      "seconds": 5
+     },
+     {
+      "label": "Hold",
+      "seconds": 2
+     },
+     {
+      "label": "Lift",
+      "seconds": 2
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the upper back arch at an easy effort and keep breathing.",
+   "cue": "Upper Back Arch: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hip-front-pulse",
+   "load": [
+    {
+     "field": "total",
+     "optional": true
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Cushion Gap",
+    "max": 18,
+    "min": 2,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Hip Front Pulse",
+   "notePrompt": "Note the setup",
+   "pattern": "Hip Flexor",
+   "setRange": "2",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 3,
+    "steps": [
+     {
+      "label": "Contract",
+      "seconds": 7
+     },
+     {
+      "label": "Relax",
+      "seconds": 3
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the hip front pulse at an easy effort and keep breathing.",
+   "cue": "Contract: push gently into the floor during the hip front pulse, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-doorway-chest",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Hand Height",
+    "max": 84,
+    "min": 30,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Doorway Chest Stretch",
+   "notePrompt": "Note the setup",
+   "pattern": "Shoulder",
+   "sides": "blocked",
+   "setRange": "3-4",
+   "tempo": {
+    "repetitions": 4,
+    "steps": [
+     {
+      "label": "Contract",
+      "seconds": 3
+     },
+     {
+      "label": "Relax",
+      "seconds": 8
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the doorway chest stretch at an easy effort and keep breathing.",
+   "cue": "Contract: push gently into the floor during the doorway chest stretch, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "rack"
+   ],
+   "id": "practice-rest-side-reach",
+   "name": "Resting Side Reach",
+   "pattern": "Lat",
+   "region": "lats-shoulders",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Hold",
+      "seconds": 40
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the resting side reach at an easy effort and keep breathing.",
+   "cue": "Resting Side Reach: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-rest-stick-turn",
+   "name": "Resting Stick Turn",
+   "pattern": "Rotator Cuff",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Hold",
+      "seconds": 25
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the resting stick turn at an easy effort and keep breathing.",
+   "cue": "Resting Stick Turn: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "strength",
+   "equipment": [
+    "kettlebell"
+   ],
+   "id": "practice-kettlebell-calf-raise",
+   "progressionType": "load",
+   "load": [
+    {
+     "field": "total"
+    }
+   ],
+   "name": "Kettlebell Calf Raise",
+   "pattern": "Calf",
+   "howTo": "Made-up practice movement for the tests. Do the kettlebell calf raise at an easy effort and keep breathing.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-rest-chest",
+   "name": "Resting Chest Stretch",
+   "pattern": "Shoulder",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Hold",
+      "seconds": 35
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the resting chest stretch at an easy effort and keep breathing.",
+   "cue": "Resting Chest Stretch: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hip-turn-lying",
+   "load": [
+    {
+     "field": "band",
+     "optional": true
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Turn Control",
+    "max": 4,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "0-4"
+   },
+   "name": "Lying Hip Turn",
+   "notePrompt": "Note the setup",
+   "pattern": "Hip",
+   "setRange": "3-4",
+   "tempo": {
+    "repetitions": 4,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "label": "Hold",
+      "seconds": 9
+     },
+     {
+      "betweenRepsOnly": true,
+      "label": "Rest",
+      "seconds": 4
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the lying hip turn at an easy effort and keep breathing.",
+   "cue": "Lying Hip Turn: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-fold-lift",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Box Height",
+    "max": 30,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Raised Fold Lift",
+   "notePrompt": "Note the setup",
+   "pattern": "Pike",
+   "region": "hamstrings",
+   "setRange": "3-4",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 4,
+    "steps": [
+     {
+      "label": "Set Up",
+      "spoken": true
+     },
+     {
+      "adjustable": "4-7",
+      "label": "Reach Out"
+     },
+     {
+      "adjustable": "4-6",
+      "label": "Float Up"
+     },
+     {
+      "label": "Reset",
+      "spoken": true
+     },
+     {
+      "adjustable": "2-4",
+      "label": "Breathe Out"
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the raised fold lift at an easy effort and keep breathing.",
+   "cue": "Raised Fold Lift: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-ankle-glide",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Glide Comfort",
+    "max": 6,
+    "maxLabel": "Practice measure",
+    "min": 0,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "0-6"
+   },
+   "name": "Seated Ankle Glide",
+   "notePrompt": "Note the setup",
+   "pattern": "Sciatic",
+   "setRange": "1-2",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 11,
+    "steps": [
+     {
+      "label": "Forward",
+      "seconds": 3
+     },
+     {
+      "label": "Back",
+      "seconds": 2
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the seated ankle glide at an easy effort and keep breathing.",
+   "cue": "Seated Ankle Glide: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hip-turn-seated",
+   "load": [
+    {
+     "field": "band",
+     "optional": true
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Turn Control",
+    "max": 4,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "0-4"
+   },
+   "name": "Seated Hip Turn",
+   "notePrompt": "Note the setup",
+   "pattern": "Hip",
+   "tempo": {
+    "repetitions": 6,
+    "steps": [
+     {
+      "label": "Lift",
+      "seconds": 2
+     },
+     {
+      "betweenRepsOnly": true,
+      "label": "Rest",
+      "seconds": 5
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the seated hip turn at an easy effort and keep breathing.",
+   "cue": "Seated Hip Turn: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "setRange": "1"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-figure-four-easy",
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Hip Ease",
+    "max": 8,
+    "min": 1,
+    "prompt": "Practice measure",
+    "unit": "1-8"
+   },
+   "name": "Easy Figure Four",
+   "notePrompt": "Note the setup",
+   "pattern": "Hip",
+   "region": "hip-rotators",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 4
+     },
+     {
+      "label": "Hold",
+      "seconds": 50
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the easy figure four at an easy effort and keep breathing.",
+   "cue": "Easy Figure Four: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-butterfly-rest",
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Knee Gap",
+    "max": 20,
+    "maxLabel": "Practice measure",
+    "min": 1,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Resting Butterfly",
+   "pattern": "Adduction",
+   "region": "adductors",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 6
+     },
+     {
+      "label": "Hold",
+      "seconds": 40
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the resting butterfly at an easy effort and keep breathing.",
+   "cue": "Resting Butterfly: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "plate"
+   ],
+   "id": "practice-butterfly-press",
+   "load": [
+    {
+     "field": "total"
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Knee Gap",
+    "max": 20,
+    "maxLabel": "Practice measure",
+    "min": 1,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Loaded Butterfly",
+   "notePrompt": "Note the setup",
+   "pattern": "Adduction",
+   "tempo": {
+    "repetitions": 5,
+    "steps": [
+     {
+      "label": "Lower",
+      "seconds": 4
+     },
+     {
+      "label": "Hold",
+      "seconds": 2
+     },
+     {
+      "label": "Lift",
+      "seconds": 3
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement. Sit with the soles together and rest 2-6 kg plates on the thighs.",
+   "cue": "Loaded butterfly, 2-6 kg on thighs. 5 slow reps per set.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "setRange": "3-4"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-figure-four",
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Hip Ease",
+    "max": 8,
+    "min": 1,
+    "prompt": "Practice measure",
+    "unit": "1-8"
+   },
+   "name": "Figure Four Hold",
+   "notePrompt": "Note the setup",
+   "pattern": "Hip",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 3,
+    "steps": [
+     {
+      "label": "Contract",
+      "seconds": 4
+     },
+     {
+      "label": "Relax",
+      "seconds": 9
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the figure four hold at an easy effort and keep breathing.",
+   "cue": "Contract: push gently into the floor during the figure four hold, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "setRange": "1"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-inner-thigh-fly",
+   "load": [
+    {
+     "field": "total",
+     "optional": true
+    }
+   ],
+   "name": "Inner Thigh Fly",
+   "pattern": "Adduction",
+   "sides": "bilateral",
+   "tempo": {
+    "repRange": "9-14",
+    "repetitions": 11,
+    "steps": [
+     {
+      "label": "Open",
+      "seconds": 3
+     },
+     {
+      "label": "End-Range Hold",
+      "seconds": 2
+     },
+     {
+      "label": "Close",
+      "seconds": 3
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement. Lie on your back with ankle weights, open the legs, pause, and close them.",
+   "cue": "Inner Thigh Fly: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-inner-thigh-rest",
+   "name": "Inner Thigh Rest",
+   "pattern": "Adduction",
+   "sides": "bilateral",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "label": "Hold",
+      "seconds": 55
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement. Rest at passive depth and breathe.",
+   "cue": "Inner Thigh Rest: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "plate"
+   ],
+   "id": "practice-wide-squat",
+   "load": [
+    {
+     "field": "total"
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Squat Depth",
+    "max": 30,
+    "min": 2,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Wide Stance Squat",
+   "pattern": "Adduction",
+   "tempo": {
+    "repetitions": 7,
+    "steps": [
+     {
+      "label": "Lower",
+      "seconds": 5
+     },
+     {
+      "label": "Hold",
+      "seconds": 3
+     },
+     {
+      "label": "Lift",
+      "seconds": 2
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the wide stance squat at an easy effort and keep breathing.",
+   "cue": "Wide squat, 3-10 kg load. 7 reps per set.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "rack-db",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "setRange": "1-3"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-wide-squat-easy",
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Squat Depth",
+    "max": 30,
+    "min": 2,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Easy Wide Stance",
+   "pattern": "Adduction",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 6
+     },
+     {
+      "label": "Hold",
+      "seconds": 25
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the easy wide stance at an easy effort and keep breathing.",
+   "cue": "Easy Wide Stance: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "rack-db",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-straddle-fold",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Straddle Angle",
+    "max": 120,
+    "maxLabel": "Practice measure",
+    "min": 10,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "deg"
+   },
+   "name": "Straddle Fold",
+   "pattern": "Adduction",
+   "tempo": {
+    "repetitions": 3,
+    "steps": [
+     {
+      "label": "Contract",
+      "seconds": 8
+     },
+     {
+      "label": "Relax",
+      "seconds": 5
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the straddle fold at an easy effort and keep breathing.",
+   "cue": "Contract: push gently into the floor during the straddle fold.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "assisted-station",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "benchmark": {
+    "label": "Practice target",
+    "order": 2
+   },
+   "setRange": "1-2"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-straddle-fold-easy",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Straddle Angle",
+    "max": 120,
+    "maxLabel": "Practice measure",
+    "min": 10,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "deg"
+   },
+   "name": "Easy Straddle Fold",
+   "pattern": "Adduction",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 4
+     },
+     {
+      "label": "Hold",
+      "seconds": 35
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the easy straddle fold at an easy effort and keep breathing.",
+   "cue": "Easy Straddle Fold: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "assisted-station",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "strength",
+   "equipment": [
+    "machine"
+   ],
+   "id": "practice-seated-calf-raise",
+   "progressionType": "load",
+   "load": [
+    {
+     "field": "total"
+    }
+   ],
+   "name": "Seated Calf Press",
+   "pattern": "Calf",
+   "howTo": "Made-up practice movement for the tests. Do the seated calf press at an easy effort and keep breathing.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "machine-cluster",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "strength",
+   "equipment": [
+    "bodyweight",
+    "dumbbell"
+   ],
+   "id": "practice-one-leg-calf-raise",
+   "progressionType": "load",
+   "load": [
+    {
+     "field": "total"
+    }
+   ],
+   "movesBodyweight": true,
+   "name": "One-Leg Calf Raise",
+   "pattern": "Calf",
+   "howTo": "Made-up practice movement for the tests. Do the one-leg calf raise at an easy effort and keep breathing.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "strength",
+   "equipment": [
+    "machine",
+    "dumbbell"
+   ],
+   "id": "practice-slow-calf-raise",
+   "progressionType": "load",
+   "load": [
+    {
+     "field": "total",
+     "optional": true
+    }
+   ],
+   "name": "Slow Calf Raise",
+   "pattern": "Calf",
+   "tempo": {
+    "repRange": "11-17",
+    "repetitions": 13,
+    "steps": [
+     {
+      "label": "Lift",
+      "seconds": 2
+     },
+     {
+      "label": "Hold Top",
+      "seconds": 2
+     },
+     {
+      "label": "Lower",
+      "seconds": 3
+     },
+     {
+      "label": "Hold Bottom",
+      "seconds": 2
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the slow calf raise at an easy effort and keep breathing.",
+   "cue": "Slow Calf Raise: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-fold-check",
+   "measurement": {
+    "everySession": true,
+    "higherIsBetter": true,
+    "label": "Fold Reach",
+    "max": 5,
+    "maxLabel": "Practice measure",
+    "min": 1,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "1-5"
+   },
+   "name": "Fold Reach Check",
+   "notePrompt": "Note the setup",
+   "pattern": "Pike",
+   "region": "hamstrings",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "label": "Hold",
+      "seconds": 4
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the fold reach check at an easy effort and keep breathing.",
+   "cue": "Fold Reach Check: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-break-calf-straight",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Wall Distance",
+    "max": 9,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Calf Break, Toes Ahead",
+   "notePrompt": "Note the setup",
+   "pattern": "Calf",
+   "region": "calves",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 3
+     },
+     {
+      "adjustable": "35-80",
+      "label": "Hold"
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the calf break, toes ahead at an easy effort and keep breathing.",
+   "cue": "Calf Break, Toes Ahead: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-break-calf-in",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Wall Distance",
+    "max": 9,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Calf Break, Toes In",
+   "notePrompt": "Note the setup",
+   "pattern": "Calf",
+   "region": "calves",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 3
+     },
+     {
+      "adjustable": "35-80",
+      "label": "Hold"
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the calf break, toes in at an easy effort and keep breathing.",
+   "cue": "Calf Break, Toes In: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-break-calf-out",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Wall Distance",
+    "max": 9,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Calf Break, Toes Out",
+   "notePrompt": "Note the setup",
+   "pattern": "Calf",
+   "region": "calves",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 3
+     },
+     {
+      "adjustable": "35-80",
+      "label": "Hold"
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the calf break, toes out at an easy effort and keep breathing.",
+   "cue": "Calf Break, Toes Out: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-calf-lean",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Wall Distance",
+    "max": 9,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Calf Lean",
+   "notePrompt": "Note the setup",
+   "pattern": "Calf",
+   "roundVariations": [
+    "Neutral",
+    "Turned In",
+    "Turned Out"
+   ],
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 4
+     },
+     {
+      "adjustable": "25-50",
+      "label": "Hold"
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the calf lean at an easy effort and keep breathing.",
+   "cue": "Calf Lean: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "benchmark": {
+    "label": "Practice target",
+    "order": 1
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-fold-rest",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Box Height",
+    "max": 30,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Resting Fold",
+   "pattern": "Pike",
+   "region": "hamstrings",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "label": "Hold",
+      "seconds": 40
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the resting fold at an easy effort and keep breathing.",
+   "cue": "Resting Fold: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hold-rear-thigh",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Box Height",
+    "max": 30,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Rear Thigh Hold",
+   "pattern": "Pike",
+   "region": "hamstrings",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "callouts": [
+       {
+        "after": 100,
+        "say": "Sink a little more"
+       }
+      ],
+      "label": "Hold",
+      "seconds": 150
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the rear thigh hold at an easy effort and keep breathing.",
+   "cue": "Rear Thigh Hold: stay two and a half minutes per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hold-hip-front",
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Cushion Gap",
+    "max": 18,
+    "maxLabel": "Practice measure",
+    "min": 2,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Hip Front Long Hold",
+   "notePrompt": "Note the setup",
+   "pattern": "Hip Flexor",
+   "region": "hip-flexors",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "callouts": [
+       {
+        "after": 100,
+        "say": "Sink a little more"
+       }
+      ],
+      "label": "Hold",
+      "seconds": 150
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the hip front long hold at an easy effort and keep breathing.",
+   "cue": "Hip Front Long Hold: stay two and a half minutes per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hold-outer-hip",
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Hip Ease",
+    "max": 8,
+    "min": 1,
+    "prompt": "Practice measure",
+    "unit": "1-8"
+   },
+   "name": "Outer Hip Hold",
+   "notePrompt": "Note the setup",
+   "pattern": "Hip",
+   "region": "hip-rotators",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "callouts": [
+       {
+        "after": 100,
+        "say": "Sink a little more"
+       }
+      ],
+      "label": "Hold",
+      "seconds": 150
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the outer hip hold at an easy effort and keep breathing.",
+   "cue": "Outer Hip Hold: stay two and a half minutes per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hold-inner-thigh",
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Knee Gap",
+    "max": 20,
+    "maxLabel": "Practice measure",
+    "min": 1,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Inner Thigh Hold",
+   "pattern": "Adduction",
+   "region": "adductors",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "callouts": [
+       {
+        "after": 100,
+        "say": "Sink a little more"
+       }
+      ],
+      "label": "Hold",
+      "seconds": 150
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the inner thigh hold at an easy effort and keep breathing.",
+   "cue": "Inner Thigh Hold: stay two and a half minutes.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hold-side",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Side Reach",
+    "max": 18,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Side Body Hold",
+   "pattern": "Lat",
+   "region": "lats-shoulders",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "callouts": [
+       {
+        "after": 100,
+        "say": "Sink a little more"
+       }
+      ],
+      "label": "Hold",
+      "seconds": 150
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the side body hold at an easy effort and keep breathing.",
+   "cue": "Side Body Hold: stay two and a half minutes per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hold-calf-straight",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Wall Distance",
+    "max": 9,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Calf Hold, Toes Ahead",
+   "pattern": "Calf",
+   "region": "calves",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "callouts": [
+       {
+        "after": 100,
+        "say": "Sink a little more"
+       }
+      ],
+      "label": "Hold",
+      "seconds": 150
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the calf hold, toes ahead at an easy effort and keep breathing.",
+   "cue": "Calf Hold, Toes Ahead: stay two and a half minutes per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hold-calf-in",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Wall Distance",
+    "max": 9,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Calf Hold, Toes In",
+   "pattern": "Calf",
+   "region": "calves",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "callouts": [
+       {
+        "after": 100,
+        "say": "Sink a little more"
+       }
+      ],
+      "label": "Hold",
+      "seconds": 150
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the calf hold, toes in at an easy effort and keep breathing.",
+   "cue": "Calf Hold, Toes In: stay two and a half minutes per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-hold-calf-out",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Wall Distance",
+    "max": 9,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Calf Hold, Toes Out",
+   "pattern": "Calf",
+   "region": "calves",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "callouts": [
+       {
+        "after": 100,
+        "say": "Sink a little more"
+       }
+      ],
+      "label": "Hold",
+      "seconds": 150
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the calf hold, toes out at an easy effort and keep breathing.",
+   "cue": "Calf Hold, Toes Out: stay two and a half minutes per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "plate"
+   ],
+   "id": "practice-roll-down",
+   "load": [
+    {
+     "field": "total"
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Fold Depth",
+    "max": 20,
+    "min": -8,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Wide Roll Down",
+   "notePrompt": "Note the setup",
+   "pattern": "Spine",
+   "region": "hamstrings",
+   "tempo": {
+    "repetitions": 4,
+    "steps": [
+     {
+      "label": "Lower",
+      "seconds": 4
+     },
+     {
+      "label": "Hold",
+      "seconds": 2
+     },
+     {
+      "label": "Lift",
+      "seconds": 3
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the wide roll down at an easy effort and keep breathing.",
+   "cue": "Wide Roll Down: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "setRange": "1-3"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-roll-down-easy",
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Fold Depth",
+    "max": 20,
+    "min": -8,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Easy Roll Down",
+   "pattern": "Spine",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 6
+     },
+     {
+      "label": "Hold",
+      "seconds": 45
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the easy roll down at an easy effort and keep breathing.",
+   "cue": "Easy Roll Down: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-post-side-stretch",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Side Reach",
+    "max": 18,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Post Side Stretch",
+   "pattern": "Lat",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 3,
+    "steps": [
+     {
+      "label": "Contract",
+      "seconds": 7
+     },
+     {
+      "label": "Relax",
+      "seconds": 5
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the post side stretch at an easy effort and keep breathing.",
+   "cue": "Contract: push gently into the floor during the post side stretch, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "benchmark": {
+    "label": "Practice target",
+    "order": 3
+   },
+   "setRange": "3-4"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-post-side-easy",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Side Reach",
+    "max": 18,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Easy Post Side Stretch",
+   "pattern": "Lat",
+   "region": "lats-shoulders",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 4
+     },
+     {
+      "label": "Hold",
+      "seconds": 40
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the easy post side stretch at an easy effort and keep breathing.",
+   "cue": "Easy Post Side Stretch: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-doorway-chest-easy",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Hand Height",
+    "max": 84,
+    "min": 30,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Easy Doorway Chest Stretch",
+   "pattern": "Shoulder",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "label": "Hold",
+      "seconds": 50
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the easy doorway chest stretch at an easy effort and keep breathing.",
+   "cue": "Easy Doorway Chest Stretch: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-stick-turn",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Stick Angle",
+    "max": 95,
+    "maxLabel": "Practice measure",
+    "min": 0,
+    "minLabel": "Practice measure",
+    "prompt": "Practice measure",
+    "unit": "deg"
+   },
+   "name": "Stick Shoulder Turn",
+   "pattern": "Rotator Cuff",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 3,
+    "steps": [
+     {
+      "label": "Contract",
+      "seconds": 5
+     },
+     {
+      "label": "Relax",
+      "seconds": 8
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the stick shoulder turn at an easy effort and keep breathing.",
+   "cue": "Contract: push gently into the floor during the stick shoulder turn, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "setRange": "1-2"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "rack",
+    "bodyweight"
+   ],
+   "id": "practice-bar-hang",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Hang Length",
+    "max": 90,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "sec"
+   },
+   "name": "Easy Bar Hang",
+   "pattern": "Shoulder",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 4
+     },
+     {
+      "label": "Hang",
+      "seconds": 20
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the easy bar hang at an easy effort and keep breathing.",
+   "cue": "Easy Bar Hang: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "assisted-station",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "dumbbell"
+   ],
+   "id": "practice-blade-raise",
+   "load": [
+    {
+     "field": "total"
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Blade Control",
+    "max": 4,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "0-4"
+   },
+   "name": "Shoulder Blade Raise",
+   "pattern": "Scapular",
+   "sides": "blocked",
+   "tempo": {
+    "repRange": "9-12",
+    "repetitions": 10,
+    "steps": [
+     {
+      "label": "Lift",
+      "seconds": 2
+     },
+     {
+      "label": "Hold Top",
+      "seconds": 2
+     },
+     {
+      "label": "Lower",
+      "seconds": 5
+     },
+     {
+      "label": "Hold Bottom",
+      "seconds": 2
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the shoulder blade raise at an easy effort and keep breathing.",
+   "cue": "Shoulder Blade Raise: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "setRange": "1-2"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-blade-rest",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Blade Control",
+    "max": 4,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "0-4"
+   },
+   "name": "Resting Blade Raise",
+   "pattern": "Scapular",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 6
+     },
+     {
+      "label": "Hold",
+      "seconds": 25
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the resting blade raise at an easy effort and keep breathing.",
+   "cue": "Resting Blade Raise: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-upper-back-rest",
+   "measurement": {
+    "higherIsBetter": false,
+    "label": "Arch Reach",
+    "max": 28,
+    "min": -4,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Resting Upper Back",
+   "pattern": "Spine",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 5
+     },
+     {
+      "label": "Hold",
+      "seconds": 55
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the resting upper back at an easy effort and keep breathing.",
+   "cue": "Resting Upper Back: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-rest-hip-switch",
+   "name": "Resting Hip Switch",
+   "pattern": "Hip",
+   "region": "hip-rotators",
+   "sides": "alternating",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Hold",
+      "seconds": 50
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the resting hip switch at an easy effort and keep breathing.",
+   "cue": "Resting Hip Switch: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-rest-hip-turn",
+   "name": "Resting Hip Turn",
+   "pattern": "Hip",
+   "tempo": {
+    "repetitions": 7,
+    "steps": [
+     {
+      "label": "Lift",
+      "seconds": 3
+     },
+     {
+      "betweenRepsOnly": true,
+      "label": "Relax",
+      "seconds": 2
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the resting hip turn at an easy effort and keep breathing.",
+   "cue": "Resting Hip Turn: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-rack-side-stretch",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Side Reach",
+    "max": 18,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "in"
+   },
+   "name": "Rack Side Stretch",
+   "pattern": "Lat",
+   "region": "lats-shoulders",
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 3,
+    "steps": [
+     {
+      "label": "Contract",
+      "seconds": 8
+     },
+     {
+      "label": "Relax",
+      "seconds": 3
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the rack side stretch at an easy effort and keep breathing.",
+   "cue": "Contract: push gently into the floor during the rack side stretch, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "setRange": "1-2"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "dumbbell"
+   ],
+   "id": "practice-prone-y-raise",
+   "load": [
+    {
+     "field": "total"
+    }
+   ],
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Blade Control",
+    "max": 4,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "0-4"
+   },
+   "name": "Prone Y Raise",
+   "pattern": "Scapular",
+   "region": "lats-shoulders",
+   "sides": "blocked",
+   "tempo": {
+    "repRange": "8-11",
+    "repetitions": 10,
+    "steps": [
+     {
+      "label": "Lift",
+      "seconds": 2
+     },
+     {
+      "label": "Hold Top",
+      "seconds": 4
+     },
+     {
+      "label": "Lower",
+      "seconds": 3
+     },
+     {
+      "label": "Hold Bottom",
+      "seconds": 2
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the prone y raise at an easy effort and keep breathing.",
+   "cue": "Prone Y Raise: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "varies",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   },
+   "setRange": "4"
+  },
+  {
+   "category": "mobility",
+   "equipment": [
+    "rack",
+    "bodyweight"
+   ],
+   "id": "practice-long-hang",
+   "region": "lats-shoulders",
+   "measurement": {
+    "higherIsBetter": true,
+    "label": "Hang Length",
+    "max": 90,
+    "min": 0,
+    "prompt": "Practice measure",
+    "unit": "sec"
+   },
+   "name": "Long Hang",
+   "pattern": "Shoulder",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Enter",
+      "seconds": 4
+     },
+     {
+      "label": "Hang",
+      "adjustable": "20-50"
+     }
+    ]
+   },
+   "notePrompt": "Note the setup",
+   "howTo": "Made-up practice movement for the tests. Do the long hang at an easy effort and keep breathing.",
+   "cue": "Long Hang: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "assisted-station",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "id": "practice-sole-roll",
+   "name": "Sole Roll",
+   "category": "mobility",
+   "pattern": "Foot",
+   "equipment": [
+    "bodyweight"
+   ],
+   "sides": "blocked",
+   "tempo": {
+    "repetitions": 1,
+    "steps": [
+     {
+      "label": "Roll",
+      "seconds": 65
+     }
+    ]
+   },
+   "howTo": "Made-up practice movement for the tests. Do the sole roll at an easy effort and keep breathing.",
+   "cue": "Sole Roll: move slowly and stay relaxed, per side.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "strength",
+   "equipment": [
+    "bodyweight"
+   ],
+   "effortUnit": "reps",
+   "progressionType": "effort",
+   "id": "practice-floor-press-up",
+   "name": "Press-Up",
+   "pattern": "Horizontal Press",
+   "howTo": "Made-up practice movement for the tests. Do the press-up at an easy effort and keep breathing.",
+   "cue": "Press-Up: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "cardio",
+   "durationSeconds": 3600,
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-road-run",
+   "name": "Road Run",
+   "pattern": "Run",
+   "targetHeartRate": "110-155",
+   "howTo": "Made-up practice movement for the tests. Do the road run at an easy effort and keep breathing.",
+   "cue": "Road Run: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "outdoors",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "cardio",
+   "durationSeconds": 1800,
+   "equipment": [
+    "machine"
+   ],
+   "id": "practice-stair-block",
+   "name": "Stair Block",
+   "pattern": "Stair Climbing",
+   "targetHeartRate": "115-155",
+   "howTo": "Made-up practice movement for the tests. Do the stair block at an easy effort and keep breathing.",
+   "cue": "Stair Block: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "cardio-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  },
+  {
+   "category": "cardio",
+   "durationSeconds": 1200,
+   "equipment": [
+    "bodyweight"
+   ],
+   "id": "practice-rest-walk",
+   "name": "Rest Day Walk",
+   "pattern": "Walk",
+   "targetHeartRate": "95-125",
+   "howTo": "Made-up practice movement for the tests. Do the rest day walk at an easy effort and keep breathing.",
+   "cue": "Rest Day Walk: move slowly and stay relaxed.",
+   "evidence": {
+    "usefulness": 3,
+    "functionalArea": "Practice",
+    "programRole": "Practice",
+    "station": "open-floor",
+    "sources": [
+     "made up"
+    ],
+    "trackingRule": "Made up for the tests."
+   }
+  }
+ ]
+}
