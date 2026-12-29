@@ -100,7 +100,7 @@ them has a workout.
 - **Program**: which one runs, where it came from, the day week 1 began, the next
   program, and how it makes you stronger. ⚙ on the Program tab opens the same page.
 - **Weights**: lb or kg. What was logged keeps its unit.
-- **Computer and coach**: **Scan the code** or **Paste a link instead**; once
+- **Computer and coach**: **Scan the code** or **Paste** its link; once
   connected, when it last got everything, **Send now**, **Check for a new
   program**, **Send everything again**, the daily Health summary, GitHub and
   **Disconnect**. When the computer does not answer it says so. A computer that

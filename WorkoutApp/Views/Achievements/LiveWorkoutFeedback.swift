@@ -12,13 +12,21 @@ struct LiveWinLine: View {
                 .sessionFont(13, weight: .bold)
             Text(win.title)
                 .sessionFont(13, weight: .bold)
-            Text(win.detail)
-                .sessionFont(13)
-                .foregroundStyle(Theme.ink)
-                .fixedSize(horizontal: false, vertical: true)
+            if let gain {
+                Text(gain)
+                    .sessionFont(13)
+                    .foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .foregroundStyle(Theme.beat)
         .accessibilityElement(children: .combine)
+    }
+
+    /// The line stands in the exercise's own row, so its name is left out.
+    private var gain: String? {
+        let parts = win.detail.components(separatedBy: " · ").dropFirst()
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }
 

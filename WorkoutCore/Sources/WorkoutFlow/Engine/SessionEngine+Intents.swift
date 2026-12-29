@@ -586,10 +586,33 @@ public extension SessionEngine {
         ) else {
             return false
         }
+        if correction.exerciseID == source.exerciseID, let corrected = sets.first {
+            carryCorrection(of: corrected, for: source, in: &nextState)
+        }
         state = nextState
         groups = StepGroups.groups(for: nextState.plan)
         persistActiveState()
         return true
+    }
+
+    /// The next sets were filled in from this one, so a mistyped weight or
+    /// rep count must not come back with them. A value typed for a later set
+    /// stays.
+    private func carryCorrection(of set: LoggedSet, for source: PlannedItem, in state: inout SessionState) {
+        let before = state[entry: source.id]
+        var after = before
+        for field in set.fields {
+            guard before.loads[field.id] != nil, let weight = field.weightValue else { continue }
+            after.loads[field.id] = weight.value(in: .current)
+        }
+        if before.effort > 0, set.reps > 0 { after.effort = Double(set.reps) }
+        state[entry: source.id] = after
+        copyToFutureWorkItems(in: &state, after: source.id) { future in
+            for (id, value) in after.loads where future.loads[id] == before.loads[id] {
+                future.loads[id] = value
+            }
+            if future.effort == before.effort { future.effort = after.effort }
+        }
     }
 
     private enum ExerciseReplacementScope {

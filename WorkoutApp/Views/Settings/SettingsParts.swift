@@ -125,6 +125,7 @@ struct SettingsRow<Accessory: View>: View {
                     Text(state)
                         .sessionFont(16)
                         .foregroundStyle(stateColor)
+                        .layoutPriority(1)
                 }
             }
             accessory()

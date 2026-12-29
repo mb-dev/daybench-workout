@@ -96,7 +96,7 @@ final class SessionReapTests: XCTestCase {
         let restored = SessionEngine(clock: clock)
         restored.modelContext = container.mainContext
         let offer = restored.checkForResumeOffer(calendar: pacific)
-        XCTAssertEqual(offer?.workoutName, TestFixture.strengthPlan.name)
+        XCTAssertEqual(offer?.workoutName, "Test Strength Workout", "on screen without the wave")
 
         restored.declineResumeOffer()
         XCTAssertNil(SessionStateStore.load())

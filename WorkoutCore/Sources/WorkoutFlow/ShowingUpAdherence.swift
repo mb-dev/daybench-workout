@@ -61,7 +61,7 @@ public func showingUpDays(
             state = .upcoming
         } else if sessionsThatDay.isEmpty {
             state = isRestDay(dayStart) ? .rest : .missed
-        } else if sessionsThatDay.contains(where: { session in session.activityTimings.contains(where: \.isSkippedExercise) }) {
+        } else if sessionsThatDay.contains(where: { !$0.skippedExerciseNames.isEmpty }) {
             state = .skipped
         } else {
             state = .done

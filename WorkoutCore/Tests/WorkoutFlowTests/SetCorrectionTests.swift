@@ -60,6 +60,27 @@ final class SetCorrectionTests: XCTestCase {
         XCTAssertTrue(row.pills.contains { $0.value.contains("72.5") })
     }
 
+    /// The next set starts from the last one: the corrected one.
+    func testTheNextSetStartsFromTheCorrectedNumbers() throws {
+        let driver = ScenarioDriver(anchorDate: monday(), calendar: calendar, programID: "bodybuilding-starter")
+        XCTAssertTrue(driver.startTodaysWorkout())
+        let plan = try XCTUnwrap(driver.engine.plan)
+        let first = try XCTUnwrap(plan.items.first { $0.role == .work })
+        let later = plan.items.filter { $0.role == .work && $0.slotID == first.slotID && $0.id != first.id }
+        XCTAssertGreaterThan(later.count, 1)
+        let field = LoggedSetField.totalLoadID
+        driver.engine.setLoad(10, field: field, for: first.id)
+        driver.engine.setEffort(9, for: first.id)
+        driver.engine.confirmEntry(for: first)
+        driver.engine.setLoad(50, field: field, for: later[1].id)
+
+        _ = try correct(driver, itemID: first.id, load: "95", reps: "8")
+
+        XCTAssertEqual(driver.engine.entry(for: later[0].id).loads[field] ?? 0, 95, accuracy: 0.01)
+        XCTAssertEqual(driver.engine.entry(for: later[0].id).effort, 8)
+        XCTAssertEqual(driver.engine.entry(for: later[1].id).loads[field] ?? 0, 50, accuracy: 0.01, "typed for that set")
+    }
+
     /// A giant set: every station of a round, in one stored round.
     func testEveryStationOfACircuitCanBeCorrected() throws {
         let driver = ScenarioDriver(anchorDate: monday(), calendar: calendar)

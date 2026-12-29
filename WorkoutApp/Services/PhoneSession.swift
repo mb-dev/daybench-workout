@@ -67,7 +67,7 @@ final class PhoneSession {
               !ProgramLibrary.isWaitingForTraining(store: engine.programStore) else { return WatchToday(days: []) }
         let sessions = sessions(context)
         let reading = TodayReading(sessions: sessions, engine: engine)
-        let done = reading.done.map { "\($0.displayName), \(HomeSessionDisplay.compactDetail(for: $0, showsHeartRate: false))" }
+        let done = reading.done.map { "\($0.displayName.components(separatedBy: " · ")[0]), \(HomeSessionDisplay.compactDetail(for: $0, showsHeartRate: false))" }
         let today = WatchToday.day(
             on: reading.today, start: reading.start, isOpen: reading.isWorkoutOpen, done: done,
             next: reading.offer?.nextText(from: reading.today)

@@ -275,7 +275,12 @@ extension HeartRateSession: HKWorkoutSessionDelegate {
     }
 
     public nonisolated func workoutSession(_ workoutSession: HKWorkoutSession, didFailWithError error: Error) {
+        let failed = ObjectIdentifier(workoutSession)
         Task { @MainActor in
+            // A session that is ending or over has nothing left to fail:
+            // the phone and the Stop button may both have ended it. Its late
+            // error must not reach the next session either.
+            guard !self.isFinishing, self.session.map(ObjectIdentifier.init) == failed else { return }
             self.errorMessage = error.localizedDescription
             self.state = .failed(error.localizedDescription)
         }

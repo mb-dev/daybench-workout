@@ -136,6 +136,8 @@ struct ActiveSessionView: View {
                                 .appMotion(.numeric, value: engine.elapsedSeconds)
                         }
                         .sessionFont(13)
+                        // The bar's round button is as wide as "9:59".
+                        .fixedSize()
                     }
                     if let status = watchCoordinator.workoutStatus {
                         ToolbarItem(placement: .principal) { watchStatus(status) }

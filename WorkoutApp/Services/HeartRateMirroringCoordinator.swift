@@ -803,7 +803,12 @@ extension HeartRateMirroringCoordinator: WCSessionDelegate {
 
     #if !targetEnvironment(macCatalyst)
     nonisolated func sessionWatchStateDidChange(_ session: WCSession) {
-        Task { @MainActor in self.updateWatchPairing() }
+        Task { @MainActor in
+            self.updateWatchPairing()
+            // A Watch app that was just installed has heard nothing yet.
+            self.sentWatchToday = nil
+            self.sendWatchToday()
+        }
     }
     #endif
 

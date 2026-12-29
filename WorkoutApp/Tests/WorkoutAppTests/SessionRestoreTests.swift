@@ -40,7 +40,7 @@ final class SessionRestoreTests: XCTestCase {
         restored.modelContext = container.mainContext
         XCTAssertTrue(restored.restoreActiveSessionIfNeeded())
 
-        XCTAssertEqual(restored.workoutName, plan.name)
+        XCTAssertEqual(restored.workoutName, "Test Strength Workout", "on screen without the wave")
         XCTAssertEqual(restored.activeSessionRowID, sessionID)
         XCTAssertEqual(restored.stepNumber, restoredStepNumber)
         XCTAssertEqual(restored.phase, .exercise)

@@ -171,8 +171,7 @@ struct RecentUpcomingWorkoutsCard: View {
         let dayOff = occurrence.dayOffReason
         return HStack(spacing: 10) {
             Image(systemName: dayOff == nil ? plan.category.programIconName : "moon.zzz.fill")
-                .font(.caption)
-                .fontWeight(.bold)
+                .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(Theme.frame)
                 .frame(width: 24, height: 24)
                 .background(index == 0 && dayOff == nil ? Theme.categoryColor(plan.category) : Theme.dim.opacity(0.55))

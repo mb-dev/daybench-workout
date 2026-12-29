@@ -249,7 +249,12 @@ struct OptionalPurposePlansSection: View {
     var body: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
-                CardHeader(title: purposeTitle, subtitle: "Extra, when you have a few minutes")
+                // One plan with the section's own name says it once.
+                if sortedPlans.map(\.dayTitle) == [purposeTitle] {
+                    CardHeader(title: "Extra", subtitle: "When you have a few minutes")
+                } else {
+                    CardHeader(title: purposeTitle, subtitle: "Extra, when you have a few minutes")
+                }
                 ForEach(sortedPlans, id: \.dayID) { plan in
                     AdaptiveRow(spacing: 10) {
                         WorkoutDetailLink(workoutID: plan.dayID) {
@@ -264,7 +269,7 @@ struct OptionalPurposePlansSection: View {
                                     Text(plan.dayTitle)
                                         .sessionFont(14, weight: .semibold)
                                         .foregroundStyle(Theme.ink)
-                                    if !plan.lineupNames.isEmpty {
+                                    if !plan.lineupNames.isEmpty, plan.lineupNames != [plan.dayTitle] {
                                         Text(plan.lineupNames.joined(separator: " · "))
                                             .sessionFont(12)
                                             .foregroundStyle(Theme.dim)

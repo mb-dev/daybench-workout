@@ -88,7 +88,8 @@ struct ExerciseRowView: View {
                     titleLine
                     if isCurrent { numbers }
                     detailLines
-                    if isDone { pills }
+                    // A removed set keeps its numbers for Undo, but was not lifted.
+                    if isDone, model.status == .confirmed { pills }
                     if let win {
                         LiveWinLine(win: win)
                             .transition(.opacity)

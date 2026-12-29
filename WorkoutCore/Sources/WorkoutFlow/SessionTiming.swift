@@ -61,9 +61,10 @@ public class WorkoutActivityTiming {
 
 public extension WorkoutSession {
     /// The exercises left out, each named once however many of its sets
-    /// were skipped. Rests never appear.
+    /// were skipped. Rests never appear, nor does an exercise with at least
+    /// one set done: a workout ended before its last set left nothing out.
     var skippedExerciseNames: [String] {
-        var seen = Set<String>()
+        var seen = Set(activityTimings.filter { !$0.skipped && $0.kind != .rest }.map(\.displayLabel))
         return activityTimings
             .filter(\.isSkippedExercise)
             .sorted { $0.activityIndex < $1.activityIndex }

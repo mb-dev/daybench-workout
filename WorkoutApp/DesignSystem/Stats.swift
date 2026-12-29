@@ -43,7 +43,7 @@ struct StatTileRow: View {
     let minis: [(label: String, value: String, trend: Double?)]
 
     var body: some View {
-        HStack(spacing: 6) {
+        AdaptiveRow(spacing: 6) {
             ForEach(Array(minis.enumerated()), id: \.offset) { _, mini in
                 StatTile(label: mini.label, value: mini.value, trend: mini.trend)
             }

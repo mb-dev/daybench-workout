@@ -19,7 +19,8 @@ struct WatchIdleView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if phoneIsTraining {
+            // While Start is under way the phone is already training.
+            if phoneIsTraining, start != .running {
                 text("Your workout runs on your iPhone, without this Watch.")
                 button("Reconnect", busy: "Connecting…", attempt: reconnect, action: onReconnect)
             } else if let day {

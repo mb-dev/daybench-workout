@@ -72,21 +72,14 @@ private struct CodeScanner: UIViewControllerRepresentable {
 }
 #endif
 
-/// The system's paste control in the look of a second button: it reads the
-/// clipboard without a question. The words lie over it and take no taps.
+/// The system's paste control in the look of a second button. It reads the
+/// clipboard without a question, and keeps its own word for that.
 private struct PasteLinkButton: View {
     let onText: (String) -> Void
 
     var body: some View {
         PasteControl(onText: onText)
             .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50)
-            .overlay {
-                Text("Paste a link instead")
-                    .sessionFont(15, weight: .semibold)
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityHidden(true)
-                    .allowsHitTesting(false)
-            }
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .overlay {
                 RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.outline, lineWidth: 1)
@@ -104,12 +97,11 @@ private struct PasteControl: UIViewRepresentable {
         let look = UIPasteControl.Configuration()
         look.baseBackgroundColor = UIColor(Theme.bg)
         look.baseForegroundColor = UIColor(Theme.ink)
-        look.displayMode = .iconOnly
+        look.displayMode = .iconAndLabel
         look.cornerStyle = .fixed
         look.cornerRadius = 12
         let control = UIPasteControl(configuration: look)
-        control.contentHorizontalAlignment = .leading
-        control.accessibilityLabel = "Paste a link instead"
+        control.accessibilityLabel = "Paste the link"
         context.coordinator.onText = onText
         control.target = context.coordinator
         return control

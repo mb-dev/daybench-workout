@@ -33,11 +33,14 @@ struct HomeView: View {
     private var today: Date { sessionVM.clock.now() }
 
     /// The next workouts after today, which has its own card. Rest days are
-    /// not listed; a day off with a reason is.
-    private var upcomingWorkouts: [ScheduledWorkoutOccurrence] {
+    /// not listed, nor is a workout already done earlier this week; a day off
+    /// with a reason is.
+    private func upcomingWorkouts(_ reading: TodayReading) -> [ScheduledWorkoutOccurrence] {
         let tomorrow = Calendar.mondayFirst.date(byAdding: .day, value: 1, to: today) ?? today
+        let next = ProgramLibrary.todayOffer(on: today, ledger: reading.ledger, store: programStore)?.next?.date ?? tomorrow
         return Array(
             ProgramLibrary.upcomingScheduledWorkouts(referenceDate: tomorrow, count: 8, store: programStore)
+                .filter { $0.dayOffReason != nil || Calendar.mondayFirst.startOfDay(for: $0.date) >= Calendar.mondayFirst.startOfDay(for: next) }
                 .filter { $0.dayOffReason != nil || !ProgramLibrary.isRestDay(on: $0.date, store: programStore) }
                 .prefix(3)
         )
@@ -137,7 +140,7 @@ struct HomeView: View {
                         RecentUpcomingWorkoutsCard(
                             sessions: sessions,
                             cardioLogs: cardioLogs,
-                            upcomingWorkouts: upcomingWorkouts,
+                            upcomingWorkouts: upcomingWorkouts(reading),
                             today: today,
                             sessionVM: sessionVM
                         )

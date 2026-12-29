@@ -413,6 +413,8 @@ struct RootView: View {
     private func showRunningWorkout() {
         pendingResumeOffer = nil
         navigator.selectedTab = .session
+        // A workout the Watch started may not have been allowed one yet.
+        LiveActivityCoordinator.shared.sessionResumed(viewModel: sessionVM)
     }
 
     private func showToday() {

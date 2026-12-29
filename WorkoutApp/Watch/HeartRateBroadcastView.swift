@@ -152,8 +152,11 @@ struct WatchSessionCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(card.heading)
-                .font(.headline)
+            // One exercise after the other: its line below has the name.
+            if card.lines.map(\.name) != [card.heading] {
+                Text(card.heading)
+                    .font(.headline)
+            }
             if let endsAt = card.countdownEndsAt, endsAt > .now {
                 Text(timerInterval: Date.now...endsAt, countsDown: true)
                     .font(.system(.title3, design: .rounded).weight(.semibold))

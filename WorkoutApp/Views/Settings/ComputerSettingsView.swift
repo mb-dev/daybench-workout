@@ -64,7 +64,7 @@ struct ComputerSettingsView: View {
             PairingLinkButtons(onText: pair(with:))
                 .disabled(pairing.progress == .pairing)
             switch pairing.progress {
-            case .idle: SettingsNote("The code and the link appear on your computer.")
+            case .idle: SettingsNote("Your computer shows a code to scan and a link to paste.")
             case .pairing: SettingsNote("Connecting…")
             case .failed(let reason): SettingsNote(reason)
             }

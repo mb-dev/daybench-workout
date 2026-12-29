@@ -48,11 +48,12 @@ final class WatchCompanionCoordinator: NSObject {
     func requestStart() async -> WatchStartAnswer? {
         guard WCSession.isSupported(), WCSession.default.activationState == .activated else { return nil }
         let data: Data? = await withCheckedContinuation { continuation in
-            WCSession.default.sendMessage([WatchStartAnswer.request: true]) { reply in
+            // Both are called on a queue of WatchConnectivity's own.
+            let answered: @Sendable ([String: Any]) -> Void = { reply in
                 continuation.resume(returning: reply[WatchStartAnswer.key] as? Data)
-            } errorHandler: { _ in
-                continuation.resume(returning: nil)
             }
+            let failed: @Sendable (any Error) -> Void = { _ in continuation.resume(returning: nil) }
+            WCSession.default.sendMessage([WatchStartAnswer.request: true], replyHandler: answered, errorHandler: failed)
         }
         return WatchTodayCodec.decode(from: data)
     }

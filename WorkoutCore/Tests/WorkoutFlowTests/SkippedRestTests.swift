@@ -27,6 +27,18 @@ final class SkippedRestTests: XCTestCase {
         XCTAssertEqual(state(of: session), .done)
     }
 
+    func testEndingBeforeTheLastSetOfAnExerciseSkippedNoExercise() throws {
+        let session = WorkoutSession(date: monday, planID: "bb-push", workoutName: "Push", workoutCategory: .strength, planVersion: 1)
+        session.isComplete = true
+        for (index, skipped) in [false, false, true].enumerated() {
+            let timing = WorkoutActivityTiming(activityIndex: index, kind: .exercise, label: "Press", startedAt: monday)
+            timing.finish(at: monday, skipped: skipped)
+            session.activityTimings.append(timing)
+        }
+        XCTAssertEqual(session.skippedExerciseNames, [])
+        XCTAssertEqual(state(of: session), .done)
+    }
+
     func testASkippedExerciseIsNamedOnceHoweverManySetsItHad() throws {
         let session = WorkoutSession(date: monday, planID: "bb-push", workoutName: "Push", workoutCategory: .strength, planVersion: 1)
         session.isComplete = true
