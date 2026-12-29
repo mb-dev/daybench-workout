@@ -44,12 +44,17 @@ struct WeekActivity: View {
             .reduce(0) { $0 + $1.conditioningDurationSeconds }
     }
 
+    private var weekSummary: String {
+        let workouts = "\(weekWorkoutCount) workout\(weekWorkoutCount == 1 ? "" : "s")"
+        return weekConditioningSeconds > 0 ? "\(workouts) · \(weekConditioningSeconds.minutesText) cardio" : workouts
+    }
+
     var body: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 10) {
                 CardHeader(
-                    title: "This Week",
-                    subtitle: "\(weekWorkoutCount) workout\(weekWorkoutCount == 1 ? "" : "s") - \(weekConditioningSeconds.minutesText) conditioning"
+                    title: "This week",
+                    subtitle: weekSummary
                 )
                 LazyVGrid(columns: columns, spacing: 8) {
                     ForEach(Array(zip(dayLabels, weekDates)), id: \.1) { label, date in
@@ -62,7 +67,7 @@ struct WeekActivity: View {
                             WeekDayCell(
                                 label: label,
                                 date: date,
-                                isToday: Calendar.current.isDate(date, inSameDayAs: today),
+                                isToday: Calendar.mondayFirst.isDate(date, inSameDayAs: today),
                                 workoutCount: daySessions.count + HomeSessionDisplay.standaloneCardioLogs(from: dayCardioLogs).count
                             )
                         }
@@ -97,9 +102,9 @@ struct WeekDayCell: View {
             Text(label)
                 .font(.caption2)
                 .fontWeight(isToday ? .bold : .regular)
-                .foregroundStyle(isToday ? Theme.ink : Color.secondary)
+                .foregroundStyle(isToday ? Theme.ink : Theme.dim)
             Circle()
-                .fill(workoutCount > 0 ? Theme.ink : Color.secondary.opacity(0.18))
+                .fill(workoutCount > 0 ? Theme.ink : Theme.dim.opacity(0.18))
                 .frame(width: 30, height: 30)
                 .overlay {
                     if workoutCount > 0 {
@@ -112,7 +117,7 @@ struct WeekDayCell: View {
                 }
             Text(date.formatted(.dateTime.day()))
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.dim)
                 .monospacedDigit()
         }
         .frame(maxWidth: .infinity, minHeight: 68)
@@ -173,29 +178,26 @@ struct WorkoutDayDetailView: View {
             VStack(alignment: .leading, spacing: 20) {
                 // One left-aligned title for this pushed screen (the nav
                 // title below stays empty so the back chevron survives).
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
-                        .font(.title2)
-                        .fontWeight(.bold)
-                        .foregroundStyle(Theme.ink)
-                    Text("\(workoutCount) workout\(workoutCount == 1 ? "" : "s")")
-                        .font(.caption)
-                        .foregroundStyle(Theme.dim)
-                }
+                ScreenHeader(
+                    title: date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()),
+                    subtitle: "\(workoutCount) workout\(workoutCount == 1 ? "" : "s")"
+                )
 
                 Card(.tile) {
                     VStack(alignment: .leading, spacing: 12) {
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
                             MetricCell(label: "Duration", value: totalDurationSeconds.durationText)
-                            MetricCell(label: "Conditioning", value: totalConditioningSeconds.minutesText)
+                            if totalConditioningSeconds > 0 {
+                                MetricCell(label: "Cardio", value: totalConditioningSeconds.minutesText)
+                            }
                             if totalHardSets > 0 {
-                                MetricCell(label: "Hard Sets", value: "\(totalHardSets)")
+                                MetricCell(label: "Sets", value: "\(totalHardSets)")
                             }
                             if totalMobilityExercises > 0 {
                                 MetricCell(label: "Mobility", value: "\(totalMobilityExercises)")
                             }
                             if let averageHeartRate {
-                                MetricCell(label: "Avg HR", value: "\(averageHeartRate.formatted(.number.precision(.fractionLength(0...0)))) bpm")
+                                MetricCell(label: "Average heart rate", value: "\(averageHeartRate.formatted(.number.precision(.fractionLength(0...0)))) bpm")
                             }
                         }
                     }
@@ -207,7 +209,7 @@ struct WorkoutDayDetailView: View {
                         if sortedSessions.isEmpty && sortedStandaloneCardioLogs.isEmpty {
                             Text("No workouts logged.")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.dim)
                                 .frame(maxWidth: .infinity, minHeight: 96, alignment: .center)
                         } else {
                             ForEach(sortedSessions, id: \.id) { session in
@@ -232,10 +234,7 @@ struct WorkoutDayDetailView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenBar(date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
     }
 
     private func workoutRow(_ session: WorkoutSession) -> some View {
@@ -243,19 +242,18 @@ struct WorkoutDayDetailView: View {
         let isActive = sessionVM.isActiveSessionRow(session)
         return HStack(spacing: 10) {
             Image(systemName: session.isComplete ? "checkmark.circle.fill" : (isActive ? "play.circle.fill" : "circle"))
-                .foregroundStyle(session.isComplete ? .green : (isActive ? .blue : .orange))
+                .foregroundStyle(session.isComplete ? Theme.beat : Theme.dim)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
+                WrapRow {
                     Chip(text: category.rawValue, color: Theme.categoryColor(category))
                     Text(session.date.formatted(date: .omitted, time: .shortened))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
-                Text(session.workoutName)
+                Text(session.displayName)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .lineLimit(1)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
@@ -263,13 +261,13 @@ struct WorkoutDayDetailView: View {
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .monospacedDigit()
-                Text(isActive ? "In Progress" : HomeSessionDisplay.compactDetail(for: session))
+                Text(isActive ? "In progress" : HomeSessionDisplay.compactDetail(for: session))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 8)
     }
@@ -277,19 +275,18 @@ struct WorkoutDayDetailView: View {
     private func standaloneCardioRow(_ log: CardioSessionLog) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "heart.circle.fill")
-                .foregroundStyle(.orange)
+                .foregroundStyle(Theme.dim)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
+                WrapRow {
                     Chip(text: WorkoutCategory.cardio.rawValue, color: Theme.categoryColor(.cardio))
                     Text(log.source.rawValue)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
-                Text(log.workoutName)
+                Text(log.displayName)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .lineLimit(1)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
@@ -299,11 +296,11 @@ struct WorkoutDayDetailView: View {
                     .monospacedDigit()
                 Text(HomeSessionDisplay.cardioLogDetail(for: log))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 8)
     }
@@ -342,7 +339,7 @@ struct MobilityMinutesCard: View {
                         engine: engine,
                         selectedTab: $selectedTab,
                         title: "Two-minute hold · \(breakRegionName)",
-                        isProminent: false
+                        rank: .second
                     )
                 }
             }

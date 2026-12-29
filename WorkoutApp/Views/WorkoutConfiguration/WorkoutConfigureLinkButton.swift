@@ -16,14 +16,9 @@ struct WorkoutConfigureLinkButton: View {
 
     var body: some View {
         if plan.hasConfigurableChoices {
-            Button {
+            CTAButton(title: "Configure", icon: "slider.horizontal.3", rank: .second) {
                 navigate(.workoutConfigure(date: date))
-            } label: {
-                Label("Configure", systemImage: "slider.horizontal.3")
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
         }
     }
 }

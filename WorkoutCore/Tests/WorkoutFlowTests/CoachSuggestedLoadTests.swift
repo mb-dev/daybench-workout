@@ -59,16 +59,16 @@ final class CoachSuggestedLoadTests: XCTestCase {
         XCTAssertEqual(target.loadValue, 70)
         XCTAssertEqual(target.loadFieldID, LoggedSetField.assistanceLoadID)
         XCTAssertEqual(target.effortValue, 4)
-        XCTAssertEqual(driver.engine.targetText(for: item), "assist 70 lbs × 4 reps")
-        XCTAssertEqual(loadPills(driver.engine), ["assist 70 lbs load"])
+        XCTAssertEqual(driver.engine.targetText(for: item), "assist 70 lb × 4 reps")
+        XCTAssertEqual(loadPills(driver.engine), ["assist 70 lb load"])
     }
 
-    func testWithoutASuggestionAnAssistedLiftAsksForALoadInsteadOfSayingBodyweight() throws {
+    func testWithoutASuggestionAnAssistedLiftSaysBodyweightAndLeavesItOpen() throws {
         let driver = ScenarioDriver(anchorDate: day, today: day)
         XCTAssertTrue(driver.engine.start(plan: plan(exerciseID: "pull-up", name: "Pull-Up", reps: 4...6, suggestion: nil)))
         let item = try XCTUnwrap(driver.engine.state?.plan.items.first)
         XCTAssertEqual(driver.engine.target(for: item).source, .empty)
-        XCTAssertEqual(loadPills(driver.engine), ["choose load"])
+        XCTAssertEqual(loadPills(driver.engine), ["Bodyweight "])
     }
 
     func testTheAppsOwnTargetWinsOverTheSuggestion() throws {

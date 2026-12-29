@@ -20,8 +20,9 @@ Please say:
 on the first screen and train. To see the app with history in it first, tap
 **Look around with sample data**; **Leave** at the top removes all of it.
 
-**How do I log a set?** Start today's workout from Home. Tap the check mark to
-log the target as shown, or tap the weight or reps to change them first.
+**How do I log a set?** Start today's workout from Home. Tap the circle of
+the current set, change the weight or reps if needed, and tap the check key.
+To correct a set, tap it once it is logged; there you can also remove it.
 
 **Where do exercise videos open?** In the YouTube app if you have it, else in
 your browser. Your workout and rest timer go on; come back to the app to
@@ -31,14 +32,20 @@ continue.
 opens by itself. Allow the Health request on both. If it still shows nothing, tap
 **Reconnect** on the Watch.
 
+**A rest ends and the phone says nothing.** The app asks at your first rest whether
+it may tell you. If you said no there, tap **Rest alerts** in Settings (the
+person symbol on Home). If
+you said no to the iPhone's own question, allow notifications for Daybench in the
+iPhone's Settings.
+
 **Spoken cues are silent.** Turn up the media volume. If headphones were
 disconnected, the app pauses the sound until you resume it.
 
 **How do I connect my computer or a coach?** See
-[Add your computer and a coach](README.md#add-your-computer-and-a-coach). If the
-app cannot reach the computer, check that the computer is on, awake and running
-the program, and that Tailscale is on, on both, with the same account. To
-undo it: Progress, Export, **Disconnect**.
+[Connect your computer](docs/connect-your-computer.md), step by step. If the
+app cannot reach the computer, check that it is on and awake, and that Tailscale
+is on, on both, with the same account. To
+undo it: Progress, Computer and coach, **Disconnect**.
 
 **How do I delete my data?** See the
 [privacy policy](PRIVACY.md#how-long-data-is-kept-and-how-to-delete-it).

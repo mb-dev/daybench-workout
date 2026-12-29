@@ -1,4 +1,4 @@
-import Foundation
+import XCTest
 @testable import WorkoutFlow
 @testable import WorkoutCore
 
@@ -161,4 +161,27 @@ func completeCurrentExercisePlausibly(_ driver: ScenarioDriver, exercise: Exerci
     } else {
         driver.completeExercise(measurement: midValue, reps: reps)
     }
+}
+
+/// Walks a day that runs all sets of one exercise before the next: every
+/// set is logged by hand and every rest is skipped.
+@MainActor
+func driveSetsBySets(_ driver: ScenarioDriver, load: Double = 60, reps: Double = 8) throws {
+    let engine = driver.engine
+    for _ in 0..<200 {
+        switch engine.phase {
+        case .complete, .notStarted:
+            return
+        case .rest:
+            engine.skipCurrentStep()
+        default:
+            let item = try XCTUnwrap(engine.currentItem)
+            for field in engine.targets.loadFields(for: item, exercise: engine.exercise(for: item)) {
+                engine.setLoad(load, field: field.id, for: item.id)
+            }
+            engine.setEffort(reps, for: item.id)
+            engine.confirmEntry(for: item)
+        }
+    }
+    XCTFail("the workout never ended")
 }

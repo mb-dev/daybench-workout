@@ -105,9 +105,9 @@ final class TrainingAchievementEngineTests: XCTestCase {
             ).first
         )
 
-        XCTAssertEqual(comparison.actualText, "50 lbs x 6 reps")
-        XCTAssertEqual(comparison.previousText, "45 lbs x 6 reps")
-        XCTAssertEqual(comparison.progressText, "+5 lbs at the same or more reps")
+        XCTAssertEqual(comparison.actualText, "50 lb x 6 reps")
+        XCTAssertEqual(comparison.previousText, "45 lb x 6 reps")
+        XCTAssertEqual(comparison.progressText, "+5 lb at the same or more reps")
     }
 
     func testExerciseRecordBookKeepsIndependentFiveEightAndTenRepRecords() {
@@ -438,7 +438,7 @@ final class TrainingAchievementEngineTests: XCTestCase {
         XCTAssertFalse(records.contains { $0.kind == .repRangeRecord }, "10 seconds is not a 10-rep set")
         let hold = try XCTUnwrap(records.first { $0.kind == .moreReps })
         XCTAssertEqual(hold.title, "Longest hold at this load")
-        XCTAssertEqual(hold.detail, "Suitcase Carry · 10 sec at 60 lbs")
+        XCTAssertEqual(hold.detail, "Suitcase Carry · 10 sec at 60 lb")
         for record in records {
             XCTAssertFalse("\(record.title) \(record.detail)".lowercased().contains("rep"), "\(record.title) · \(record.detail)")
         }

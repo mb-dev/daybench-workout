@@ -26,18 +26,15 @@ struct ProgramView: View {
         RoutedTabStack(tab: .program) {
             VStack(spacing: 0) {
                 HStack(alignment: .top) {
-                    TabHeader(title: "Program", subtitle: isWaiting ? "" : clockPosition.headerSubtitle)
+                    TabHeader(title: "Program", subtitle: isWaiting ? "" : ProgramLibrary.weekText(on: today, store: programStore))
                     Button {
                         showingSettings = true
                     } label: {
-                        Image(systemName: "gearshape")
-                            .sessionFont(15)
-                            .foregroundStyle(Theme.faint)
-                            .frame(width: 30, height: 30)
-                            .overlay { Circle().stroke(Theme.edge, lineWidth: 1) }
+                        HeaderIcon(systemImage: "gearshape")
                     }
-                    .padding(.top, 10)
-                    .padding(.trailing, 16)
+                    .accessibilityLabel("Program settings")
+                    .padding(.top, 5)
+                    .padding(.trailing, 11)
                 }
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
@@ -46,7 +43,10 @@ struct ProgramView: View {
                         } else {
                             ProgramPositionCard(position: clockPosition)
                             ThisWeekCard(sessionVM: sessionVM, selectedTab: $selectedTab, workoutSessions: workoutSessions, referenceDate: today)
-                            ChangesAheadCard(position: clockPosition, programStore: programStore, referenceDate: today)
+                            // A program without changes of its own has none ahead.
+                            if ProgramLibrary.activeProgram(store: programStore)?.hasCycle == true {
+                                ChangesAheadCard(position: clockPosition, programStore: programStore, referenceDate: today)
+                            }
                         }
                     }
                     .padding(12)
@@ -57,7 +57,7 @@ struct ProgramView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showingSettings) {
-                ProgramSettingsSheet(programStore: programStore, position: clockPosition)
+                ProgramSettingsSheet(programStore: programStore, today: today)
                     .presentationDragIndicator(.visible)
             }
             .appRouteDestinations()

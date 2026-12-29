@@ -37,7 +37,7 @@ type. The app works without it.
 | Heart rate, during a workout | To show it and to guide cardio |
 | Body weight | To set targets for bodyweight exercises and show your trend |
 | Runs and stair climbs from the last six months: time, distance, active energy and average heart rate | To add them to your cardio history, if you turn on "Import runs and stairs from Apple Health" |
-| Sleep, resting heart rate, heart rate variability, steps, exercise minutes, active energy, VO2 max and body weight | Only to send your own computer one summary per day, if you turn on "Send Apple Health to this laptop" |
+| Sleep, resting heart rate, heart rate variability, steps, exercise minutes, active energy, VO2 max and body weight | Only to send your own computer one summary per day, if you turn on "Send Apple Health to my computer" |
 
 The app writes to Health the workouts you do with the Watch, with their distance
 and active energy, and the body weight you log in the app.
@@ -59,7 +59,7 @@ Once connected, the app sends that computer:
   pair.
 
 The daily Apple Health summaries in the table above go only if you also turn on
-"Send Apple Health to this laptop". That is off until you turn it on, and the
+"Send Apple Health to my computer". That is off until you turn it on, and the
 first time it sends the whole history you gave access to.
 
 Pairing uses an encrypted (HTTPS) connection. If you type a plain `http://`
@@ -102,10 +102,10 @@ Spoken cues are made on the phone and the app never records sound.
 
 ## How to stop sharing
 
-- **Your computer and the coach:** Progress, Export, **Disconnect**. If you
+- **Your computer and the coach:** Progress, Computer and coach, **Disconnect**. If you
   typed an address, clear it there. Sending stops; a coach's answer already under
   way on the computer may still finish.
-- **Apple Health summaries only:** turn off "Send Apple Health to this laptop"
+- **Apple Health summaries only:** turn off "Send Apple Health to my computer"
   on the same screen.
 - **Apple Health altogether:** in the Health app, open your profile, Apps, then
   this app. You can also turn off "Import runs and stairs from Apple Health" in

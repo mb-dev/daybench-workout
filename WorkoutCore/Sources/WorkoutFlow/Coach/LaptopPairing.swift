@@ -79,13 +79,13 @@ public final class LaptopPairing {
             response = try await transport.send(request)
         } catch {
             linkToRetry = link
-            return fail("Could not reach the computer. Check that Tailscale is on.")
+            return fail("Could not reach your computer. Check that Tailscale is on, on both.")
         }
         switch response.statusCode {
         case 200:
             guard let reply = try? JSONDecoder().decode([String: String].self, from: response.body),
                   let token = reply["token"], !token.isEmpty else {
-                return fail("That address is not a Daybench server.")
+                return fail("There is no Daybench on that computer.")
             }
             let new = Paired(server: link.server, token: token)
             if let data = try? JSONEncoder().encode(new) { secrets.save(data) }
@@ -94,12 +94,12 @@ public final class LaptopPairing {
             progress = .idle
             return true
         case 403:
-            return fail("That pairing link was already used or has expired. Make a new one on your computer.")
+            return fail("That link was already used or is too old. Make a new one on your computer.")
         case 500...:
             linkToRetry = link
             return fail("The computer answered \(response.statusCode). Try again.")
         default:
-            return fail("That address is not a Daybench server.")
+            return fail("There is no Daybench on that computer.")
         }
     }
 

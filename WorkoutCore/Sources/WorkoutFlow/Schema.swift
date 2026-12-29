@@ -221,7 +221,7 @@ public enum WorkoutSchemaV4: VersionedSchema {
             self.plannedItemID = plannedItemID
             self.exerciseID = exerciseID
             self.loadUnitRawValue = WeightUnit.lbs.rawValue
-            self.loadUnitLabel = WeightUnit.lbs.label
+            self.loadUnitLabel = WeightUnit.lbs.rawValue
             self.effortUnitLabel = "reps"
             self.sourceRawValue = "empty"
             self.calculationVersion = 1

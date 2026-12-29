@@ -19,7 +19,7 @@ struct GymsView: View {
                     } label: {
                         NavRow(title: gym.name, subtitle: summary(gym)) {
                             if gym.id == gyms.usualGym.id {
-                                Chip(text: "usual", color: Theme.matched)
+                                Chip(text: "Usual", color: Theme.dim)
                             }
                         }
                     }
@@ -86,7 +86,7 @@ extension View {
         scrollContentBackground(.hidden)
             .background(Theme.bg)
             .preferredColorScheme(.dark)
-            .tint(Theme.matched)
+            .tint(Theme.ink)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.bg, for: .navigationBar)

@@ -116,7 +116,7 @@ final class HealthDailyPublisherTests: XCTestCase {
         let publisher = await seedAndTurnOn()
         let sent = await sentMonths()
         XCTAssertEqual(sent, ["2026-12", "2026-11", "2026-10", "2026-09"])
-        XCTAssertEqual(publisher.lastResult?.summary, "Sent 4 months. Up to date, 4 months on the laptop.")
+        XCTAssertEqual(publisher.lastResult?.summary, "Sent 4 months. Up to date, 4 months on your computer.")
 
         let september = try await laptop.listedDays("2026-09")
         XCTAssertEqual(september.first, "2026-09-10")
@@ -416,7 +416,7 @@ final class HealthDailyPublisherTests: XCTestCase {
         let publisher = await seedAndTurnOn()
         let sent = await sentMonths()
         XCTAssertEqual(sent.count, 1)
-        XCTAssertEqual(publisher.lastResult?.failure, "the laptop's receiver does not take Apple Health yet")
+        XCTAssertEqual(publisher.lastResult?.failure, "your computer does not take Apple Health yet")
     }
 
     func testARefusedMonthDoesNotStopTheOthersAndIsTriedAgain() async {

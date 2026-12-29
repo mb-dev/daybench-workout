@@ -7,7 +7,7 @@ final class WeightUnitAuthoredTextTests: XCTestCase {
 
         XCTAssertEqual(
             WeightUnit.localizedAuthoredText(text, displayUnit: .lbs),
-            "tempo 2310, 11-18 lbs on thighs"
+            "tempo 2310, 11-18 lb on thighs"
         )
     }
 
@@ -16,9 +16,9 @@ final class WeightUnitAuthoredTextTests: XCTestCase {
 
         XCTAssertEqual(
             exercise.localizedCue(displayUnit: .lbs),
-            "Loaded butterfly, 4-13 lbs on thighs. 5 slow reps per set."
+            "Loaded butterfly, 4-13 lb on thighs. 5 slow reps per set."
         )
-        XCTAssertTrue(try XCTUnwrap(exercise.localizedHowTo(displayUnit: .lbs)).contains("rest 4-13 lbs plates"))
+        XCTAssertTrue(try XCTUnwrap(exercise.localizedHowTo(displayUnit: .lbs)).contains("rest 4-13 lb plates"))
     }
 
     func testWideSquatLoadUsesDisplayUnit() throws {
@@ -28,7 +28,7 @@ final class WeightUnitAuthoredTextTests: XCTestCase {
         XCTAssertEqual(exercise.equipment, [.plate])
         XCTAssertEqual(
             exercise.localizedCue(displayUnit: .lbs),
-            "Wide squat, 7-22 lbs load. 7 reps per set."
+            "Wide squat, 7-22 lb load. 7 reps per set."
         )
     }
 
@@ -52,7 +52,7 @@ final class WeightUnitAuthoredTextTests: XCTestCase {
 
         XCTAssertEqual(
             plan.guidanceText(for: item, displayUnit: .lbs),
-            "1×8 · wave 1/4 · tempo 2310, 11-18 lbs on thighs"
+            "1 set of 8 · tempo 2310, 11-18 lb on thighs"
         )
     }
 

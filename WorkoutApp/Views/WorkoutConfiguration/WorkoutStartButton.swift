@@ -12,33 +12,36 @@ struct WorkoutStartButton: View {
     /// active-session-replace confirmation) must be identical either
     /// way, so visual weight is a parameter, not a second
     /// near-duplicate view.
-    var isProminent: Bool = true
+    var rank: ButtonRank = .main
+    var isCompact = false
+    var identifier = "start-workout"
     @State private var showingReplaceSessionConfirm = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         CTAButton(
             title: title ?? defaultTitle,
-            icon: isProminent ? "play.fill" : nil,
-            isProminent: isProminent
+            icon: rank == .main ? "play.fill" : nil,
+            rank: rank,
+            isCompact: isCompact
         ) { startWorkout() }
-        .accessibilityIdentifier("start-workout")
+        .accessibilityIdentifier(identifier)
         .confirmationDialog(
-            "Start \(plan.name)?",
+            "Start \(plan.dayName)?",
             isPresented: $showingReplaceSessionConfirm,
             titleVisibility: .visible
         ) {
-            Button("Save Current and Start") {
+            Button("Save it and start \(plan.dayTitle)") {
                 if engine.finish() {
                     startSelectedWorkout()
                 }
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Keep training", role: .cancel) {}
         } message: {
-            Text("This saves \(engine.workoutName) as a completed workout before starting \(plan.name).")
+            Text("\(engine.workoutName) is still running. It will be saved first.")
         }
         .alert(
-            "Workout Save Failed",
+            "The workout was not saved",
             isPresented: Binding(
                 get: { engine.persistenceError != nil },
                 set: { if !$0 { engine.persistenceError = nil } }

@@ -16,7 +16,7 @@ struct CardioSessionLogDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                ScreenHeader(title: log.workoutName)
+                ScreenHeader(title: log.displayName)
                 CardioSessionDetailCard(log: log)
 
                 if let session = log.session {
@@ -25,20 +25,20 @@ struct CardioSessionLogDetailView: View {
                     } label: {
                         HStack(spacing: 10) {
                             Image(systemName: "list.bullet.rectangle")
-                                .foregroundStyle(.orange)
+                                .foregroundStyle(Theme.dim)
                                 .frame(width: 22)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Workout Session")
+                                Text("Workout")
                                     .font(.subheadline)
                                     .fontWeight(.semibold)
                                 Text(session.date.formatted(date: .abbreviated, time: .shortened))
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Theme.dim)
                             }
                             Spacer()
                             Image(systemName: "chevron.right")
                                 .font(.caption2)
-                                .foregroundStyle(.tertiary)
+                                .foregroundStyle(Theme.faint)
                         }
                         .padding()
                         .background(Theme.card)
@@ -50,9 +50,7 @@ struct CardioSessionLogDetailView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar(log.displayName)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
@@ -86,7 +84,7 @@ struct CardioSessionLogDetailView: View {
             Text(deleteDialogMessage)
         }
         .alert(
-            "Could Not Delete Cardio",
+            "Not deleted",
             isPresented: Binding(
                 get: { deleteError != nil },
                 set: { if !$0 { deleteError = nil } }
@@ -103,29 +101,33 @@ struct CardioSessionLogDetailView: View {
     }
 
     private var deleteActionTitle: String {
-        deletesLinkedWorkoutSession ? "Delete Workout" : "Delete Cardio"
+        deletesLinkedWorkoutSession ? "Delete workout" : "Delete cardio"
     }
 
     private var deleteDialogTitle: String {
-        deletesLinkedWorkoutSession ? "Delete this cardio workout?" : "Delete this cardio log?"
+        deletesLinkedWorkoutSession ? "Delete this workout?" : "Delete this cardio?"
     }
 
     private var deleteDialogMessage: String {
         if deletesLinkedWorkoutSession {
-            return "This permanently deletes the workout session and its linked cardio log."
+            return "The workout and its cardio are gone for good."
         }
-        return "This permanently deletes this cardio log. The parent workout session stays in your history."
+        return "This cardio is gone for good. The workout stays in your history."
     }
 
     private func deleteCardio() {
+        let deleted: (kind: ExportKind, id: String)
         if let session = log.session, session.isCardioOnlySummary {
+            deleted = (.sessions, session.id)
             modelContext.delete(session)
         } else {
+            deleted = (.cardio, log.id)
             modelContext.delete(log)
         }
 
         do {
             try modelContext.save()
+            PhonePairing.deleted(deleted.kind, id: deleted.id, context: modelContext)
             dismiss()
         } catch {
             modelContext.rollback()
@@ -166,10 +168,10 @@ struct CardioSessionDetailCard: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: log.activityKind.systemImage)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Theme.dim)
                         .frame(width: 22)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(log.workoutName)
+                        Text(log.displayName)
                             .font(.subheadline)
                             .fontWeight(.semibold)
                         HStack(spacing: 6) {
@@ -177,7 +179,7 @@ struct CardioSessionDetailCard: View {
                             Text(log.date.formatted(date: .abbreviated, time: .shortened))
                         }
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                     }
                     Spacer()
                     HStack(spacing: 6) {
@@ -188,7 +190,7 @@ struct CardioSessionDetailCard: View {
                         if showsDisclosure {
                             Image(systemName: "chevron.right")
                                 .font(.caption2)
-                                .foregroundStyle(.tertiary)
+                                .foregroundStyle(Theme.faint)
                         }
                     }
                 }
@@ -198,33 +200,33 @@ struct CardioSessionDetailCard: View {
                         MetricCell(label: "Distance", value: "\(distanceMiles.formatted(.number.precision(.fractionLength(1...2)))) mi")
                     }
                     if let pace = log.averagePaceSecondsPerMile {
-                        MetricCell(label: "Avg Pace", value: "\(pace.paceText)/mi")
+                        MetricCell(label: "Average pace", value: "\(pace.paceText)/mi")
                     }
-                    MetricCell(label: "Conditioning", value: log.conditioningDurationSeconds.minutesText)
-                    MetricCell(label: "Zone 2", value: log.zoneTwoDurationSeconds.minutesText)
+                    MetricCell(label: "Cardio time", value: log.conditioningDurationSeconds.minutesText)
+                    MetricCell(label: "Easy minutes", value: log.zoneTwoDurationSeconds.minutesText)
                     if let averageHeartRate = log.averageHeartRate {
-                        MetricCell(label: "Avg HR", value: "\(averageHeartRate.formatted(.number.precision(.fractionLength(0...0)))) bpm")
+                        MetricCell(label: "Average heart rate", value: "\(averageHeartRate.formatted(.number.precision(.fractionLength(0...0)))) bpm")
                     }
                     if let peakHeartRate = log.peakHeartRate {
-                        MetricCell(label: "Peak HR", value: "\(peakHeartRate.formatted(.number.precision(.fractionLength(0...0)))) bpm")
+                        MetricCell(label: "Highest heart rate", value: "\(peakHeartRate.formatted(.number.precision(.fractionLength(0...0)))) bpm")
                     }
                     if let wattsAtTarget = log.wattsAtHeartRate(targetHeartRate) {
-                        MetricCell(label: "W @ 130", value: wattsAtTarget.formatted(.number.precision(.fractionLength(0...0))))
+                        MetricCell(label: "Watts at 130 bpm", value: wattsAtTarget.formatted(.number.precision(.fractionLength(0...0))))
                     }
                     if let averageWattage = log.averageWattage {
-                        MetricCell(label: "Avg W", value: averageWattage.formatted(.number.precision(.fractionLength(0...0))))
+                        MetricCell(label: "Average watts", value: averageWattage.formatted(.number.precision(.fractionLength(0...0))))
                     }
                     if let energy = log.activeEnergyKilocalories {
-                        MetricCell(label: "Active Energy", value: "\(energy.formatted(.number.precision(.fractionLength(0...0)))) kcal")
+                        MetricCell(label: "Active energy", value: "\(energy.formatted(.number.precision(.fractionLength(0...0)))) kcal")
                     }
                 }
 
                 if !sortedHeartRateSamples.isEmpty {
                     Divider()
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Heart Rate")
+                        Text("Heart rate")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                         Chart(Array(sortedHeartRateSamples.enumerated()), id: \.offset) { indexedSample in
                             let sample = indexedSample.element
                             LineMark(
@@ -241,15 +243,15 @@ struct CardioSessionDetailCard: View {
                 if !zoneDurations.isEmpty {
                     Divider()
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Zone Time")
+                        Text("Time in each zone")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                         Chart(zoneDurations) { zone in
                             BarMark(
                                 x: .value("Zone", "Z\(zone.zoneNumber)"),
                                 y: .value("Minutes", Double(zone.seconds) / 60)
                             )
-                            .foregroundStyle(zone.zoneNumber == 2 ? .green : .orange)
+                            .foregroundStyle(zone.zoneNumber == 2 ? Theme.beat : Theme.cardio)
                         }
                         .chartYAxis { AxisMarks(position: .leading) }
                         .frame(height: 120)
@@ -261,20 +263,20 @@ struct CardioSessionDetailCard: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Events")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                         ForEach(Array(eventRows.enumerated()), id: \.offset) { indexedEvent in
                             let event = indexedEvent.element
                             HStack {
                                 Text(event.elapsedSeconds.mmss)
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Theme.dim)
                                     .monospacedDigit()
                                 Text(event.kind.rawValue)
                                     .font(.caption2)
                                 if let note = event.note {
                                     Text(note)
                                         .font(.caption2)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(Theme.dim)
                                         .lineLimit(1)
                                 }
                                 Spacer()

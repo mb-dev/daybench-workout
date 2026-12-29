@@ -28,14 +28,14 @@ struct StrengthPatternSummaryCard: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 10) {
                 CardHeader(
-                    title: "Strength Patterns",
-                    subtitle: "Current-wave benchmarks · compared with their own history"
+                    title: "Strength",
+                    subtitle: "This week's lifts: estimated max, compared with your best before"
                 )
 
                 if summaries.isEmpty {
-                    Text("No strength sets logged yet.")
+                    Text("Log a set with weight and it shows up here.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     ForEach(Array(summaries.prefix(5))) { summary in
@@ -59,7 +59,7 @@ struct StrengthPatternSummaryCard: View {
                     .fontWeight(.semibold)
                 Text(summary.latestExercise)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .lineLimit(1)
             }
             Spacer()
@@ -69,23 +69,23 @@ struct StrengthPatternSummaryCard: View {
                     .fontWeight(.bold)
                     .monospacedDigit()
                 if summary.usesBodyWeight {
-                    Text("relative")
+                    Text("with body weight")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
                 if let trend = summary.trend {
-                    Text("\(trend >= 0 ? "+" : "")\(unit.format(trend, decimals: 0)) vs prior best")
+                    Text("\(trend >= 0 ? "+" : "")\(unit.format(trend, decimals: 0)) from your best")
                         .font(.caption)
-                        .foregroundStyle(trend >= 0 ? .green : .red)
+                        .foregroundStyle(trend >= 0 ? Theme.beat : Theme.dim)
                 } else {
-                    Text("First exposure")
+                    Text("First time")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
             }
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 8)
         .padding(.horizontal, 12)

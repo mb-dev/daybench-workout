@@ -9,7 +9,7 @@ public extension SessionEngine {
     func displayName(for group: StepGroups.Group) -> String {
         switch group {
         case .stations:
-            return "Superset"
+            return "Circuit"
         case .single(let index):
             guard let item = state?.plan.items[safe: index] else { return workoutName }
             switch item.prescription {
@@ -37,7 +37,8 @@ public extension SessionEngine {
                 countdownStartedAt: startedAt,
                 countdownEndsAt: endsAt,
                 stepNumber: stepNumber,
-                totalSteps: totalSteps
+                totalSteps: totalSteps,
+                positionText: workPosition?.text
             )
         case .timed:
             guard let exercise = currentTimedExercise else { return nil }
@@ -56,7 +57,8 @@ public extension SessionEngine {
                 liveHeartRate: currentTimedHeartRate.map { Int($0.rounded()) },
                 zoneState: timedZoneState,
                 stepNumber: stepNumber,
-                totalSteps: totalSteps
+                totalSteps: totalSteps,
+                positionText: workPosition?.text
             )
         default:
             if let context = currentTempoContext,
@@ -88,7 +90,8 @@ public extension SessionEngine {
                     countdownStartedAt: isRunning ? context.anchor : nil,
                     countdownEndsAt: deadline,
                     stepNumber: stepNumber,
-                    totalSteps: totalSteps
+                    totalSteps: totalSteps,
+                positionText: workPosition?.text
                 )
             }
             let title = currentGroup.map(displayName(for:)) ?? workoutName
@@ -97,7 +100,8 @@ public extension SessionEngine {
                 kind: .working,
                 title: title,
                 stepNumber: stepNumber,
-                totalSteps: totalSteps
+                totalSteps: totalSteps,
+                positionText: workPosition?.text
             )
         }
     }
@@ -353,7 +357,7 @@ public extension SessionEngine {
         guard let activeSession else { return nil }
         return CompletedSessionSummary(
             name: activeSession.workoutName,
-            roundCount: activeSession.rounds.count,
+            roundCount: activeSession.countedRounds,
             setCount: activeSession.totalSets,
             exerciseCount: Set(activeSession.loggedSets.map(\.exerciseID)).count,
             note: activeSession.note

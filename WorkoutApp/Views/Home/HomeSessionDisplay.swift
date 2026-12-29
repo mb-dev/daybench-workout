@@ -7,9 +7,16 @@ enum HomeSessionDisplay {
         logs.filter { $0.session == nil }
     }
 
-    static func compactDetail(for session: WorkoutSession) -> String {
+    /// "16 sets · 42 min", for the workout just done.
+    static func doneDetail(for session: WorkoutSession) -> String {
+        [compactDetail(for: session, showsHeartRate: false), session.durationSeconds >= 60 ? session.durationSeconds.minutesText : nil]
+            .compactMap(\.self)
+            .joined(separator: " · ")
+    }
+
+    static func compactDetail(for session: WorkoutSession, showsHeartRate: Bool = true) -> String {
         let category = WorkoutCategory(rawValue: session.workoutCategoryRawValue) ?? .strength
-        let heartRateDetail = session.averageHeartRate.map {
+        let heartRateDetail = (showsHeartRate ? session.averageHeartRate : nil).map {
             "\($0.formatted(.number.precision(.fractionLength(0...0)))) bpm avg"
         }
 
@@ -24,7 +31,7 @@ enum HomeSessionDisplay {
             }
             let conditioningSeconds = session.cardioLogs.reduce(0) { $0 + $1.conditioningDurationSeconds }
             if conditioningSeconds > 0 {
-                return includingHeartRate("\(conditioningSeconds.minutesText) conditioning")
+                return includingHeartRate("\(conditioningSeconds.minutesText) cardio")
             }
             if let heartRateDetail {
                 return heartRateDetail
@@ -36,7 +43,7 @@ enum HomeSessionDisplay {
         }
 
         if session.hardSetCount > 0 {
-            return includingHeartRate("\(session.hardSetCount) hard set\(session.hardSetCount == 1 ? "" : "s")")
+            return includingHeartRate("\(session.hardSetCount) set\(session.hardSetCount == 1 ? "" : "s")")
         }
 
         if session.mobilityExerciseCount > 0 {
@@ -44,7 +51,7 @@ enum HomeSessionDisplay {
         }
 
         if session.totalSets > 0 {
-            return includingHeartRate("\(session.totalSets) logged set\(session.totalSets == 1 ? "" : "s")")
+            return includingHeartRate("\(session.totalSets) set\(session.totalSets == 1 ? "" : "s")")
         }
 
         if session.durationSeconds > 0 {
@@ -63,7 +70,7 @@ enum HomeSessionDisplay {
             return distance
         }
         if log.conditioningDurationSeconds > 0 {
-            return "\(log.conditioningDurationSeconds.minutesText) conditioning"
+            return "\(log.conditioningDurationSeconds.minutesText) cardio"
         }
         if let averageHeartRate = log.averageHeartRate {
             return "\(averageHeartRate.formatted(.number.precision(.fractionLength(0...0)))) bpm avg"

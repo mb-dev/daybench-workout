@@ -21,28 +21,26 @@ struct TrainingPendingCard: View {
                         HStack(spacing: 8) {
                             SwiftUI.ProgressView()
                             Text("Checking…")
-                                .sessionFont(12)
+                                .sessionFont(14)
                                 .foregroundStyle(Theme.dim)
                         }
                     } else {
                         if let summary = sync.lastResult?.summary {
                             note(summary)
                         }
-                        Button("Retry") {
+                        Button("Try again") {
                             Task { await sync.check() }
                         }
-                        .buttonStyle(.bordered)
-                        .tint(Theme.ink)
+                        .buttonStyle(.app(.second))
                         .accessibilityIdentifier("training-retry")
                     }
                 } else {
                     CardHeader(title: "Connect your computer")
-                    note("Your program is not in the app. It is kept on your computer now: make a pairing link there and open it on this phone.")
+                    note("Your program is not in the app. It is kept on your computer now: connect it again to get it back.")
                     Button("Choose another program") {
                         choosesProgram = true
                     }
-                    .buttonStyle(.bordered)
-                    .tint(Theme.ink)
+                    .buttonStyle(.app(.second))
                     .accessibilityIdentifier("training-choose-program")
                 }
                 note("Your history and logged sets are all here.")
@@ -60,7 +58,7 @@ struct TrainingPendingCard: View {
 
     private func note(_ text: String) -> some View {
         Text(text)
-            .sessionFont(12)
+            .sessionFont(14)
             .foregroundStyle(Theme.dim)
             .fixedSize(horizontal: false, vertical: true)
     }

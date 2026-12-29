@@ -11,6 +11,6 @@ enum RoundDisplay {
     }
 
     static func setHistoryTag(roundNumber: Int) -> String {
-        "R\(position(forWorkRound: roundNumber))"
+        "Round \(position(forWorkRound: roundNumber))"
     }
 }

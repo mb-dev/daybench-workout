@@ -413,7 +413,7 @@ final class EntryProgressionMatrixTests: XCTestCase {
             unit: .current
         ))
         XCTAssertTrue(targets.compactMap(\.loadValue).allSatisfy(options.contains))
-        XCTAssertEqual(engine.targetText(for: items[2]), "beat assist 50 lbs × 4 reps")
+        XCTAssertEqual(engine.targetText(for: items[2]), "beat assist 50 lb × 4 reps")
     }
 
     func testAdductionProgressionUsesRealMachineSelectorPositions() throws {
@@ -512,7 +512,7 @@ final class EntryProgressionMatrixTests: XCTestCase {
             plan.items.map { engine.targets.lastReference(for: $0, exercise: exercise)?.effort },
             [8, 8, 6]
         )
-        XCTAssertEqual(engine.targetText(for: plan.items[2]), "assist 100 lbs × 7 reps")
+        XCTAssertEqual(engine.targetText(for: plan.items[2]), "assist 100 lb × 7 reps")
     }
 
     func testAssistedAllSetsAdvancesToNextRealMachineOptionAfterThreeByEight() throws {
@@ -534,7 +534,7 @@ final class EntryProgressionMatrixTests: XCTestCase {
         let targets = plan.items.map { engine.target(for: $0) }
         XCTAssertEqual(targets.map(\.loadValue), [95, 95, 95])
         XCTAssertEqual(targets.map(\.effortValue), [4, 4, 4])
-        XCTAssertEqual(engine.targetText(for: plan.items[2]), "assist 95 lbs × 4 reps")
+        XCTAssertEqual(engine.targetText(for: plan.items[2]), "assist 95 lb × 4 reps")
     }
 
     func testAssistedAllSetsDoesNotTreatTwoLoggedSetsAsThreeCompletedSets() throws {

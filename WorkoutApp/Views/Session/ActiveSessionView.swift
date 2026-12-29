@@ -14,6 +14,8 @@ struct ActiveSessionView: View {
     @State private var audioCoordinator = PhoneWorkoutAudioCoordinator.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    private var isTraining: Bool { engine.phase != .notStarted && engine.phase != .complete }
+
     private var workoutMomentState: WorkoutMomentState {
         WorkoutMomentState(
             setCompletionSequence: engine.setCompletionSequence,
@@ -47,32 +49,55 @@ struct ActiveSessionView: View {
             .id(engine.phase)
             .transition(reduceMotion ? .identity : .opacity.combined(with: .move(edge: .bottom)))
             .appMotion(.workoutTransition, value: engine.phase)
-            .safeAreaInset(edge: .bottom) {
-                if engine.canUndoSkip {
-                    HStack {
-                        Text("Step skipped")
-                            .font(.subheadline)
-                            .foregroundStyle(Theme.dim)
-                        Spacer()
-                        Button("Undo skip") {
-                            engine.undoSkip()
-                        }
-                        .font(.subheadline.weight(.semibold))
-                        .accessibilityIdentifier("undo-skip")
-                    }
-                    .padding()
-                    .background(Theme.bg)
+            .overlay(alignment: .top) {
+                if isTraining, showsSetCompletionPulse {
+                    SetCompletionPulse(trigger: pulseSequence)
+                        .padding(.top, 8)
+                        .transition(.opacity)
                 }
             }
+            .safeAreaInset(edge: .top) {
+                if isTraining, let message = audioCoordinator.status.message { audioNotice(message) }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if engine.canUndoRemoval {
+                    UndoBar(text: "Set removed", button: "Undo remove", id: "undo-remove") { engine.undoRemoval() }
+                } else if engine.canUndoSkip {
+                    UndoBar(text: "Skipped", button: "Undo skip", id: "undo-skip") { engine.undoSkip() }
+                }
+            }
+            // Nothing below the current set but the next ones.
+            .toolbar(isTraining ? .hidden : .automatic, for: .tabBar)
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if engine.phase != .notStarted && engine.phase != .complete {
+                if isTraining {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button("End", role: .destructive) {
+                        Button("End") {
                             showingQuitConfirm = true
                         }
+                        .tint(Theme.ink)
                         .accessibilityIdentifier("end-session")
+                        // On the button itself, so the question points at it.
+                        .confirmationDialog(
+                            "End this workout?",
+                            isPresented: $showingQuitConfirm,
+                            titleVisibility: .visible
+                        ) {
+                            Button("Save and finish") {
+                                _ = engine.finishPresentingSummary()
+                            }
+                            // Not a cancel role: iOS leaves that one out
+                            // when the question is a bubble.
+                            Button("Keep training") {}
+                            Button("Discard", role: .destructive) {
+                                if engine.discard() {
+                                    selectedTab = .home
+                                }
+                            }
+                        } message: {
+                            Text("Discard removes everything logged in this workout.")
+                        }
                     }
                     // Only with a coach: an empty item still draws its glass.
                     if CoachChat.shared.isAvailable {
@@ -82,6 +107,7 @@ struct ActiveSessionView: View {
                             } label: {
                                 Image(systemName: "bubble.left")
                             }
+                            .accessibilityLabel("Ask the coach")
                         }
                         // Its own control, apart from the clock.
                         if #available(iOS 26.0, *) {
@@ -104,64 +130,20 @@ struct ActiveSessionView: View {
                                 .accessibilityValue("\(Int(heartRate.rounded())) beats per minute")
                             }
                             Text(engine.elapsedSeconds.mmss)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.dim)
                                 .monospacedDigit()
                                 .contentTransition(.numericText(countsDown: false))
                                 .appMotion(.numeric, value: engine.elapsedSeconds)
                         }
-                        .font(.caption)
+                        .sessionFont(13)
                     }
-                    if let watchStatus = watchCoordinator.connectionState.label {
-                        ToolbarItem(placement: .principal) {
-                            Group {
-                                if watchCoordinator.connectionState.canRetry {
-                                    Button {
-                                        watchCoordinator.retryWatchConnection(for: engine.plan)
-                                    } label: {
-                                        VStack(spacing: 1) {
-                                            Label(watchStatus, systemImage: watchCoordinator.connectionState.systemImage)
-                                                .foregroundStyle(watchStatusColor)
-                                            Label("Reconnect", systemImage: "arrow.clockwise")
-                                                .foregroundStyle(Theme.ink)
-                                        }
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityHint("Retries the Apple Watch heart-rate connection")
-                                } else {
-                                    VStack(spacing: 1) {
-                                        Label(watchStatus, systemImage: watchCoordinator.connectionState.systemImage)
-                                            .foregroundStyle(watchStatusColor)
-                                        Label(heartRateStatusText, systemImage: heartRateStatusImage)
-                                            .foregroundStyle(heartRateStatusColor)
-                                    }
-                                }
-                            }
-                            .font(.caption2.weight(.semibold))
-                            .lineLimit(1)
-                            .accessibilityElement(children: .combine)
-                        }
+                    if let status = watchCoordinator.workoutStatus {
+                        ToolbarItem(placement: .principal) { watchStatus(status) }
                     }
                 }
-            }
-            .confirmationDialog(
-                "End this workout?",
-                isPresented: $showingQuitConfirm,
-                titleVisibility: .visible
-            ) {
-                Button("Save Workout") {
-                    _ = engine.finishPresentingSummary()
-                }
-                Button("Discard Workout", role: .destructive) {
-                    if engine.discard() {
-                        selectedTab = .home
-                    }
-                }
-                Button("Cancel", role: .cancel) {}
-            } message: {
-                Text("Save keeps timing and any logged work as a completed workout. Discard removes this workout's data.")
             }
             .alert(
-                "Workout Save Failed",
+                "The workout was not saved",
                 isPresented: Binding(
                     get: { engine.persistenceError != nil },
                     set: { if !$0 { engine.persistenceError = nil } }
@@ -176,37 +158,6 @@ struct ActiveSessionView: View {
         // A pushed system-styled screen must cascade dark like
         // Program/Progress do, not fall back to the system setting.
         .preferredColorScheme(.dark)
-        .overlay(alignment: .top) {
-            if engine.phase != .notStarted && engine.phase != .complete {
-                VStack(spacing: 8) {
-                    if let message = audioCoordinator.status.message {
-                        HStack(spacing: 10) {
-                            Image(systemName: "airpodspro")
-                            Text(message)
-                                .font(.caption.weight(.semibold))
-                            Spacer()
-                            Button("Resume") {
-                                audioCoordinator.resumeOnAvailableRoute()
-                            }
-                            .font(.caption.bold())
-                            .buttonStyle(.borderedProminent)
-                        }
-                        .padding(10)
-                        .foregroundStyle(Theme.ink)
-                        .background(Theme.cardHi, in: RoundedRectangle(cornerRadius: 10))
-                    }
-                    if let win = engine.liveWin {
-                        LiveWinBanner(win: win, trigger: engine.liveWinSequence)
-                            .transition(.move(edge: .top).combined(with: .opacity))
-                    } else if showsSetCompletionPulse {
-                        SetCompletionPulse(trigger: pulseSequence)
-                            .transition(.opacity)
-                    }
-                }
-                .padding(.top, 8)
-                .appMotion(.stateChange, value: engine.liveWinSequence)
-            }
-        }
         .onChange(of: engine.setCompletionSequence) { _, sequence in
             if isEntrySheetPresented {
                 pendingSetCompletionSequence = sequence
@@ -216,7 +167,7 @@ struct ActiveSessionView: View {
         }
         .task(id: engine.liveWinSequence) {
             guard engine.liveWin != nil else { return }
-            try? await Task.sleep(for: .seconds(3))
+            try? await Task.sleep(for: .seconds(2))
             withAnimation(reduceMotion ? nil : AppMotion.animation(.stateChange)) {
                 engine.dismissLiveWin()
             }
@@ -233,24 +184,42 @@ struct ActiveSessionView: View {
         }
     }
 
-    private var watchStatusColor: Color {
-        switch watchCoordinator.connectionState {
-        case .idle, .starting: .secondary
-        case .connected: .green
-        case .needsPermissions, .pausedWaitingForPhone: .orange
-        case .failed: .red
+    /// In grey: a workout without a Watch is a normal one.
+    @ViewBuilder
+    private func watchStatus(_ status: WatchWorkoutStatus) -> some View {
+        if status.canConnect {
+            Button {
+                watchCoordinator.retryWatchConnection(for: engine.plan)
+            } label: {
+                Label(status.text, systemImage: "applewatch")
+                    .labelStyle(.titleAndIcon)
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .sessionFont(12, weight: .semibold)
+            .foregroundStyle(Theme.dim)
+            .accessibilityHint("Connects the Watch for heart rate")
+        } else {
+            Text(status.text)
+                .sessionFont(12)
+                .foregroundStyle(Theme.dim)
         }
     }
 
-    private var heartRateStatusText: String {
-        switch watchCoordinator.heartRateFreshness {
-        case .acquiring: "Acquiring HR…"
-        case .recent:
-            watchCoordinator.heartRateSampleAgeSeconds.map { "HR live • \($0)s" } ?? "HR live"
-        case .delayed:
-            watchCoordinator.heartRateSampleAgeSeconds.map { "HR delayed • \($0)s" } ?? "HR delayed"
-        case .unavailable: "No current HR"
+    private func audioNotice(_ message: String) -> some View {
+        AdaptiveRow(spacing: 10) {
+            Label(message, systemImage: "airpodspro")
+                .sessionFont(13, weight: .semibold)
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button("Resume") {
+                audioCoordinator.resumeOnAvailableRoute()
+            }
+            .buttonStyle(.app(.second, isCompact: true, fillsWidth: false))
         }
+        .padding(10)
+        .background(Theme.cardHi, in: RoundedRectangle(cornerRadius: 10))
+        .padding(.horizontal)
     }
 
     /// Real Watch workouts use the coordinator's presentation value so a
@@ -261,21 +230,10 @@ struct ActiveSessionView: View {
         watchCoordinator.displayedHeartRate ?? engine.currentHeartRate
     }
 
-    private var heartRateStatusImage: String {
-        switch watchCoordinator.heartRateFreshness {
-        case .acquiring: "heart"
-        case .recent: "heart.fill"
-        case .delayed: "clock.badge.exclamationmark"
-        case .unavailable: "heart.slash"
-        }
-    }
-
     private var heartRateStatusColor: Color {
         switch watchCoordinator.heartRateFreshness {
-        case .acquiring: .secondary
-        case .recent: .green
-        case .delayed: .orange
-        case .unavailable: .red
+        case .recent: Theme.beat
+        case .acquiring, .delayed, .unavailable: Theme.faint
         }
     }
 

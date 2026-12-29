@@ -40,7 +40,7 @@ public final class SessionTargetSnapshot {
         self.effortValue = effortValue
         self.loadFieldID = loadFieldID
         self.loadUnitRawValue = loadUnit.rawValue
-        self.loadUnitLabel = loadUnit.label
+        self.loadUnitLabel = loadUnit.rawValue
         self.effortUnitLabel = effortUnitLabel
         self.sourceRawValue = source.storageValue
         self.calculationVersion = calculationVersion

@@ -31,6 +31,8 @@ public struct LoggedSetScoring: Equatable, Sendable {
         self.fields = fields
     }
 
+    private var exercise: Exercise? { Catalog.exercise(id: exerciseID) }
+
     public var reps: Int {
         Int(fields.first { $0.id == LoggedSetField.repsID }?.numberValue ?? 0)
     }
@@ -175,7 +177,7 @@ public struct LoggedSetScoring: Equatable, Sendable {
     }
 
     public func loadDisplay(unit: WeightUnit, decimals: Int = 0) -> String {
-        LoggedWeight(value: totalLoad(in: unit), unit: unit).display(decimals: decimals)
+        LoggedWeight(value: totalLoad(in: unit), unit: unit).display(for: exercise, decimals: decimals)
     }
 
     public func loadComponentDisplay(unit: WeightUnit, decimals: Int = 0) -> String? {
@@ -186,7 +188,7 @@ public struct LoggedSetScoring: Equatable, Sendable {
 
         let load = totalLoad(in: unit)
         if load > 0 {
-            return LoggedWeight(value: load, unit: unit).display(decimals: decimals)
+            return LoggedWeight(value: load, unit: unit).display(for: exercise, decimals: decimals)
         }
         return nil
     }
@@ -268,7 +270,7 @@ public struct LoggedSetScoring: Equatable, Sendable {
             return LoggedSetDisplayPill(
                 id: LoggedSetField.totalLoadID,
                 label: loadPillLabel,
-                value: LoggedWeight(value: load, unit: unit).display(decimals: decimals),
+                value: LoggedWeight(value: load, unit: unit).display(for: exercise, decimals: decimals),
                 isPlaceholder: false
             )
         }

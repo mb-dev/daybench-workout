@@ -189,7 +189,7 @@ private let context = CoachContext(date: "2026-12-28", dayName: "Priority")
         setup.computer.pairStatus = 403
         #expect(await setup.pairing.pair(link, device: "iPhone") == false)
         #expect(setup.pairing.progress == .failed(
-            "That pairing link was already used or has expired. Make a new one on your computer."
+            "That link was already used or is too old. Make a new one on your computer."
         ))
         #expect(setup.pairing.linkToRetry == nil, "a refused link is of no more use")
         setup.computer.isReachable = false

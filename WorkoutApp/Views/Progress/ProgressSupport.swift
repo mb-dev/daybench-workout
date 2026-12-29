@@ -33,7 +33,7 @@ func strengthProgressSamples(
     }
 }
 
-/// The "best 8 wks" rolling line (calculating-1rep-max.md) for a series
+/// The "Best in 8 weeks" rolling line (calculating-1rep-max.md) for a series
 /// of per-session e1RM samples, already in date order or not — paired
 /// 1:1 with `samples` by index so a chart can render dots (raw samples)
 /// and a line (this) from the same x-axis dates.
@@ -73,7 +73,7 @@ func weeklyPatternPoints(
 }
 
 /// THE e1RM chart — raw per-session estimate dots plus the rolling
-/// "best 8 wks" verdict line (calculating-1rep-max.md: "two series, one
+/// "Best in 8 weeks" verdict line (calculating-1rep-max.md: "two series, one
 /// story"). One implementation for the exercise page and the pattern
 /// page; the pattern flavor colors dots by exercise and shows a legend.
 struct E1RMChart: View {
@@ -89,7 +89,7 @@ struct E1RMChart: View {
 
     private var headlineText: String? {
         guard let headline = rollingBest.last?.value else { return nil }
-        return "best 8 wks \(unit.format(headline, decimals: 0))"
+        return "Best in 8 weeks: \(unit.format(headline, decimals: 0))"
     }
 
     var body: some View {
@@ -98,34 +98,34 @@ struct E1RMChart: View {
             if samples.isEmpty {
                 Text(emptyText)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .frame(maxWidth: .infinity, minHeight: 120, alignment: .center)
             } else {
                 if let headlineText {
                     Text(headlineText)
                         .font(.caption)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
                 if let milestoneText {
                     Text(milestoneText)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
                 Chart {
                     ForEach(samples) { sample in
                         if colorByExercise {
                             PointMark(
                                 x: .value("Date", sample.set.date),
-                                y: .value("e1RM (\(unit.label))", unit.fromKg(sample.estimated1RM))
+                                y: .value("Estimated max (\(unit.label))", unit.fromKg(sample.estimated1RM))
                             )
                             .foregroundStyle(by: .value("Exercise", sample.set.exerciseName))
                         } else {
                             PointMark(
                                 x: .value("Date", sample.set.date),
-                                y: .value("e1RM (\(unit.label))", unit.fromKg(sample.estimated1RM))
+                                y: .value("Estimated max (\(unit.label))", unit.fromKg(sample.estimated1RM))
                             )
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                             .symbolSize(20)
                         }
                     }
@@ -133,15 +133,15 @@ struct E1RMChart: View {
                         if colorByExercise {
                             LineMark(
                                 x: .value("Date", point.date),
-                                y: .value("best 8 wks (\(unit.label))", unit.fromKg(point.value))
+                                y: .value("Best in 8 weeks (\(unit.label))", unit.fromKg(point.value))
                             )
-                            .foregroundStyle(by: .value("Exercise", "best 8 wks"))
+                            .foregroundStyle(by: .value("Exercise", "Best in 8 weeks"))
                             .interpolationMethod(.stepEnd)
                             .lineStyle(StrokeStyle(lineWidth: 2))
                         } else {
                             LineMark(
                                 x: .value("Date", point.date),
-                                y: .value("best 8 wks (\(unit.label))", unit.fromKg(point.value))
+                                y: .value("Best in 8 weeks (\(unit.label))", unit.fromKg(point.value))
                             )
                             .interpolationMethod(.stepEnd)
                             .lineStyle(StrokeStyle(lineWidth: 2))
@@ -186,7 +186,7 @@ struct TechniquePassDetails: View {
                 }
             }
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Theme.dim)
             .monospacedDigit()
         }
     }

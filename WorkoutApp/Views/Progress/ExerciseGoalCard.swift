@@ -229,7 +229,7 @@ private struct ExerciseGoalEditor: View {
                     if exercise.equipment.contains(.dumbbell) {
                         Text("Dumbbell weight is one dumbbell.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                     }
                 }
                 Section("Level name (optional)") {

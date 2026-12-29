@@ -101,6 +101,14 @@ public final class SessionEngine {
         var skipWrittenSetIDs: Set<String>
     }
     var skipUndo: SkipUndo?
+    /// A set taken out of this workout, until the walk moves on.
+    struct RemovalUndo {
+        var removed: RemovedLoggedSets
+        var itemID: String
+        var entry: EntryState
+        var groupIndex: Int
+    }
+    var removalUndo: RemovalUndo?
     /// Heart-rate samples not yet written into `state`; see
     /// `recordSessionHeartRateSample`.
     @ObservationIgnored var pendingHeartRateSamples: [HeartRateSample] = []
@@ -122,6 +130,8 @@ public final class SessionEngine {
     public internal(set) var setCompletionSequence = 0
     public internal(set) var liveWinSequence = 0
     public internal(set) var liveWin: TrainingAchievement?
+    /// The logged row `liveWin` belongs to.
+    public internal(set) var liveWinItemID: String?
     var celebratedExerciseIDs = Set<String>()
 
     public let regularRestSeconds = 60
@@ -176,7 +186,7 @@ public final class SessionEngine {
     private var activeOrHeadless: Bool { state != nil }
 
     public var plan: SessionPlan? { state?.plan }
-    public var workoutName: String { state?.plan.name ?? "" }
+    public var workoutName: String { state?.plan.dayName ?? "" }
     public var isTestWeek: Bool { state?.plan.isTestWeek ?? false }
     public var startedAt: Date? { state?.startedAt }
 
@@ -205,6 +215,37 @@ public final class SessionEngine {
         return nil
     }
     public var totalSteps: Int { groups.count }
+
+    /// Where the athlete is in the work itself. Rests are not counted; while
+    /// one runs, this is the set or round coming up.
+    public struct WorkPosition: Equatable, Sendable {
+        /// "Set", "Round" or "Exercise".
+        public var noun: String
+        public var number: Int
+        public var total: Int
+
+        public var text: String { "\(noun) \(number) of \(total)" }
+    }
+
+    /// `nil` when there is only one thing to do.
+    public var workPosition: WorkPosition? {
+        guard let state else { return nil }
+        let isRest = groups.map { group -> Bool in
+            guard case .single(let index) = group else { return false }
+            return state.plan.items[safe: index]?.role != .work
+        }
+        let total = isRest.filter { !$0 }.count
+        guard total > 1 else { return nil }
+        let before = isRest.prefix(state.groupIndex).filter { !$0 }.count
+        let noun: String
+        if state.plan.ordering == .slotMajor {
+            noun = "Set"
+        } else {
+            let rounds = groups.filter { if case .stations = $0 { true } else { false } }.count
+            noun = rounds == 0 ? "Exercise" : (rounds == total ? "Round" : "Part")
+        }
+        return WorkPosition(noun: noun, number: min(before + 1, total), total: total)
+    }
 
     public func item(withID itemID: String) -> PlannedItem? {
         state?.plan.items.first { $0.id == itemID }
@@ -376,6 +417,7 @@ public final class SessionEngine {
         celebratedExerciseIDs = []
         history.excludedSessionID = nil
         currentTiming = nil
+        removalUndo = nil
         isFinalized = false
         now = clock.now()
     }
@@ -400,6 +442,7 @@ public final class SessionEngine {
         let startedAt = resumingStartedAt ?? clock.now()
         now = clock.now()
         current.groupStartedAt = startedAt
+        if resumingStartedAt == nil { current.restAdjustmentSeconds = nil }
         state = current
         beginTiming(startedAt: startedAt)
 
@@ -613,7 +656,17 @@ public final class SessionEngine {
 
     public var restTotalSeconds: Int {
         guard let item = currentItem, case .rest(let seconds) = item.prescription else { return 0 }
-        return Self.uiTestClamped(seconds)
+        return max(0, Self.uiTestClamped(seconds) + (state?.restAdjustmentSeconds ?? 0))
+    }
+
+    /// Makes the running rest longer or shorter. Taking away more than is
+    /// left ends it, as if the clock had run out.
+    public func adjustRest(by seconds: Int) {
+        now = clock.now()
+        guard phase == .rest else { return }
+        let change = max(seconds, -restSecondsRemaining)
+        mutateState { $0.restAdjustmentSeconds = ($0.restAdjustmentSeconds ?? 0) + change }
+        tick()
     }
 
     public var restSecondsRemaining: Int {
@@ -797,7 +850,7 @@ public final class SessionEngine {
     }
 
     @discardableResult
-    func persistTempo(item: PlannedItem, fullCreditIfIdle: Bool) -> Bool {
+    func persistTempo(item: PlannedItem, fullCreditIfIdle: Bool, at date: Date? = nil) -> Bool {
         guard var current = state, let exercise = exercise(for: item) else { return true }
         var entry = current[entry: item.id]
         guard let tempo = entry.tempo else { return true }
@@ -821,7 +874,8 @@ public final class SessionEngine {
                 measuredTempo: tempo.mode == .idle ? nil : tempo,
                 storageRound: StorageRounds.storageRound(forPlanRound: item.round),
                 roundStartedAt: current.groupStartedAt ?? clock.now(),
-                session: session
+                session: session,
+                at: date
             )
         } ?? true
         guard ok else { return false }
@@ -836,7 +890,9 @@ public final class SessionEngine {
 
     func persistActiveState() {
         guard let state, !isFinalized, activeSession?.isComplete != true else { return }
-        SessionStateStore.save(state)
+        var stored = state
+        stored.savedAt = clock.now()
+        SessionStateStore.save(stored)
         announcer.updateTempoAudio(tempoAudioSchedule)
         onSessionStateChanged?()
     }

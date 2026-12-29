@@ -27,17 +27,9 @@ struct WorkoutDetailView: View {
     /// today's saved picks), never as the future date would have it.
     private var startablePlan: SessionPlan {
         guard !isToday else { return plan }
-        // A coach workout can be started early, as itself.
-        if let id = plan.workoutID, let workout = CoachWorkoutStore.shared.workout(id: id),
-           let early = ProgramLibrary.plan(for: workout, on: sessionVM.clock.now(), store: sessionVM.programStore, overrides: .shared) {
-            return early
-        }
         return ProgramLibrary.plan(
-            dayID: plan.dayID,
-            on: sessionVM.clock.now(),
-            store: sessionVM.programStore,
-            overrides: .shared
-        ) ?? plan
+            starting: plan, on: sessionVM.clock.now(), store: sessionVM.programStore, overrides: .shared
+        )
     }
 
     /// Configuring an id-reached day means its next dated occurrence
@@ -67,38 +59,38 @@ struct WorkoutDetailView: View {
     private var tempoMovements: [WorkoutMovementSummary] {
         plan.circuitDrillIDs
             .compactMap { Catalog.exercise(id: $0) }
-            .map { WorkoutMovementSummary(exercise: $0) }
+            .enumerated()
+            .map { WorkoutMovementSummary(exercise: $1, number: $0 + 1) }
     }
 
-    private var giantSetSubtitle: String {
-        let workRounds = plan.workRounds.count
-        guard workRounds > 0 else { return "Tap a movement for history and progress" }
-        return "\(workRounds) round\(workRounds == 1 ? "" : "s")"
+    /// "Circuit" only when the exercises really take turns.
+    private var isCircuit: Bool { plan.ordering != .slotMajor && plan.workRounds.count > 1 }
+
+    private var exercisesSubtitle: String? {
+        isCircuit ? "\(plan.workRounds.count) rounds, one exercise after the other" : nil
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                ScreenHeader(title: plan.name)
+                ScreenHeader(title: plan.dayName)
                 header
                 cardioSection
-                movementSection(title: "Giant Set", subtitle: giantSetSubtitle, movements: stationMovements)
+                movementSection(title: isCircuit ? "Circuit" : "Exercises", subtitle: exercisesSubtitle, movements: stationMovements)
                 restWorkSection
-                movementSection(title: "Tempo Exercises", subtitle: "Mobility and tempo work in this workout", movements: tempoMovements)
+                movementSection(title: stationMovements.isEmpty ? "Exercises" : "Mobility", subtitle: nil, movements: tempoMovements)
                 startControls
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar(plan.dayName)
     }
 
     @ViewBuilder
     private var restWorkSection: some View {
         if let restStretch {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Rest Work", subtitle: "Between-round limbering stretch")
+                CardHeader(title: "Between rounds")
                 ExerciseDetailLink(
                     exerciseID: restStretch.id,
                     exerciseName: restStretch.name,
@@ -111,7 +103,7 @@ struct WorkoutDetailView: View {
                 if let howTo = restStretch.localizedHowTo() {
                     Text(howTo)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
             }
         }
@@ -120,7 +112,7 @@ struct WorkoutDetailView: View {
     private var header: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 10) {
+                WrapRow {
                     Chip(text: plan.category.rawValue, color: Theme.categoryColor(plan.category))
                     if let date, !isToday {
                         Text(date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
@@ -132,7 +124,7 @@ struct WorkoutDetailView: View {
                 if !plan.lineupNames.isEmpty {
                     Text(plan.lineupNames.joined(separator: " · "))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
             }
         }
@@ -143,7 +135,7 @@ struct WorkoutDetailView: View {
         let exercises = plan.timedExerciseIDs.compactMap(Catalog.exercise(id:))
         if !exercises.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Cardio Plan", subtitle: "Scheduled exercises")
+                CardHeader(title: "Cardio")
                 ForEach(exercises) { exercise in
                     TimedExercisePlanRow(exercise: exercise)
                 }
@@ -152,7 +144,7 @@ struct WorkoutDetailView: View {
     }
 
     @ViewBuilder
-    private func movementSection(title: String, subtitle: String, movements: [WorkoutMovementSummary]) -> some View {
+    private func movementSection(title: String, subtitle: String?, movements: [WorkoutMovementSummary]) -> some View {
         if !movements.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 CardHeader(title: title, subtitle: subtitle)
@@ -176,7 +168,8 @@ struct WorkoutDetailView: View {
         // Swapping moves the program's days; a coach workout keeps its date.
         guard let date, !isToday, plan.workoutID == nil,
               date > sessionVM.clock.now(),
-              ProgramLibrary.canSwapScheduledDays(date, sessionVM.clock.now())
+              ProgramLibrary.canSwapScheduledDays(date, sessionVM.clock.now()),
+              ProgramLibrary.swapChangesAnything(date, sessionVM.clock.now(), store: sessionVM.programStore)
         else { return nil }
         return date
     }
@@ -189,13 +182,13 @@ struct WorkoutDetailView: View {
                 selectedTab: $selectedTab
             )
             if let swapDate {
-                CTAButton(title: "Swap with today", icon: "arrow.left.arrow.right", isProminent: false) {
+                CTAButton(title: "Swap with today", icon: "arrow.left.arrow.right", rank: .second) {
                     ProgramLibrary.swapScheduledDays(sessionVM.clock.now(), swapDate, store: sessionVM.programStore)
                     dismiss()
                 }
                 .accessibilityIdentifier("swap-with-today")
-                Text("Today's session moves to \(swapDate.formatted(.dateTime.weekday(.wide))). Nothing is skipped.")
-                    .sessionFont(11)
+                Text("Today's workout moves to \(swapDate.formatted(.dateTime.weekday(.wide))).")
+                    .sessionFont(13)
                     .foregroundStyle(Theme.dim)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -220,12 +213,12 @@ private struct WorkoutMovementSummary: Identifiable {
         let exercise = Catalog.exercise(id: exerciseID)
         let details = [
             item.coachChanged.map { "Coach · \($0)" },
-            guidance.map { "Target \($0)" },
+            guidance,
             showsAuthorNote ? exercise?.localizedAuthorNote() : nil,
         ].compactMap { $0 }
 
         self.id = "slot-\(index)-\(exerciseID)"
-        self.badge = "A\(index + 1)"
+        self.badge = "\(index + 1)"
         self.exerciseID = exerciseID
         self.name = exercise?.name ?? item.exerciseName ?? exerciseID
         self.pattern = exercise?.pattern ?? ""
@@ -234,9 +227,9 @@ private struct WorkoutMovementSummary: Identifiable {
         self.logsAsSet = true
     }
 
-    init(exercise: Exercise) {
+    init(exercise: Exercise, number: Int? = nil) {
         self.id = "tempo-\(exercise.id)"
-        self.badge = exercise.tracksWeight ? "T" : "M"
+        self.badge = number.map(String.init) ?? "·"
         self.exerciseID = exercise.id
         self.name = exercise.name
         self.pattern = exercise.pattern
@@ -246,7 +239,8 @@ private struct WorkoutMovementSummary: Identifiable {
     }
 
     var subtitle: String {
-        [pattern, detail].compactMap { value in
+        // What to do first; the kind of lift says less.
+        [detail, pattern].compactMap { value in
             guard let value, !value.isEmpty else { return nil }
             return value
         }.joined(separator: " · ")
@@ -261,7 +255,7 @@ private struct WorkoutMovementRow: View {
             Text(movement.badge)
                 .font(.caption)
                 .fontWeight(.bold)
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.frame)
                 .frame(width: 28, height: 28)
                 .background(Theme.categoryColor(movement.category))
                 .clipShape(Circle())
@@ -269,16 +263,16 @@ private struct WorkoutMovementRow: View {
                 Text(movement.name)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Theme.ink)
                 Text(movement.subtitle)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .sessionFont(13)
+                    .foregroundStyle(Theme.dim)
+                    .multilineTextAlignment(.leading)
             }
             Spacer()
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 8)
         .padding(.horizontal, 12)
@@ -300,7 +294,7 @@ private struct TimedExercisePlanRow: View {
                     .fontWeight(.semibold)
                 Text(targetText)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Spacer()
         }
@@ -312,6 +306,6 @@ private struct TimedExercisePlanRow: View {
     }
 
     private var targetText: String {
-        exercise.target?.summary ?? "Open target"
+        exercise.target?.summary ?? "At your own pace"
     }
 }

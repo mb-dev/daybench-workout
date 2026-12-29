@@ -560,7 +560,7 @@ public final class TargetService {
             effortStep: effortUnit.step,
             minimumLoad: bar?.barWeight ?? 0,
             bodyWeight: isAssistance ? self.history.bodyWeight(for: clock.now())?.value(in: .current) : nil,
-            loadUnitLabel: primary?.unit.label ?? WeightUnit.current.label,
+            loadUnitLabel: (primary?.unit ?? .current).label(for: exercise),
             effortUnitLabel: effortUnit.displaySuffix,
             history: history,
             fallback: fallback,

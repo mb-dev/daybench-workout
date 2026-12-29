@@ -42,6 +42,8 @@ public struct LiveExerciseEntryEditorModel: Sendable {
     public var noteText: String
     public var presets: [TargetEntryReference]
     public var unloadedHint: String?
+    /// How to choose a weight, the first time an exercise needs one.
+    public var firstWeightHint: String?
     /// Why the current values can't be logged (out-of-range measurement,
     /// RP total below its first set). Same rules the engine enforces in
     /// `hasRequiredEntryValues`, so the sheet and the engine can't disagree.
@@ -187,8 +189,8 @@ public extension SessionEngine {
         ].compactMap { $0 }
         let unloadedHint = loadFields.contains(where: \.isOptional)
             ? (targets.isRelativeStrengthExercise(item: item, exercise: exercise)
-                ? "Leave Assist and Added empty for bodyweight."
-                : "Leave load empty for an unloaded set.")
+                ? "Bodyweight. Type a number only for help from the machine or for added weight."
+                : "Leave the weight empty if you use none.")
             : nil
 
         return LiveExerciseEntryEditorModel(
@@ -200,9 +202,25 @@ public extension SessionEngine {
             noteText: entry.note,
             presets: presets,
             unloadedHint: unloadedHint,
+            firstWeightHint: firstWeightHint(for: item, exercise: exercise, loadFields: loadFields, entry: entry),
             validationMessage: validationMessage,
             progressionOptionID: progressionOptionID
         )
+    }
+
+    /// Only where a weight has to be chosen and nothing says which: never
+    /// done before, nothing suggested, nothing typed yet.
+    private func firstWeightHint(
+        for item: PlannedItem, exercise: Exercise?, loadFields: [ExerciseLoadInput], entry: EntryState
+    ) -> String? {
+        guard item.role == .work, let exerciseID = item.exerciseID,
+              case .effort(let reps, _) = item.prescription, exercise?.effortUnit == .reps,
+              loadFields.contains(where: { !$0.isOptional }),
+              entry.loads.values.allSatisfy({ $0 <= 0 }),
+              !hasComputedTarget(for: item),
+              history.lastExposure(exerciseID: exerciseID) == nil,
+              lastSetReference(for: item, exercise: exercise) == nil else { return nil }
+        return "Pick a weight you could lift about \(reps.lowerBound + 2) times, and stop at \(reps.lowerBound)."
     }
 
     private func lastProgressionOptionID(for item: PlannedItem, exercise: Exercise?) -> String? {
@@ -375,7 +393,7 @@ public extension SessionEngine {
             let hasEnteredValue = entry.loads[field.id] != nil
             return ExerciseEntryEditorField(
                 id: ExerciseEntryEditorFieldID.load(field.id),
-                label: "\(field.label) (\(field.unit.label))",
+                label: "\(field.label) (\(field.unit.label(for: exercise)))",
                 valueText: display(hasEnteredValue ? enteredValue : suggestedValue),
                 isRequired: !field.isOptional
             )

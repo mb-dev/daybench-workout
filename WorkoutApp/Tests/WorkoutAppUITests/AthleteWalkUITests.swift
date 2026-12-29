@@ -25,13 +25,10 @@ final class AthleteWalkUITests: XCTestCase {
         app.launchEnvironment["UITEST_FAST_TIMERS"] = "1"
         app.launch()
 
-        // A stranded in-flight session (previous run, or the athlete's
-        // own yesterday) may greet launch with the resume offer — the
-        // walk declines it, the same honest path the athlete has.
-        let startOver = app.buttons["Start Over"]
-        if startOver.waitForExistence(timeout: 5) {
-            startOver.tap()
-        }
+        // A workout left over from an earlier run greets the launch with a
+        // question; the walk ends it, which keeps what was logged.
+        let endWorkout = app.buttons["End workout"].firstMatch
+        if endWorkout.waitForExistence(timeout: 5) { endWorkout.tap() }
 
         // Home: today's card must offer Start.
         let start = app.buttons["start-workout"].firstMatch

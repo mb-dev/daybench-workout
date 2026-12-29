@@ -20,11 +20,11 @@ struct WorkoutSlotOptionsCard: View {
 
     /// What the gym in use cannot do is marked; away from home, what home
     /// could also do is marked too.
-    private func gymNote(for option: Exercise) -> (text: String, color: Color)? {
+    private func gymNote(for option: Exercise) -> String? {
         let gym = GymStore.shared.gymInUse(configuredPlan)
-        if !gym.canDo(option) { return ("not at \(gym.name)", Theme.missed) }
+        if !gym.canDo(option) { return "Not at \(gym.name)" }
         if gym.id != Gym.homeID, GymStore.shared.gym(id: Gym.homeID)?.canDo(option) == true {
-            return ("home", Theme.matched)
+            return "Also at home"
         }
         return nil
     }
@@ -40,7 +40,7 @@ struct WorkoutSlotOptionsCard: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Text("A\(slotNumber)")
+            Text("\(slotNumber)")
                 .sessionMono(12, weight: .bold)
                 .foregroundStyle(Theme.frame)
                 .frame(width: 28, height: 28)
@@ -51,26 +51,23 @@ struct WorkoutSlotOptionsCard: View {
                     .sessionFont(15, weight: .semibold)
                     .foregroundStyle(Theme.ink)
                 Text(chosen?.name ?? item.exerciseName ?? "")
-                    .sessionFont(11)
+                    .sessionFont(13)
                     .foregroundStyle(Theme.dim)
                 if let target = configuredPlan.targetText(for: item, unit: chosen?.effortUnit ?? .reps) {
                     Label(target, systemImage: "target")
-                        .sessionFont(11)
+                        .sessionFont(13)
                         .foregroundStyle(Theme.dim)
                         .accessibilityIdentifier("slot-target-\(item.slotID ?? item.id)")
                 }
             }
-            Spacer()
-            Chip(text: "\(options.count) options")
         }
     }
 
     private var optionList: some View {
         VStack(spacing: 8) {
-            ForEach(Array(options.enumerated()), id: \.element.id) { index, option in
+            ForEach(options) { option in
                 ExerciseOptionRow(
                     option: option,
-                    rank: index + 1,
                     isSelected: option.id == item.exerciseID,
                     // The catalog's notes place a move in the program's waves.
                     showsAuthorNote: !configuredPlan.isCoachReplacement,
@@ -87,10 +84,9 @@ struct WorkoutSlotOptionsCard: View {
 
 private struct ExerciseOptionRow: View {
     let option: Exercise
-    let rank: Int
     let isSelected: Bool
     let showsAuthorNote: Bool
-    let gymNote: (text: String, color: Color)?
+    let gymNote: String?
     let onSelect: () -> Void
 
     @Environment(\.openURL) private var openURL
@@ -103,45 +99,34 @@ private struct ExerciseOptionRow: View {
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                             .foregroundStyle(isSelected ? Theme.ink : Theme.faint)
                         VStack(alignment: .leading, spacing: 2) {
-                            HStack(spacing: 4) {
-                                Text("\(rank). \(option.name)")
-                                    .sessionFont(13, weight: isSelected ? .semibold : .regular)
+                            WrapRow {
+                                Text(option.name)
+                                    .sessionFont(15, weight: isSelected ? .semibold : .regular)
                                     .foregroundStyle(Theme.ink)
                                 if let gymNote {
-                                    Chip(text: gymNote.text, color: gymNote.color)
+                                    Chip(text: gymNote, color: Theme.dim)
                                 }
                             }
-                            if showsAuthorNote {
-                                Text(option.localizedAuthorNote() ?? "")
-                                    .sessionFont(10)
+                            if showsAuthorNote, let note = option.localizedAuthorNote() {
+                                Text(note)
+                                    .sessionFont(13)
                                     .foregroundStyle(Theme.dim)
-                                    .lineLimit(2)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
-                            Label(
-                                "Score \(option.evidence.scoreText) - \(option.evidence.functionalArea) - \(option.evidence.stationID)",
-                                systemImage: "star"
-                            )
-                            .sessionFont(10)
-                            .foregroundStyle(Theme.dim)
-                            .lineLimit(2)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(.plain)
-
-                if let video = option.videoURL {
-                    Button {
-                        openURL(video)
-                    } label: {
-                        Image(systemName: "play.rectangle")
-                            .sessionFont(15)
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                    .tint(Theme.ink)
-                    .accessibilityLabel("Open video for \(option.name)")
+            }
+            if let video = option.videoURL {
+                Button {
+                    openURL(video)
+                } label: {
+                    Label("Watch how (YouTube)", systemImage: "play.rectangle")
                 }
+                .buttonStyle(.app(.quiet, isCompact: true, fillsWidth: false))
+                .accessibilityLabel("Watch how to do \(option.name), on YouTube")
             }
         }
         .padding(10)

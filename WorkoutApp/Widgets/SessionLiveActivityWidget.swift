@@ -91,9 +91,11 @@ struct SessionLiveActivityWidget: Widget {
                 Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
             }
         case .working:
-            Text("Step \(state.stepNumber) of \(state.totalSteps)")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+            if let position = state.positionText {
+                Text(position)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 }

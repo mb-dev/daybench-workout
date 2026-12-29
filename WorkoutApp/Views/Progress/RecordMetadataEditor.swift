@@ -65,7 +65,7 @@ struct RecordMetadataEditor: View {
                         if !draft.conditioningDurationIsValid {
                             Text("Conditioning time must be at or below total time.")
                                 .font(.caption)
-                                .foregroundStyle(.red)
+                                .foregroundStyle(Theme.missed)
                         }
                     }
                 }
@@ -77,7 +77,7 @@ struct RecordMetadataEditor: View {
                         if !draft.distanceMilesIsValid {
                             Text("Use a positive distance below 1,000 miles, or leave it blank.")
                                 .font(.caption)
-                                .foregroundStyle(.red)
+                                .foregroundStyle(Theme.missed)
                         }
                     }
                     TextField("Average HR", text: $draft.averageHeartRateText)
@@ -85,7 +85,7 @@ struct RecordMetadataEditor: View {
                     if !draft.averageHeartRateIsValid {
                         Text("Use a number from 30 to 240, or leave it blank.")
                             .font(.caption)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(Theme.missed)
                     }
                 }
 
@@ -98,7 +98,7 @@ struct RecordMetadataEditor: View {
                     Section {
                         Text("Saving also updates the linked workout session summary.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                     }
                 }
 
@@ -106,7 +106,7 @@ struct RecordMetadataEditor: View {
                     Section {
                         Text(saveError)
                             .font(.caption)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(Theme.missed)
                     }
                 }
             }
@@ -143,7 +143,7 @@ struct RecordMetadataEditor: View {
             Text(label)
             Spacer()
             Text(value)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.dim)
                 .monospacedDigit()
         }
     }

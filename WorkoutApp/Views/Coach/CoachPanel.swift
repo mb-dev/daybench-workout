@@ -169,8 +169,7 @@ private struct CoachExchange: View {
                 VStack(alignment: .trailing, spacing: 6) {
                     note("Not answered. \(message.error ?? "Try again.")", color: Theme.missed)
                     Button("Retry", systemImage: "arrow.clockwise", action: onRetry)
-                        .font(.subheadline.weight(.semibold))
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.app(.second, isCompact: true, fillsWidth: false))
                         .accessibilityIdentifier("coach-retry")
                 }
                 .frame(maxWidth: .infinity, alignment: .trailing)

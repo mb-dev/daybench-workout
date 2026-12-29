@@ -24,7 +24,7 @@ struct DesignRuleCard: View {
         var body: String {
             switch self {
             case .entry:
-                "Layer 1: the row checkmark opens the editor and requires every displayed numeric field before logging. Layer 2: tap a load/reps pill for inline ±quick-steps sized from the field's own step quantum. Layer 3: long-press/the pencil opens the editor sheet — the only editing surface; rows never reflow."
+                "Two taps log a set: the circle opens the number pad, which starts from the target; the ✓ key logs it. Tapping a number opens the pad on it. A logged set opens the same pad to correct or remove it, also in history. An emptied number is never replaced by the old one."
             case .rest:
                 "Nothing the athlete performs auto-starts. Rest is the one exception — it auto-runs (countdown + prescribed stretch + skip), because a strength day's between-round limbering stretch is structurally an exercise activity rendered inline as rest: \"the rest is the mobility work.\""
             case .measurement:

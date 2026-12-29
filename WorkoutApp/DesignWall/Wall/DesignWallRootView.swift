@@ -485,7 +485,7 @@ struct DesignWallRootView: View {
                     NavigationStack { WaveTimelineDetailView(programStore: programStore) }
                 }
                 cell(id: "program-settings-sheet", label: "Program · settings sheet", caption: "⚙ destination — start-date editor + strength-progression philosophy", status: .shipped) {
-                    ProgramSettingsSheet(programStore: programStore, position: ProgramLibrary.clock(store: programStore).position(on: .now))
+                    ProgramSettingsSheet(programStore: programStore, today: .now)
                 }
                 // The per-slot variant picker is the one configuration
                 // path for a dated day — pre-start for today, saved as

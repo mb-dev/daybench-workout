@@ -244,8 +244,15 @@ public struct SessionPlan: Identifiable, Codable, Sendable, Equatable {
     }
     public var id: String { dayID }
 
-    /// Legacy composite name ("Squat Day · Zone A+B · Wave 2").
+    /// The name a session is stored under ("Squat Day · Zone A+B · Wave 2").
+    /// Screens show `dayName`, or `displayName(ofStored:)` for a stored one.
     public var name: String { isCoachReplacement ? dayName : "\(dayName) · Wave \(wave)" }
+
+    /// A stored workout name without the position it was logged at.
+    public static func displayName(ofStored name: String) -> String {
+        guard let suffix = name.range(of: #" · Wave \d+$"#, options: .regularExpression) else { return name }
+        return String(name[..<suffix.lowerBound])
+    }
 
     /// "Squat Day" — the day's own title without zone/wave metadata.
     public var dayTitle: String {
@@ -377,38 +384,32 @@ public struct SessionPlan: Identifiable, Codable, Sendable, Equatable {
         items.map(\.round).max() ?? 0
     }
 
-    /// The derived guidance text for an item ("4×4–6 · wave 2/4 · note"),
+    /// The derived guidance text for an item ("4 sets of 4–6 · note"),
     /// honoring a test-week override.
     public func guidanceText(for item: PlannedItem, displayUnit: WeightUnit = .current) -> String? {
         if let override = item.guidanceOverride {
             return WeightUnit.localizedAuthoredText(override, displayUnit: displayUnit)
         }
-        if isCoachReplacement {
-            guard case .effort(let reps, let note) = item.prescription, let slotID = item.slotID else { return nil }
-            let count = items.filter { $0.role == .work && $0.slotID == slotID }.count
-            var text = "\(count) × \(RangeText.text(reps))"
-            if let note { text += " · \(note)" }
-            return WeightUnit.localizedAuthoredText(text, displayUnit: displayUnit)
-        }
         if case .restPause(let firstSet, let total, let note) = item.prescription {
-            var text = "RP total \(RangeText.text(total)) · first set \(RangeText.text(firstSet)) · wave \(wave)/\(wavesPerCycle)"
+            var text = "\(RangeText.display(total)) in total, with short rests · first set \(RangeText.display(firstSet))"
             if let note { text += " · \(note)" }
             return WeightUnit.localizedAuthoredText(text, displayUnit: displayUnit)
         }
         guard case .effort(let reps, let note) = item.prescription, let slotID = item.slotID else { return nil }
         let roundsForSlot = items.filter { $0.role == .work && $0.slotID == slotID }.count
-        let text = RepScheme(rounds: roundsForSlot, reps: reps, note: note).repGuidanceText(wave: wave, wavesPerCycle: wavesPerCycle)
+        let text = RepScheme(rounds: roundsForSlot, reps: reps, note: note)
+            .repGuidanceText(unit: item.exerciseID.flatMap(Catalog.exercise(id:))?.effortUnit ?? .reps)
         return WeightUnit.localizedAuthoredText(text, displayUnit: displayUnit)
     }
 
-    /// The slot's target in plain words ("3 × 8–12 reps", "2 × 30–40
-    /// sec"): rounds and range from this plan, the unit from the
+    /// The slot's target in plain words ("3 sets of 8–12 reps", "2 sets
+    /// of 30–40 sec"): rounds and range from this plan, the unit from the
     /// exercise. The one place a rep range is read from; exercises carry
     /// none of their own.
     public func targetText(for item: PlannedItem, unit: ExerciseEffortUnit) -> String? {
         guard case .effort(let reps, _) = item.prescription, let slotID = item.slotID else { return nil }
         let rounds = items.filter { $0.role == .work && $0.slotID == slotID }.count
-        return "\(rounds) × \(RangeText.text(reps)) \(unit.displaySuffix)"
+        return "\(rounds) set\(rounds == 1 ? "" : "s") of \(RangeText.display(reps)) \(unit.displaySuffix)"
     }
 }
 

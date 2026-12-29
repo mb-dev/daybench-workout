@@ -21,6 +21,11 @@ It serves the coach's dated workouts too, read-only, from
     {data-dir}/workouts/<id>.json
 (`GET /v1/workouts`).
 
+A paired phone may take back one of its documents
+(`DELETE /v1/documents/{kind}/{id}`). The file moves to
+    {data-dir}/removed/{kind}/{id}.{time}.json
+and leaves the index and the summary. Nothing else removes a document.
+
 The gyms the athlete trains at are in
     {data-dir}/gyms/<id>.json
 (`GET /v1/gyms`, `PUT /v1/gyms/<id>`), only ever for a paired phone. The
@@ -431,13 +436,37 @@ class Store:
             if existing is not None and existing["sha256"] == entry["sha256"] and path.exists():
                 return False, False
             created = not path.exists()
+            path.parent.mkdir(parents=True, exist_ok=True)
             write_atomically(path, data)
             self.entries[(kind, doc_id)] = entry
             self._write_derived()
             return True, created
 
-    def index(self) -> list[dict]:
+    def remove(self, kind: str, doc_id: str) -> bool:
+        """Moves the document to {data-dir}/removed. False when it was not
+        there."""
+        path = self.path_for(kind, doc_id)
         with self.lock:
+            found = path.exists()
+            if found:
+                folder = self.root / "removed" / kind
+                folder.mkdir(parents=True, exist_ok=True)
+                stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+                os.replace(path, folder / f"{doc_id}.{stamp}.json")
+            if self.entries.pop((kind, doc_id), None) is not None:
+                self._write_derived()
+            return found
+
+    def index(self) -> list[dict]:
+        """What is stored now. A phone sends again what is not listed, so a
+        file that is gone from the disk is not listed either."""
+        with self.lock:
+            gone = [key for key in self.entries if not self.path_for(*key).exists()]
+            if gone:
+                for key in gone:
+                    del self.entries[key]
+                self.root.mkdir(parents=True, exist_ok=True)
+                self._write_derived()
             return self._sorted_entries()
 
     def read(self, kind: str, doc_id: str) -> bytes | None:
@@ -730,6 +759,21 @@ class Handler(BaseHTTPRequestHandler):
         except OSError as error:
             return self.error(500, f"could not store {what}: {error.strerror}")
         self.reply(200, current)
+
+    def do_DELETE(self) -> None:  # noqa: N802 - stdlib name
+        parts = self.segments()
+        if len(parts) != 4 or parts[:2] != ["v1", "documents"]:
+            return self.error(404, "not found", close=True)
+        if not self.paired():
+            return self.error(401, "pair this phone to remove a document", close=True)
+        kind, doc_id = parts[2], parts[3]
+        if kind not in KINDS or not valid_id(doc_id):
+            return self.error(400, "bad kind or id", close=True)
+        try:
+            removed = self.store.remove(kind, doc_id)
+        except OSError as error:
+            return self.error(500, f"could not remove the document: {error.strerror}", close=True)
+        self.reply(200, {"id": doc_id, "removed": removed})
 
     # --- pairing and the coach --------------------------------------------
 

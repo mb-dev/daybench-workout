@@ -100,7 +100,7 @@ struct GymDetailView: View {
                 get: { gym.units },
                 set: { units in change { $0.units = units } }
             )) {
-                Text("lbs").tag(WeightUnit.lbs)
+                Text("lb").tag(WeightUnit.lbs)
                 Text("kg").tag(WeightUnit.kg)
             }
             if gyms.usualGym.id == gym.id {

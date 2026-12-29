@@ -55,6 +55,8 @@ public struct SessionLiveActivitySnapshot: Codable, Hashable, Sendable {
     public var zoneState: ZoneState?
     public var stepNumber: Int
     public var totalSteps: Int
+    /// "Set 3 of 16"; `nil` when there is only one thing to do.
+    public var positionText: String?
 
     public init(
         workoutName: String,
@@ -69,7 +71,8 @@ public struct SessionLiveActivitySnapshot: Codable, Hashable, Sendable {
         liveHeartRate: Int? = nil,
         zoneState: ZoneState? = nil,
         stepNumber: Int,
-        totalSteps: Int
+        totalSteps: Int,
+        positionText: String? = nil
     ) {
         self.workoutName = workoutName
         self.kind = kind
@@ -84,6 +87,7 @@ public struct SessionLiveActivitySnapshot: Codable, Hashable, Sendable {
         self.zoneState = zoneState
         self.stepNumber = stepNumber
         self.totalSteps = totalSteps
+        self.positionText = positionText
     }
 
     public var countdownRange: ClosedRange<Date>? {

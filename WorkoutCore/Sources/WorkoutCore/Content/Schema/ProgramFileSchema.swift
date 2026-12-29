@@ -721,7 +721,14 @@ public struct ProgramDefinition: Identifiable, Sendable, Equatable {
     /// Planned one-date substitutes, keyed "yyyy-MM-dd" on the athlete's
     /// own calendar.
     public var dateOverrides: [String: DateOverride]
+    /// The cycle this program runs on. A file that gives none keeps the
+    /// classic twelve weeks when its content depends on them, and is
+    /// `steady` when nothing in it ever changes (`hasCycle`).
     public var periodization: PeriodizationStructure
+    /// Whether the program has a length and changes of its own: it gives
+    /// its cycle, or it has rotations, easier-week moves or test-week
+    /// measurements that follow the classic one.
+    public let hasCycle: Bool
     public var days: [DayPlan]
     public var progression: ProgressionDTO?
     public var pillars: [PillarDTO]
@@ -749,8 +756,11 @@ public struct ProgramDefinition: Identifiable, Sendable, Equatable {
             }
             result[entry.key] = DateOverride(dayID: entry.value.day, replacesDayID: entry.value.replaces)
         }
-        self.periodization = file.periodization?.structure() ?? .classic
-        self.days = try file.days.map { try $0.dayPlan() }
+        let days = try file.days.map { try $0.dayPlan() }
+        self.days = days
+        let followsClassic = !(file.trackedRotations ?? []).isEmpty || days.contains(where: \.changesWithTheCycle)
+        self.hasCycle = file.periodization != nil || followsClassic
+        self.periodization = file.periodization?.structure() ?? (followsClassic ? .classic : .steady)
         self.progression = file.narrative?.progression
         self.pillars = file.narrative?.pillars ?? []
         self.trackedRotations = file.trackedRotations ?? []

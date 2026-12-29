@@ -62,19 +62,19 @@ struct ChangesAheadCard: View {
     }
 
     private func rowContent(_ event: ProgramTimelineEvent, showsChevron: Bool) -> some View {
-        HStack(alignment: .top, spacing: 10) {
+        AdaptiveRow(alignment: .top, spacing: 10) {
             Text(event.date.formatted(.dateTime.month(.abbreviated).day()))
                 .sessionMono(11)
                 .foregroundStyle(Theme.faint)
-                .frame(width: 46, alignment: .leading)
+                .frame(minWidth: 46, alignment: .leading)
                 .padding(.top, 2)
             VStack(alignment: .leading, spacing: 1) {
                 Text(title(for: event)).sessionFont(13, weight: .semibold).foregroundStyle(Theme.ink)
                 if let subtitle = subtitle(for: event) {
                     Text(subtitle)
-                        .sessionFont(10)
-                        .foregroundStyle(Theme.faint)
-                        .lineLimit(2)
+                        .sessionFont(12)
+                        .foregroundStyle(Theme.dim)
+                        .multilineTextAlignment(.leading)
                 }
             }
             Spacer()
@@ -83,7 +83,7 @@ struct ChangesAheadCard: View {
                     .sessionFont(10)
                     .foregroundStyle(Theme.dim)
             }
-            Chip(text: tagText(for: event), color: tagColor(for: event))
+            Chip(text: tagText(for: event), color: Theme.dim)
             if showsChevron {
                 Image(systemName: "chevron.right").sessionFont(10).foregroundStyle(Theme.faint)
             }
@@ -98,14 +98,10 @@ struct ChangesAheadCard: View {
     /// engine, not the UI.
     private func title(for event: ProgramTimelineEvent) -> String {
         switch event.kind {
-        case .deload: "Mobility deload week"
-        case .rotation: "New exercises — Wave \(waveNumber(for: event))"
+        case .deload: "Easier week"
+        case .rotation: "New exercises"
         case .testWeek: "Test week"
         }
-    }
-
-    private func waveNumber(for event: ProgramTimelineEvent) -> Int {
-        ProgramLibrary.clock(store: programStore).position(on: event.date).wave
     }
 
     /// The one line each event is allowed — never grows past this even
@@ -114,29 +110,21 @@ struct ChangesAheadCard: View {
     private func subtitle(for event: ProgramTimelineEvent) -> String? {
         switch event.kind {
         case .deload:
-            return "exercises drop to 2 rounds for one week"
+            return "Mobility exercises drop to 2 rounds for one week."
         case .rotation(let diffs):
             let changedCount = diffs.filter(\.changes).count
             guard changedCount > 0 else { return nil }
-            return "\(changedCount) slot\(changedCount == 1 ? "" : "s") rotate · tap to see the new lineup"
+            return "\(changedCount) exercise\(changedCount == 1 ? "" : "s") change. Tap to see them."
         case .testWeek:
-            return "measure everything · then the next macrocycle"
+            return "Measure your lifts, then the weeks start again."
         }
     }
 
     private func tagText(for event: ProgramTimelineEvent) -> String {
         switch event.kind {
-        case .deload: "deload"
-        case .rotation: "rotate"
+        case .deload: "easier"
+        case .rotation: "new"
         case .testWeek: "test"
-        }
-    }
-
-    private func tagColor(for event: ProgramTimelineEvent) -> Color {
-        switch event.kind {
-        case .deload: Theme.mobility
-        case .rotation: Theme.strength
-        case .testWeek: Theme.matched
         }
     }
 }

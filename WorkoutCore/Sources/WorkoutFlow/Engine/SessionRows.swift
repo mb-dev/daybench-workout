@@ -99,9 +99,11 @@ public struct ExerciseRowModel: Sendable, Identifiable {
     public let noteEcho: String?
     /// Prior-session reference ("Last: 8/8 reps — avg 31s").
     public let baseline: String?
-    /// Exact plates for a pound-based barbell total, when the current or
-    /// completed load can be built with the standard gym plate set.
+    /// Exact plates for a barbell total in `WeightUnit.current`, when the
+    /// gym's bar and plates can build the current or completed load.
     public let barbellPlateLayout: BarbellPlateLayout?
+    /// Whether the entry sheet of this row has anything besides a note.
+    public var hasDetailsToLog = true
     public let tempo: TempoReadout?
     public let timed: TimedReadout?
     public let metrics: [MetricDialModel]
@@ -173,6 +175,16 @@ public struct ExerciseRowModel: Sendable, Identifiable {
             self.label = label
             self.value = value
             self.isPlaceholder = isPlaceholder
+        }
+
+        /// The cell of the number pad this number belongs to.
+        public var editorFieldID: String {
+            switch id {
+            case "effort": ExerciseEntryEditorFieldID.effort
+            case "first-set": ExerciseEntryEditorFieldID.firstSet
+            case "bodyweight": ExerciseEntryEditorFieldID.load(LoggedSetField.totalLoadID)
+            default: ExerciseEntryEditorFieldID.load(id)
+            }
         }
     }
 
@@ -609,21 +621,20 @@ public extension SessionEngine {
                     isPlaceholder: false
                 )]
             }
-            // Nothing typed and nothing recommended: the lift has no target
-            // (first time, or back after a long layoff). Saying
-            // "bodyweight" here would read as a recommendation.
+            // Nothing typed and nothing recommended (first time, or back
+            // after a long layoff): shown as open, not as a target.
             if !hasExplicitLoad, suggestedTarget == nil {
                 return [ExerciseRowModel.PillModel(
                     id: LoggedSetField.assistanceLoadID,
-                    label: "load",
-                    value: "choose",
+                    label: "",
+                    value: "Bodyweight",
                     isPlaceholder: true
                 )]
             }
             return [ExerciseRowModel.PillModel(
                 id: "bodyweight",
-                label: "load",
-                value: "bodyweight",
+                label: "",
+                value: "Bodyweight",
                 isPlaceholder: false
             )]
         }
@@ -636,10 +647,13 @@ public extension SessionEngine {
                 ? suggestedTarget?.loadValue
                 : nil
             if field.isOptional, enteredValue <= 0, (suggestedValue ?? 0) <= 0 {
+                let isWeight = field.id == LoggedSetField.totalLoadID
+                let isBodyweight = exercise?.movesBodyweight == true
+                    || exercise?.equipment.contains(.bodyweight) == true
                 pills.append(ExerciseRowModel.PillModel(
                     id: field.id,
-                    label: field.label,
-                    value: "unloaded",
+                    label: isWeight ? "" : field.label,
+                    value: isWeight ? (isBodyweight ? "Bodyweight" : "No weight") : "none",
                     isPlaceholder: false
                 ))
                 continue
@@ -648,8 +662,8 @@ public extension SessionEngine {
                 id: field.id,
                 label: field.label,
                 value: enteredValue > 0
-                    ? "\(Format.compact(enteredValue)) \(field.unit.label)"
-                    : suggestedValue.map { "\(Format.compact($0)) \(field.unit.label)" } ?? "—",
+                    ? "\(Format.compact(enteredValue)) \(field.unit.label(for: exercise))"
+                    : suggestedValue.map { "\(Format.compact($0)) \(field.unit.label(for: exercise))" } ?? "—",
                 isPlaceholder: enteredValue <= 0 && suggestedValue == nil
             ))
         }
@@ -663,13 +677,12 @@ public extension SessionEngine {
     ) -> BarbellPlateLayout? {
         guard exercise?.equipment.contains(.barbell) == true,
               let primary = targets.primaryLoadField(for: item, exercise: exercise),
-              primary.id == LoggedSetField.totalLoadID,
-              primary.unit == .lbs else { return nil }
+              primary.id == LoggedSetField.totalLoadID else { return nil }
         let enteredLoad = entry.loads[primary.id] ?? 0
         let displayedLoad = enteredLoad > 0
             ? enteredLoad
             : (targets.target(for: item, exercise: exercise).loadValue ?? 0)
-        guard let bar = targets.gym().barInventory(for: exercise?.id ?? "", unit: .lbs) else { return nil }
+        guard let bar = targets.gym().barInventory(for: exercise?.id ?? "", unit: primary.unit) else { return nil }
         let canonical = BarbellPlateLayout(totalWeight: displayedLoad, barWeight: bar.barWeight, availablePlates: bar.plates, counts: bar.counts)
         guard let retained = retainedBarbellPlateLayout(
             before: item,
@@ -727,10 +740,9 @@ public extension SessionEngine {
 
     private func barbellPlateLayout(for set: LoggedSet, exercise: Exercise?) -> BarbellPlateLayout? {
         guard exercise?.equipment.contains(.barbell) == true,
-              WeightUnit.current == .lbs,
-              let bar = targets.gym().barInventory(for: set.exerciseID, unit: .lbs) else { return nil }
+              let bar = targets.gym().barInventory(for: set.exerciseID, unit: .current) else { return nil }
         return BarbellPlateLayout(
-            totalWeight: set.totalLoad(in: .lbs),
+            totalWeight: set.totalLoad(in: .current),
             barWeight: bar.barWeight,
             availablePlates: bar.plates,
             counts: bar.counts
@@ -806,7 +818,7 @@ public extension SessionEngine {
         let exercise = exercise(for: item)
         let entry = entry(for: item.id)
         let doneSet = placement == .done ? loggedSets(for: item).first : nil
-        return ExerciseRowModel(
+        var row = ExerciseRowModel(
             id: item.id,
             itemID: item.id,
             exerciseID: item.exerciseID,
@@ -837,6 +849,10 @@ public extension SessionEngine {
             timed: nil,
             metrics: []
         )
+        row.hasDetailsToLog = !targets.loadFields(for: item, exercise: exercise).isEmpty
+            || exercise?.progressionOptions.isEmpty == false
+            || takenMeasurement(for: exercise) != nil
+        return row
     }
 
     private func stretchRow(item: PlannedItem, placement: RowPlacement) -> ExerciseRowModel {

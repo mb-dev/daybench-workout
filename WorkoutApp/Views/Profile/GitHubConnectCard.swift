@@ -26,7 +26,7 @@ struct GitHubConnectCard: View {
 
     var body: some View {
         Card(.tile) {
-            SectionLabel(text: "GitHub · programs come from your repo")
+            CardHeader(title: "GitHub", subtitle: "Another place your program can come from")
             VStack(alignment: .leading, spacing: 10) {
                 authSection
                 if case .signedIn = auth.phase {
@@ -35,8 +35,8 @@ struct GitHubConnectCard: View {
                 }
                 if let status {
                     Text(status)
-                        .sessionFont(11)
-                        .foregroundStyle(Theme.faint)
+                        .sessionFont(13)
+                        .foregroundStyle(Theme.dim)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -47,19 +47,18 @@ struct GitHubConnectCard: View {
         switch auth.phase {
         case .signedOut:
             Button("Sign in with GitHub") { auth.signIn() }
-                .buttonStyle(.borderedProminent)
-                .tint(Theme.matched)
+                .buttonStyle(.app(.second))
         case .waitingForUser(let userCode, let verificationURL):
             VStack(alignment: .leading, spacing: 6) {
                 Text("Enter this code on GitHub:")
-                    .sessionFont(12)
+                    .sessionFont(13)
                     .foregroundStyle(Theme.faint)
                 Text(userCode)
                     .sessionMono(22, weight: .bold)
                     .foregroundStyle(Theme.ink)
                     .textSelection(.enabled)
                 Link("Open github.com/login/device", destination: verificationURL)
-                    .sessionFont(12)
+                    .sessionFont(13)
             }
         case .signedIn:
             HStack {
@@ -67,20 +66,19 @@ struct GitHubConnectCard: View {
                     athleteProfile.githubLogin.map { "Signed in as \($0)" } ?? "Signed in",
                     systemImage: "checkmark.seal"
                 )
-                    .sessionFont(12)
-                    .foregroundStyle(Theme.mobility)
+                    .sessionFont(13)
+                    .foregroundStyle(Theme.beat)
                 Spacer()
                 Button("Sign out") { auth.signOut() }
-                    .sessionFont(11)
-                    .foregroundStyle(Theme.faint)
+                    .buttonStyle(.app(.quiet, fillsWidth: false))
             }
         case .failed(let message):
             VStack(alignment: .leading, spacing: 6) {
                 Text(message)
-                    .sessionFont(11)
+                    .sessionFont(13)
                     .foregroundStyle(Theme.matched)
                 Button("Try again") { auth.signIn() }
-                    .sessionFont(12)
+                    .buttonStyle(.app(.second, isCompact: true, fillsWidth: false))
             }
         }
     }
@@ -117,16 +115,15 @@ struct GitHubConnectCard: View {
                 if isChecking {
                     SwiftUI.ProgressView()
                 } else {
-                    Text("Check for updates")
+                    Text("Check for a new program")
                 }
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(.app(.second))
             .disabled(owner.isEmpty || repo.isEmpty || isChecking)
 
-            if let pendingVersion {
-                Button("Activate \(pendingVersion.shortHash)") { activatePending() }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.matched)
+            if pendingVersion != nil {
+                Button("Use it") { activatePending() }
+                    .buttonStyle(.app(.second))
             }
         }
     }
@@ -143,19 +140,19 @@ struct GitHubConnectCard: View {
         do {
             let client = GitHubContentClient()
             guard let files = try await client.fetchContentFiles(at: location, token: token) else {
-                status = "Up to date — nothing changed on GitHub."
+                status = "Nothing new on GitHub."
                 return
             }
             let set = try ContentImporter.load(files: ContentActivation.mergingBundledFiles(into: files))
             if set.version.combinedHash == ContentVersionStore.shared.activeSource?.hash {
-                status = "Up to date — this version is already active."
+                status = "You already have the newest one."
                 return
             }
             pendingFiles = files
             pendingVersion = set.version
-            status = "\(files.count) files fetched: \(set.programs.count) programs, \(set.exercises.count) exercises. Validated."
+            status = "A new version is ready: \(set.programs.count) program\(set.programs.count == 1 ? "" : "s"), \(set.exercises.count) exercises."
         } catch let error as ContentValidationError {
-            status = "Refused: \(error.description)"
+            status = "Not usable: \(error.description)"
         } catch {
             status = error.localizedDescription
         }
@@ -163,17 +160,17 @@ struct GitHubConnectCard: View {
 
     private func activatePending() {
         guard engine.phase == .notStarted || engine.phase == .complete else {
-            status = "Finish the active session first — content can't change mid-workout."
+            status = "Finish your workout first."
             return
         }
         guard let files = pendingFiles else { return }
         do {
-            let version = try ContentActivation.activate(files: files, origin: location.originDescription)
-            status = "Active: \(version.shortHash) from \(location.originDescription)."
+            _ = try ContentActivation.activate(files: files, origin: location.originDescription)
+            status = "You are now on the program from GitHub."
             pendingFiles = nil
             pendingVersion = nil
         } catch {
-            status = "Activation failed: \(error.localizedDescription)"
+            status = "Not saved: \(error.localizedDescription)"
         }
     }
 }

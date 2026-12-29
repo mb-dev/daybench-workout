@@ -13,17 +13,11 @@ struct SessionCompleteView: View {
     @State private var noteText: String = ""
     private let unit = WeightUnit.current
 
-    /// Every plan session targets ~30 minutes (proposal §1) — the plan's
-    /// universal target, not a per-day stored duration.
-    private let plannedDurationSeconds = 30 * 60
-
     private var summary: SessionEngine.CompletedSessionSummary? { engine.completedSessionSummary }
 
     private var dayName: String {
-        engine.plan?.dayName ?? "Session"
+        engine.plan?.dayTitle ?? "Workout"
     }
-
-    private var heroEyebrow: String { dayName.uppercased() }
 
     private var roundCount: Int { summary?.roundCount ?? 0 }
     private var setCount: Int { summary?.setCount ?? 0 }
@@ -89,7 +83,6 @@ struct SessionCompleteView: View {
                     engine.reset()
                     selectedTab = .home
                 }
-                .tint(Theme.ink)
             }
             .padding()
             .background(Theme.bg)
@@ -102,10 +95,8 @@ struct SessionCompleteView: View {
 
     private var hero: some View {
         WorkoutCompletionHero(
-            eyebrow: heroEyebrow,
-            title: "Done",
+            title: "\(dayName) done.",
             durationSeconds: engine.elapsedSeconds,
-            plannedDurationSeconds: plannedDurationSeconds,
             roundCount: roundCount,
             setCount: setCount,
             exerciseCount: exerciseCount,
@@ -122,10 +113,9 @@ struct SessionCompleteView: View {
     private var logbookCard: some View {
         Card {
             VStack(alignment: .leading, spacing: 10) {
-                Text("THE LOGBOOK SAYS")
-                    .sessionFont(10, weight: .semibold)
-                    .tracking(1.2)
-                    .foregroundStyle(Theme.faint)
+                Text("Summary")
+                    .sessionFont(13, weight: .semibold)
+                    .foregroundStyle(Theme.dim)
                 ForEach(finalRoundItems) { item in
                     logbookRow(for: item)
                 }
@@ -164,7 +154,7 @@ struct SessionCompleteView: View {
                     .foregroundStyle(Theme.ink)
                 if let statusText {
                     Text(statusText)
-                        .sessionFont(10)
+                        .sessionFont(12)
                         .foregroundStyle(Theme.faint)
                 }
             }
@@ -175,7 +165,7 @@ struct SessionCompleteView: View {
                     .foregroundStyle(judgment == .beat ? Theme.beat : Theme.ink)
                 if let deltaText = deltaText(for: item) {
                     Text(deltaText)
-                        .sessionFont(9)
+                        .sessionFont(12)
                         .foregroundStyle(Theme.faint)
                 }
             }
@@ -211,10 +201,9 @@ struct SessionCompleteView: View {
     private var noteCard: some View {
         Card {
             VStack(alignment: .leading, spacing: 8) {
-                Text("SESSION NOTE")
-                    .sessionFont(10, weight: .semibold)
-                    .tracking(1.2)
-                    .foregroundStyle(Theme.faint)
+                Text("Note")
+                    .sessionFont(13, weight: .semibold)
+                    .foregroundStyle(Theme.dim)
                 TextField("Anything worth remembering? (optional)", text: $noteText, axis: .vertical)
                     .lineLimit(1...4)
                     .sessionFont(13)
@@ -228,10 +217,8 @@ struct SessionCompleteView: View {
 /// Shared completion identity for the just-finished screen and a
 /// completed workout reopened from exercise/session history.
 struct WorkoutCompletionHero: View {
-    let eyebrow: String
     let title: String
     let durationSeconds: Int
-    var plannedDurationSeconds: Int? = nil
     let roundCount: Int
     let setCount: Int
     let exerciseCount: Int
@@ -242,9 +229,7 @@ struct WorkoutCompletionHero: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var summaryText: String {
-        var duration = durationSeconds.mmss
-        if let plannedDurationSeconds { duration += " of \(plannedDurationSeconds.mmss)" }
-        var parts = [duration]
+        var parts = [durationSeconds.durationText]
         if roundCount > 0 { parts.append("\(roundCount) round\(roundCount == 1 ? "" : "s")") }
         if setCount > 0 { parts.append("\(setCount) set\(setCount == 1 ? "" : "s")") }
         if exerciseCount > 0 { parts.append("\(exerciseCount) exercise\(exerciseCount == 1 ? "" : "s")") }
@@ -256,26 +241,23 @@ struct WorkoutCompletionHero: View {
             AchievementPulse(trigger: appeared, isEnabled: animated, playsOnAppear: false) {
                 Image(systemName: "checkmark")
                     .font(.system(size: 22, weight: .heavy))
-                    .foregroundStyle(Color(red: 0.05, green: 0.08, blue: 0.06))
+                    .foregroundStyle(Theme.frame)
                     .frame(width: 44, height: 44)
                     .background(Theme.beat)
                     .clipShape(Circle())
             }
-            Text(eyebrow)
-                .sessionFont(11, weight: .semibold)
-                .tracking(1.1)
-                .foregroundStyle(Theme.dim)
             Text(title)
                 .accessibilityIdentifier("session-summary-title")
                 .sessionFont(24, weight: .heavy)
                 .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
             if let date {
                 Text(date.formatted(date: .abbreviated, time: .shortened))
-                    .sessionFont(11)
+                    .sessionFont(12)
                     .foregroundStyle(Theme.faint)
             }
             Text(summaryText)
-                .sessionMono(15)
+                .sessionFont(15)
                 .foregroundStyle(Theme.dim)
                 .multilineTextAlignment(.center)
             if roundCount > 0 {
@@ -304,10 +286,9 @@ struct WorkoutProgressCard: View {
     var body: some View {
         Card {
             VStack(alignment: .leading, spacing: 12) {
-                Text("PROGRESS")
-                    .sessionFont(10, weight: .semibold)
-                    .tracking(1.2)
-                    .foregroundStyle(Theme.faint)
+                Text("Progress")
+                    .sessionFont(13, weight: .semibold)
+                    .foregroundStyle(Theme.dim)
                 ForEach(comparisons) { comparison in
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
@@ -318,13 +299,13 @@ struct WorkoutProgressCard: View {
                                 .foregroundStyle(comparison.outcome == .improved ? Theme.beat : Theme.ink)
                         }
                         Text(comparison.progressText)
-                            .sessionFont(11, weight: .semibold)
+                            .sessionFont(13, weight: .semibold)
                             .foregroundStyle(comparison.outcome == .improved ? Theme.beat : Theme.dim)
                         if let target = comparison.targetText, let result = comparison.targetResultText {
-                            Text("Target \(target) · \(result)").sessionFont(10).foregroundStyle(Theme.faint)
+                            Text("Target \(target) · \(result)").sessionFont(12).foregroundStyle(Theme.faint)
                         }
                         if let previous = comparison.previousText {
-                            Text("Previous \(previous)").sessionFont(10).foregroundStyle(Theme.faint)
+                            Text("Previous \(previous)").sessionFont(12).foregroundStyle(Theme.faint)
                         }
                     }
                     .padding(.vertical, 4)

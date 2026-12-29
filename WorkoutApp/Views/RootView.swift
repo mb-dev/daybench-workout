@@ -26,6 +26,7 @@ struct RootView: View {
     @State private var githubAuth = GitHubAuth()
     /// The result of opening a pairing link, said once.
     @State private var pairingNotice: String?
+    @State private var pairingTitle = "Connection"
     /// A link opened on the first screen, which shows how it went itself.
     @State private var firstScreenLink: URL?
 
@@ -217,8 +218,7 @@ struct RootView: View {
                     // this synchronous end path, so the session is closed.
                     // Apple Health goes after it, on its own.
                     Task {
-                        await ProgressPublisher.shared.publishPending(context: context)
-                        await HealthDailyPublisher.shared.run(mayAsk: false)
+                        await PhonePairing.send(context: context)
                     }
                 }
                 // A lingering in-flight session is OFFERED (the dialog
@@ -239,7 +239,7 @@ struct RootView: View {
             openPairingLink(url)
         }
         .alert(
-            "Pairing",
+            pairingTitle,
             isPresented: Binding(get: { pairingNotice != nil }, set: { if !$0 { pairingNotice = nil } })
         ) {
             Button("OK", role: .cancel) {}
@@ -299,14 +299,14 @@ struct RootView: View {
             Task { await refreshAthleteProgram() }
         }
         .confirmationDialog(
-            "Resume \(pendingResumeOffer?.workoutName ?? "today's workout")?",
+            "\(pendingResumeOffer?.workoutName ?? "Your workout") is not finished",
             isPresented: Binding(
                 get: { pendingResumeOffer != nil },
                 set: { if !$0 { pendingResumeOffer = nil } }
             ),
             titleVisibility: .visible
         ) {
-            Button("Resume") {
+            Button("Continue") {
                 if sessionVM.restoreActiveSessionIfNeeded() {
                     navigator.selectedTab = .session
                     // Resumes whatever Live Activity ActivityKit kept
@@ -316,19 +316,15 @@ struct RootView: View {
                 }
                 pendingResumeOffer = nil
             }
-            Button("Start Over", role: .destructive) {
-                // The decline path reaps by content rather than an
-                // unconditional discard, so real logged work from the
-                // in-flight session survives as a finalized partial
-                // workout instead of vanishing.
+            Button("End workout") {
                 sessionVM.declineResumeOffer()
                 pendingResumeOffer = nil
             }
         } message: {
-            Text("You still have this in progress from earlier today.")
+            Text("You started it earlier today. Ending it keeps every set you logged.")
         }
         .alert(
-            "Watch Cardio Error",
+            "Watch recording",
             isPresented: Binding(
                 get: { cardioMirroringCoordinator.errorMessage != nil },
                 set: { if !$0 { cardioMirroringCoordinator.errorMessage = nil } }
@@ -385,13 +381,15 @@ struct RootView: View {
             return
         }
         guard let link = PairLink(url) else {
-            pairingNotice = "That is not a pairing link."
+            pairingNotice = "That link does not connect a computer. Make a new one on your computer."
             return
         }
         Task {
             if await PhonePairing.pair(link, context: modelContext) {
-                pairingNotice = "Paired with \(LaptopPairing.shared.computer ?? "your computer")."
+                pairingTitle = "Connected"
+                pairingNotice = "This phone is connected to \(LaptopPairing.shared.computer ?? "your computer")."
             } else if case .failed(let reason) = LaptopPairing.shared.progress {
+                pairingTitle = "Not connected"
                 pairingNotice = reason
             }
         }

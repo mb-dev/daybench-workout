@@ -10,6 +10,9 @@ public struct GymState: Codable, Equatable, Sendable {
     /// Changed here and not yet accepted by the computer.
     public var unsent: Set<String> = []
     public var movedHomeEquipment = false
+    /// Set where the app was installed after the shipped gym got the name
+    /// "My gym". Phones from before keep what they show.
+    public var startedWithMyGym: Bool?
 
     public init() {}
 }
@@ -32,7 +35,7 @@ public final class UserDefaultsGymBacking: GymBacking, @unchecked Sendable {
 
     public func load() -> GymState {
         var state = defaults.data(forKey: Self.key)
-            .flatMap { try? JSONDecoder().decode(GymState.self, from: $0) } ?? GymState()
+            .flatMap { try? JSONDecoder().decode(GymState.self, from: $0) } ?? newState()
         if !state.movedHomeEquipment {
             state.movedHomeEquipment = true
             let owned = (defaults.array(forKey: Self.homeEquipmentKey) as? [String] ?? [])
@@ -44,6 +47,12 @@ public final class UserDefaultsGymBacking: GymBacking, @unchecked Sendable {
             }
             save(state)
         }
+        return state
+    }
+
+    private func newState() -> GymState {
+        var state = GymState()
+        state.startedWithMyGym = true
         return state
     }
 
@@ -107,6 +116,9 @@ public final class GymStore: @unchecked Sendable {
     private func gyms(in state: GymState) -> [Gym] {
         let held = Set(state.gyms.map(\.id))
         var shipped = builtIn().filter { !held.contains($0.id) }
+        if state.startedWithMyGym == true, let index = shipped.firstIndex(where: { $0.id == Gym.sampleID }) {
+            shipped[index].name = "My gym"
+        }
         if !state.gyms.isEmpty || shipped.contains(where: { $0.id != Gym.sampleID }) {
             let chosen = athlete.usualGymID
             shipped.removeAll { $0.id == Gym.sampleID && $0.id != chosen }
@@ -148,11 +160,15 @@ public final class GymStore: @unchecked Sendable {
     public func save(_ gym: Gym, at date: Date = .now) {
         var gym = gym
         gym.updatedAt = EditStamp.text(date)
+        // The first gym a person describes is the one they train at.
+        let isFirst = state.startedWithMyGym == true && gym.deleted != true
+            && athlete.usualGymID == nil && !state.gyms.contains { $0.deleted != true }
         update { state in
             state.gyms.removeAll { $0.id == gym.id }
             state.gyms.append(gym)
             state.unsent.insert(gym.id)
         }
+        if isFirst { setUsualGym(id: gym.id) }
     }
 
     public func delete(id: String, at date: Date = .now) {

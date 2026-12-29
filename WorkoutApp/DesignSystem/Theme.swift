@@ -17,18 +17,26 @@ enum Theme {
     static let frame = Color(hex: 0x0B_0C_0E)
     static let card = Color(hex: 0x1D_1F_23)
     static let cardHi = Color(hex: 0x25_28_2E)
+    /// Lines that only separate: cards, dividers.
     static let edge = Color(hex: 0x2C_2F_35)
+    /// The outline of anything that can be tapped, about 3 to 1.
+    static let outline = Color(hex: 0x6A_6F_78)
     static let ink = Color(hex: 0xF2_F0_EB)
     static let dim = Color(hex: 0x9B_A0_A8)
-    static let faint = Color(hex: 0x5C_60_68)
+    static let faint = Color(hex: 0x8A_8F_98)
 
-    static let strength = Color(hex: 0xE0_52_52)
-    static let cardio = Color(hex: 0x4A_84_DD)
-    static let mobility = Color(hex: 0x43_A5_6C)
+    // What kind of exercise it is. Never the hue of a status below, and
+    // never a button.
+    static let strength = Color(hex: 0xA9_8B_E8)
+    static let cardio = Color(hex: 0x5B_93_E8)
+    static let mobility = Color(hex: 0x3F_B0_AC)
+
+    // How it went: done or better, matched or needs attention, missed or
+    // removes something.
 
     static let beat = Color(hex: 0x46_C0_7A)
     static let matched = Color(hex: 0xE0_A9_3E)
-    static let missed = Color(hex: 0xE0_52_52)
+    static let missed = Color(hex: 0xEA_6A_6A)
 
     static func categoryColor(_ category: WorkoutCategory) -> Color {
         switch category {
@@ -71,7 +79,7 @@ enum Theme {
         case .skipped: matched
         case .missed: missed
         case .today: ink
-        case .upcoming: faint
+        case .upcoming, .rest: faint
         case .beforeStart: faint.opacity(0.4)
         }
     }

@@ -73,6 +73,8 @@ struct WorkoutTimerText: View {
     enum Format {
         case minutesAndSeconds
         case seconds
+        /// The bare number, for a count read from across the room.
+        case count
     }
 
     let seconds: Int
@@ -89,13 +91,14 @@ struct WorkoutTimerText: View {
         switch format {
         case .minutesAndSeconds: seconds.mmss
         case .seconds: seconds.holdText
+        case .count: "\(seconds)"
         }
     }
 
     var body: some View {
         Text(text)
             .sessionMono(size, weight: .bold)
-            .foregroundStyle(isPaused ? Theme.faint : (isUrgent ? Theme.missed : Theme.ink))
+            .foregroundStyle(isPaused ? Theme.faint : Theme.ink)
             .monospacedDigit()
             .contentTransition(.numericText(countsDown: true))
             .scaleEffect(isUrgent ? 1.04 : 1)

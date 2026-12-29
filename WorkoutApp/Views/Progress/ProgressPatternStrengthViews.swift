@@ -39,20 +39,20 @@ struct PatternStrengthChart: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 8) {
                 CardHeader(
-                    title: "Pattern Strength",
-                    subtitle: "Current-wave exercises · each tracked against itself"
+                    title: "Strength",
+                    subtitle: "This week's lifts, each compared with itself"
                 )
 
                 if points.isEmpty {
-                    Text("Log a loaded lift, or add body weight for chin-up/dip scoring.")
+                    Text("Log a lift with weight. For chin-ups and dips, add your body weight.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 180, alignment: .center)
                 } else {
                     Chart(points) { entry in
                         LineMark(
                             x: .value("Date", entry.weekStart, unit: .weekOfYear),
-                            y: .value("e1RM (\(unit.label))", unit.fromKg(entry.estimated1RM))
+                            y: .value("Estimated max (\(unit.label))", unit.fromKg(entry.estimated1RM))
                         )
                         .foregroundStyle(by: .value("Pattern", entry.pattern))
                         .lineStyle(StrokeStyle(lineWidth: 2))
@@ -60,7 +60,7 @@ struct PatternStrengthChart: View {
 
                         PointMark(
                             x: .value("Date", entry.weekStart, unit: .weekOfYear),
-                            y: .value("e1RM (\(unit.label))", unit.fromKg(entry.estimated1RM))
+                            y: .value("Estimated max (\(unit.label))", unit.fromKg(entry.estimated1RM))
                         )
                         .foregroundStyle(by: .value("Pattern", entry.pattern))
                         .symbolSize(25)
@@ -100,12 +100,12 @@ struct PatternBreakdown: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("By Pattern").font(.headline)
+            Text("By kind of lift").font(.headline)
 
             if summaries.isEmpty {
-                Text("Log work, assisted, or failure sets to see pattern progress here.")
+                Text("Log a few sets and each kind of lift shows up here.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             } else {
                 ForEach(summaries) { s in
                     Button {
@@ -123,31 +123,25 @@ struct PatternBreakdown: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(summary.pattern).font(.subheadline).fontWeight(.semibold)
-                Text(summary.latestExercise).font(.caption).foregroundStyle(.secondary)
+                Text(summary.latestExercise).font(.caption).foregroundStyle(Theme.dim)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
                 if let e1rm = summary.e1rm {
                     Text(unit.format(e1rm, decimals: 0)).font(.subheadline).fontWeight(.bold).monospacedDigit()
-                    if summary.usesBodyWeight {
-                        Text("relative e1RM")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Text("e1RM")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
+                    Text(summary.usesBodyWeight ? "estimated max, with body weight" : "estimated max")
+                        .font(.caption2)
+                        .foregroundStyle(Theme.dim)
                     if let trend = summary.trend {
                         Text("\(trend >= 0 ? "+" : "")\(unit.format(trend, decimals: 0))")
                             .font(.caption)
-                            .foregroundStyle(trend >= 0 ? .green : .red)
+                            .foregroundStyle(trend >= 0 ? Theme.beat : Theme.missed)
                     }
                 } else if let loadDurationScoreKgSeconds = summary.loadDurationScoreKgSeconds {
                     Text(loadDurationDisplay(loadDurationScoreKgSeconds)).font(.subheadline).fontWeight(.bold).monospacedDigit()
-                    Text("load x duration")
+                    Text("weight × time")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 } else if let durationSeconds = summary.durationSeconds {
                     Text("\(durationSeconds) sec")
                         .font(.subheadline)
@@ -155,7 +149,7 @@ struct PatternBreakdown: View {
                         .monospacedDigit()
                     Text("duration")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 } else {
                     Text("\(summary.setCount) set\(summary.setCount == 1 ? "" : "s")")
                         .font(.subheadline)
@@ -165,7 +159,7 @@ struct PatternBreakdown: View {
             }
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 8)
         .padding(.horizontal, 12)
@@ -279,25 +273,23 @@ struct PatternDetailView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar(pattern)
     }
 
     private var chartCard: some View {
         E1RMChart(
-            title: "Pattern Strength",
-            subtitle: currentWaveExerciseName.map { "Current wave · \($0)" } ?? "Current-wave benchmark",
+            title: "Estimated max",
+            subtitle: currentWaveExerciseName ?? "This week's lift",
             samples: progressSamples,
             colorByExercise: false,
-            emptyText: "No strength history yet for this wave's representative exercise."
+            emptyText: "Log this week's lift with weight to see it here."
         )
     }
 
     private var loadedDurationCard: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 8) {
-                CardHeader(title: "Load Duration", subtitle: "\(pattern) - \(unit.label)-sec")
+                CardHeader(title: "Weight and time", subtitle: "Weight × seconds")
                 Chart(loadedDurationSets, id: \.id) { set in
                     LineMark(
                         x: .value("Date", set.date),
@@ -322,7 +314,7 @@ struct PatternDetailView: View {
     private var durationCard: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 8) {
-                CardHeader(title: "Hold Duration", subtitle: "\(pattern) - seconds")
+                CardHeader(title: "Hold time", subtitle: "Seconds")
                 Chart(durationSets, id: \.id) { set in
                     LineMark(
                         x: .value("Date", set.date),
@@ -351,7 +343,7 @@ struct PatternDetailView: View {
             if exerciseSummaries.isEmpty {
                 Text("No sets logged yet.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             } else {
                 ForEach(exerciseSummaries) { summary in
                     ExerciseDetailLink(
@@ -384,7 +376,7 @@ struct PatternDetailView: View {
             if sortedSets.isEmpty {
                 Text("No sets logged yet.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             } else {
                 ForEach(groupedHistory.groups) { group in
                     SetHistoryCard(group: group, unit: unit)
@@ -402,21 +394,21 @@ struct PatternDetailView: View {
                 Text(set.exerciseName)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Theme.ink)
                 Text(set.date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Spacer()
             Text(set.resultDisplay(unit: unit, decimals: 0))
                 .font(.subheadline)
                 .fontWeight(.semibold)
-                .foregroundStyle(.primary)
+                .foregroundStyle(Theme.ink)
                 .monospacedDigit()
             if showsDisclosure {
                 Image(systemName: "chevron.right")
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Theme.faint)
             }
         }
         .padding(.vertical, 8)
@@ -439,7 +431,7 @@ private struct PatternExerciseSummaryRow: View {
                     .fontWeight(.semibold)
                 Text("\(summary.setCount) set\(summary.setCount == 1 ? "" : "s")")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
@@ -448,22 +440,22 @@ private struct PatternExerciseSummaryRow: View {
                     .fontWeight(.semibold)
                     .monospacedDigit()
                 if let bestEstimate = summary.bestEstimate {
-                    Text("Best \(unit.format(bestEstimate, decimals: 0)) \(summary.bestUsesBodyWeight ? "relative " : "")e1RM")
+                    Text("Estimated max \(unit.format(bestEstimate, decimals: 0))")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 } else if let bestLoadDurationScoreKgSeconds = summary.bestLoadDurationScoreKgSeconds {
                     Text("Best \(loadDurationDisplay(bestLoadDurationScoreKgSeconds))")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 } else if let bestDurationSeconds = summary.bestDurationSeconds {
                     Text("Best \(bestDurationSeconds) sec")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
             }
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 8)
         .padding(.horizontal, 12)

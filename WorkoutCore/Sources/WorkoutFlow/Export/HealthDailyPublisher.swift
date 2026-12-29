@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// The switch and status line behind "Send Apple Health to this laptop".
+/// The switch and status line behind "Send Apple Health to my computer".
 /// Off by default, needs the same laptop address as `ProgressPublisher`,
 /// and shares nothing else with it: neither can stop or delay the other.
 @MainActor

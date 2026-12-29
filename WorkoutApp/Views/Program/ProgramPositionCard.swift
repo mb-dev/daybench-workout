@@ -1,25 +1,43 @@
 import SwiftUI
 import WorkoutCore
 
-/// "Where am I" — Concept C's position card (`07-program-tab.html`): a
-/// terse "Week N of 12 · Wave W · Macrocycle M" line plus a 12-segment
-/// dot strip, tapping through to the wave-timeline detail (Concept A
-/// reborn as a pushed screen, per `09-program-children.html` F1).
+/// "Where am I": "Week 3 of 12" over one segment per week, leading to the
+/// calendar. A program that is the same every week has no length to draw and
+/// says so instead.
 struct ProgramPositionCard: View {
     let position: ProgramClock.Position
 
     @Environment(\.navigate) private var navigate
 
     var body: some View {
+        if ProgramLibrary.activeProgram()?.hasCycle == true {
+            cycle
+        } else {
+            Card(.tile) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Week \(position.programWeek)")
+                        .sessionFont(17, weight: .bold)
+                        .foregroundStyle(Theme.ink)
+                    Text(ProgramLibrary.steadyText())
+                        .sessionFont(14)
+                        .foregroundStyle(Theme.dim)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .accessibilityIdentifier("steady-program")
+        }
+    }
+
+    private var cycle: some View {
         Button {
             navigate(.waveTimeline)
         } label: {
             Card(.tile) {
                 HStack(spacing: 4) {
-                    Text("Week \(position.weekInCycle)").sessionMono(15, weight: .bold).foregroundStyle(Theme.ink)
-                    Text("of \(ProgramLibrary.periodization().weeksPerCycle) · Wave \(position.wave) · Macrocycle \(position.macrocycle)")
-                        .sessionFont(12)
-                        .foregroundStyle(Theme.dim)
+                    Text("Week \(position.weekInCycle) of \(ProgramLibrary.periodization().weeksPerCycle)")
+                        .sessionFont(17, weight: .bold)
+                        .foregroundStyle(Theme.ink)
                     Spacer()
                     Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Theme.faint)
                 }

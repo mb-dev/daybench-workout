@@ -93,8 +93,8 @@ final class HeartRateBroadcastViewModel {
         heartRateSession.currentHeartRate = 128
         heartRateSession.currentHeartRateSampleDate = .now
         sessionCard = WatchSessionCard(heading: "Round 2 of 3", lines: [
-            .init(id: "press", name: "Dumbbell Bench Press", target: "40 lbs × 9",
-                  scheme: "3 × 8–12 reps", last: "Last: 40 lbs × 8"),
+            .init(id: "press", name: "Dumbbell Bench Press", target: "40 lb each × 9",
+                  scheme: "3 × 8–12 reps", last: "Last: 40 lb each × 8"),
         ])
     }
     #endif

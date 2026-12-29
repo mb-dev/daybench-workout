@@ -3,13 +3,14 @@ import WidgetKit
 import WorkoutCore
 import WorkoutFlow
 
-/// The one "Today" card — Home and the Session tab's not-started screen
-/// render this same card (each used to build its own copy).
+/// Today's workout with its Start button, the same card on Home and on the
+/// Session tab.
 struct TodayCard: View {
     let plan: SessionPlan
     var engine: SessionEngine
     @Binding var selectedTab: AppTab
-    var completedSessions: [WorkoutSession] = []
+    /// The program's first workout, offered on a day its plan rests.
+    var isFirstWorkout = false
     /// Present when the active program offers its strength days by visit
     /// order: lets the athlete swap the offered session for another.
     var visitPicker: VisitPicker? = nil
@@ -18,72 +19,67 @@ struct TodayCard: View {
     var body: some View {
         Card(.tile) {
             Button {
-                if let latestSession = completedSessions.first {
-                    navigate(.workoutSessionDetail(sessionID: latestSession.id))
-                } else {
-                    navigate(.upcomingWorkoutDay(date: engine.clock.now()))
-                }
+                navigate(isFirstWorkout ? .workoutDetail(workoutID: plan.dayID) : .upcomingWorkoutDay(date: engine.clock.now()))
             } label: {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .top, spacing: 8) {
-                        CardHeader(
-                            title: "Today · \(plan.dayTitle)",
-                            subtitle: subtitle
-                        )
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(isFirstWorkout ? "Your first workout: \(plan.dayTitle)" : "Today: \(plan.dayTitle)")
+                                .sessionFont(17, weight: .semibold)
+                                .foregroundStyle(Theme.ink)
+                                .multilineTextAlignment(.leading)
+                            Text(isFirstWorkout
+                                ? "You can start it today."
+                                : engine.clock.now().formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
+                                .sessionFont(13)
+                                .foregroundStyle(Theme.dim)
+                        }
                         Spacer(minLength: 8)
                         Image(systemName: "chevron.right")
                             .sessionFont(11, weight: .bold)
                             .foregroundStyle(Theme.dim)
                             .padding(.top, 4)
+                            .accessibilityHidden(true)
                     }
-                    HStack(spacing: 6) {
+                    WrapRow {
                         Chip(text: plan.category.rawValue, color: Theme.categoryColor(plan.category))
-                        if isComplete {
-                            Chip(text: "Completed", color: .green)
-                        }
                         if let dayMeta = plan.dayMeta {
-                            Text(dayMeta.uppercased())
-                                .sessionFont(10, weight: .bold)
-                                .tracking(0.5)
+                            Text(dayMeta)
+                                .sessionFont(12, weight: .semibold)
                                 .foregroundStyle(Theme.dim)
                         }
                     }
                     if !lineup.isEmpty {
                         Text(lineup)
-                            .sessionFont(11)
+                            .sessionFont(13)
                             .foregroundStyle(Theme.dim)
-                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    if !isComplete {
-                        CoachWorkoutInfo(plan: plan)
-                        ForEach(coachLines, id: \.self) { line in
-                            Text(line)
-                                .sessionFont(11)
-                                .foregroundStyle(Theme.ink)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                    if isComplete {
-                        completedStats
-                            .padding(.top, 4)
+                    CoachWorkoutInfo(plan: plan)
+                    ForEach(coachLines, id: \.self) { line in
+                        Text(line)
+                            .sessionFont(13)
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            if !isComplete, let visitPicker {
+            if let visitPicker {
                 visitPicker
                     .padding(.top, 4)
             }
-            if !isComplete {
-                HStack(spacing: 10) {
-                    WorkoutStartButton(plan: plan, engine: engine, selectedTab: $selectedTab)
+            AdaptiveRow(spacing: 10) {
+                WorkoutStartButton(plan: plan, engine: engine, selectedTab: $selectedTab, title: "Start \(plan.dayTitle)")
+                if !isFirstWorkout {
                     WorkoutConfigureLinkButton(plan: plan, date: engine.clock.now())
                 }
-                .padding(.top, 4)
-                CoachWorkoutChoiceButton(date: engine.clock.now(), plan: plan)
             }
+            .padding(.top, 4)
+            CoachWorkoutChoiceButton(date: engine.clock.now(), plan: plan)
         }
     }
 
@@ -100,53 +96,6 @@ struct TodayCard: View {
             .compactMap { $0 }
             .map { "Coach: \($0)" }
     }
-
-    private var isComplete: Bool {
-        !completedSessions.isEmpty
-    }
-
-    private var subtitle: String {
-        guard let latest = completedSessions.first else {
-            return engine.clock.now().formatted(.dateTime.weekday(.wide).month(.abbreviated).day())
-        }
-        return "Completed \(latest.date.formatted(date: .omitted, time: .shortened))"
-    }
-
-    private var completedDurationSeconds: Int {
-        completedSessions.reduce(0) { $0 + $1.durationSeconds }
-    }
-
-    private var completedHardSets: Int {
-        completedSessions.reduce(0) { $0 + $1.hardSetCount }
-    }
-
-    private var completedMobilityExercises: Int {
-        completedSessions.reduce(0) { $0 + $1.mobilityExerciseCount }
-    }
-
-    private var completedConditioningSeconds: Int {
-        completedSessions.flatMap(\.cardioLogs).reduce(0) { $0 + $1.conditioningDurationSeconds }
-    }
-
-    @ViewBuilder
-    private var completedStats: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 10) {
-            MetricCell(label: "Duration", value: completedDurationSeconds.durationText)
-            if completedHardSets > 0 {
-                MetricCell(label: "Hard Sets", value: "\(completedHardSets)")
-            }
-            if completedMobilityExercises > 0 {
-                MetricCell(label: "Mobility", value: "\(completedMobilityExercises)")
-            }
-            if completedConditioningSeconds > 0 {
-                MetricCell(label: "Conditioning", value: completedConditioningSeconds.minutesText)
-            }
-            if completedHardSets == 0, completedMobilityExercises == 0, completedConditioningSeconds == 0,
-               let session = completedSessions.first {
-                MetricCell(label: "Result", value: HomeSessionDisplay.compactDetail(for: session))
-            }
-        }
-    }
 }
 
 /// Where a coach workout is, why the coach wrote it, and anything that
@@ -157,17 +106,17 @@ struct CoachWorkoutInfo: View {
     var body: some View {
         if plan.workoutID != nil {
             VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Chip(text: "Coach", color: Theme.matched)
+                WrapRow {
+                    Chip(text: "Coach", color: Theme.dim)
                     if let place = plan.place {
                         Label(place, systemImage: "mappin.and.ellipse")
-                            .sessionFont(11, weight: .semibold)
+                            .sessionFont(13, weight: .semibold)
                             .foregroundStyle(Theme.ink)
                     }
                 }
                 ForEach([plan.why].compactMap { $0 } + (plan.coachNotices ?? []), id: \.self) { line in
                     Text(line)
-                        .sessionFont(11)
+                        .sessionFont(13)
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -192,12 +141,7 @@ struct CoachWorkoutChoiceButton: View {
                     store.setUsesProgramVersion(!usesProgram, of: workout.id)
                     WidgetCenter.shared.reloadTimelines(ofKind: "HomeWidget")
                 }
-                .sessionFont(12, weight: .semibold)
-                .buttonStyle(.plain)
-                .foregroundStyle(Theme.dim)
-                .underline()
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
+                .buttonStyle(.app(.quiet))
                 .accessibilityIdentifier("coach-workout-choice")
             }
         }
@@ -217,25 +161,25 @@ struct VisitPicker: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
+            AdaptiveRow(spacing: 6) {
                 ForEach(offer.choices) { choice in
                     segment(for: choice)
                 }
             }
             HStack(spacing: 4) {
                 Image(systemName: "star.fill")
-                    .sessionFont(9)
-                Text(caption)
                     .sessionFont(11)
+                Text(caption)
+                    .sessionFont(13)
             }
             .foregroundStyle(Theme.dim)
         }
     }
 
     private var caption: String {
-        guard selectedDayID != offer.offeredDayID else { return "Offered · \(offer.reason.label)" }
+        guard selectedDayID != offer.offeredDayID else { return "Suggested: \(offer.reason.label)" }
         let offered = titles[offer.offeredDayID] ?? offer.offeredDayID
-        return "Your pick · offered \(offered) (\(offer.reason.label.lowercased()))"
+        return "Your pick. Suggested: \(offered) (\(offer.reason.label.lowercased()))"
     }
 
     private func segment(for choice: VisitChoice) -> some View {
@@ -256,16 +200,15 @@ struct VisitPicker: View {
                     .minimumScaleFactor(0.8)
                 if choice.isOffered {
                     Image(systemName: "star.fill")
-                        .sessionFont(8)
+                        .sessionFont(11)
                 }
             }
             .foregroundStyle(isSelected ? Theme.ink : Theme.dim)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 7)
+            .frame(maxWidth: .infinity, minHeight: 44)
             .background(isSelected ? Theme.cardHi : Color.clear, in: RoundedRectangle(cornerRadius: 8))
             .overlay {
                 RoundedRectangle(cornerRadius: 8)
-                    .stroke(isSelected ? Theme.strength.opacity(0.6) : Theme.edge, lineWidth: 1)
+                    .stroke(isSelected ? Theme.ink : Theme.outline, lineWidth: 1)
             }
             .contentShape(Rectangle())
         }
@@ -275,7 +218,7 @@ struct VisitPicker: View {
     }
 
     private func accessibilityLabel(title: String, choice: VisitChoice) -> String {
-        [title, choice.isOffered ? "offered" : nil, choice.isDoneThisWeek ? "done this week" : nil]
+        [title, choice.isOffered ? "suggested" : nil, choice.isDoneThisWeek ? "done this week" : nil]
             .compactMap { $0 }
             .joined(separator: ", ")
     }
@@ -306,27 +249,26 @@ struct OptionalPurposePlansSection: View {
     var body: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
-                CardHeader(title: purposeTitle, subtitle: "Optional support sessions")
+                CardHeader(title: purposeTitle, subtitle: "Extra, when you have a few minutes")
                 ForEach(sortedPlans, id: \.dayID) { plan in
-                    HStack(alignment: .center, spacing: 10) {
+                    AdaptiveRow(spacing: 10) {
                         WorkoutDetailLink(workoutID: plan.dayID) {
                             HStack(alignment: .center, spacing: 10) {
                                 Image(systemName: plan.category.programIconName)
                                     .sessionFont(12, weight: .bold)
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(Theme.frame)
                                     .frame(width: 24, height: 24)
                                     .background(Theme.categoryColor(plan.category))
                                     .clipShape(Circle())
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(plan.dayTitle)
-                                        .sessionFont(13, weight: .semibold)
+                                        .sessionFont(14, weight: .semibold)
                                         .foregroundStyle(Theme.ink)
-                                        .lineLimit(1)
                                     if !plan.lineupNames.isEmpty {
                                         Text(plan.lineupNames.joined(separator: " · "))
-                                            .sessionFont(11)
+                                            .sessionFont(12)
                                             .foregroundStyle(Theme.dim)
-                                            .lineLimit(2)
+                                            .multilineTextAlignment(.leading)
                                     }
                                 }
                                 Spacer(minLength: 8)
@@ -336,16 +278,17 @@ struct OptionalPurposePlansSection: View {
                             }
                             .contentShape(Rectangle())
                         }
-                        Spacer(minLength: 8)
                         WorkoutStartButton(
                             plan: plan,
                             engine: engine,
                             selectedTab: $selectedTab,
                             title: "Start",
-                            isProminent: false
+                            rank: .second,
+                            isCompact: true
                         )
                         // The name needs the room more than the button does.
-                        .frame(width: 104)
+                        .frame(minWidth: 88)
+                        .fixedSize()
                     }
                     .padding(.vertical, 4)
                 }
@@ -354,6 +297,11 @@ struct OptionalPurposePlansSection: View {
     }
 
     private var purposeTitle: String {
+        if purpose == "tempo_drill" { return "Slow squats" }
+        return Self.words(of: purpose)
+    }
+
+    private static func words(of purpose: String) -> String {
         purpose
             .split(separator: "_")
             .map { word in

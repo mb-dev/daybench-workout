@@ -60,7 +60,7 @@ Mac. Never use `tailscale funnel`; it opens the server to the whole internet.
 
 Run the printed `pair.py` command. It prints a link that works once, for ten
 minutes. Open it on this Mac (`open <link>`) and have them point the iPhone camera
-at the QR code, or send themselves the link, then tap **Open Workout**. The link
+at the QR code, or send themselves the link, then tap **Open Daybench**. The link
 is a key: show it to them only.
 
 `python3 scripts/progress/pair.py --list` must now show the phone. To undo:
@@ -103,8 +103,8 @@ awake and logged in; the phone keeps what it already has.
 
 1. `curl http://127.0.0.1:8787/healthz` on the Mac, then `curl <address>/healthz`.
 2. Tailscale is on, on the phone.
-3. The phone is in `pair.py --list`, and Progress, Export in the app says "Paired
-   with". `--list` is what counts: a phone that is not in it needs a new link.
+3. The phone is in `pair.py --list`, and Progress, Computer and coach in the app says
+   "Connected to". `--list` is what counts: a phone that is not in it needs a new link.
 4. Profile in the app shows the last check and why a file was refused.
 5. The program's start date has come, and an edited program has a higher version.
 

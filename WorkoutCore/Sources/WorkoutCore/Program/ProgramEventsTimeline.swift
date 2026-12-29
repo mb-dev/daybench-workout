@@ -75,7 +75,8 @@ public enum ProgramEventsTimeline {
         structure: PeriodizationStructure = .classic,
         horizonWeeks: Int = 12,
         calendar: Calendar = .mondayFirst,
-        rotationOffsets: [String: Int] = [:]
+        rotationOffsets: [String: Int] = [:],
+        program: ProgramDefinition? = ProgramLibrary.activeProgram()
     ) -> [ProgramTimelineEvent] {
         let clock = ProgramClock(anchorDate: anchorDate, structure: structure)
 
@@ -106,7 +107,7 @@ public enum ProgramEventsTimeline {
             // the wave already in progress).
             if position.weekInWave == 1, weekOffset > 0, !seenRotationWaves.contains(position.absoluteWave) {
                 seenRotationWaves.insert(position.absoluteWave)
-                let diffs = rotationDiffs(at: position, rotationOffsets: rotationOffsets)
+                let diffs = rotationDiffs(at: position, rotationOffsets: rotationOffsets, program: program)
                 if diffs.contains(where: \.changes) {
                     events.append(ProgramTimelineEvent(id: "rotation-\(position.absoluteWave)", date: weekStart, kind: .rotation(diffs: diffs)))
                 }
@@ -121,7 +122,7 @@ public enum ProgramEventsTimeline {
     /// (only `absoluteWave` drives `RotationTimeline`'s name resolution,
     /// so the other `Position` fields on this synthetic "previous wave"
     /// value are unused placeholders, never read).
-    public static func rotationDiffs(at position: ProgramClock.Position, rotationOffsets: [String: Int] = [:]) -> [RotationDiff] {
+    public static func rotationDiffs(at position: ProgramClock.Position, rotationOffsets: [String: Int] = [:], program: ProgramDefinition? = ProgramLibrary.activeProgram()) -> [RotationDiff] {
         let previousPosition = ProgramClock.Position(
             macrocycle: position.macrocycle,
             wave: position.wave,
@@ -131,8 +132,8 @@ public enum ProgramEventsTimeline {
             isTestWeek: false,
             isMobilityDeloadWeek: false
         )
-        let current = RotationTimeline.trackedTimelines(at: position, rotationOffsets: rotationOffsets)
-        let previous = Dictionary(uniqueKeysWithValues: RotationTimeline.trackedTimelines(at: previousPosition, rotationOffsets: rotationOffsets).map { ($0.timeline.rotationID, $0.timeline) })
+        let current = RotationTimeline.trackedTimelines(at: position, rotationOffsets: rotationOffsets, program: program)
+        let previous = Dictionary(uniqueKeysWithValues: RotationTimeline.trackedTimelines(at: previousPosition, rotationOffsets: rotationOffsets, program: program).map { ($0.timeline.rotationID, $0.timeline) })
 
         return current.map { entry in
             let fromName = previous[entry.timeline.rotationID]?.currentName ?? entry.timeline.previousName

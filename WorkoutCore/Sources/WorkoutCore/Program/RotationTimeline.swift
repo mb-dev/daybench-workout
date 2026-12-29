@@ -74,14 +74,15 @@ public extension RotationTimeline {
     /// pass an explicit map in tests instead of touching the store.
     static func trackedTimelines(
         at position: ProgramClock.Position,
-        rotationOffsets: [String: Int] = ProgramProgressStore.shared.rotationOffsets
+        rotationOffsets: [String: Int] = ProgramProgressStore.shared.rotationOffsets,
+        program: ProgramDefinition? = ProgramLibrary.activeProgram()
     ) -> [(label: String, timeline: RotationTimeline)] {
         func entry(_ label: String, _ day: DayPlan, _ rotationID: String) -> (label: String, timeline: RotationTimeline)? {
             guard let slot = day.slots.first(where: { $0.rotation.id == rotationID }) else { return nil }
             return (label, RotationTimeline(slot: slot, at: position, extraOffset: rotationOffsets[rotationID] ?? 0))
         }
 
-        guard let program = ProgramLibrary.activeProgram() else { return [] }
+        guard let program else { return [] }
         return program.trackedRotations.compactMap { tracked in
             program.day(id: tracked.dayId).flatMap { entry(tracked.label, $0, tracked.slotId) }
         }

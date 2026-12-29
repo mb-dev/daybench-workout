@@ -180,6 +180,36 @@ final class GymTests: XCTestCase {
         XCTAssertTrue(store().usualGym.isStandard)
     }
 
+    /// A phone set up after the change calls the shipped gym "My gym", and
+    /// trains at the first gym its owner describes.
+    func testANewPhoneStartsWithMyGym() {
+        var state = GymState()
+        state.startedWithMyGym = true
+        let gyms = store(state, shipped: [Gym(id: Gym.sampleID, name: "Sample Gym")])
+        XCTAssertEqual(gyms.all.map(\.name), ["My gym"])
+        XCTAssertTrue(gyms.usualGym.isStandard)
+        gyms.save(hotel)
+        XCTAssertEqual(gyms.usualGym.id, "hotel")
+        gyms.save(Gym(id: "club", name: "Club"))
+        XCTAssertEqual(gyms.usualGym.id, "hotel", "only the first one")
+    }
+
+    func testAnOlderPhoneKeepsItsGymAndItsChoice() throws {
+        let gyms = store(shipped: [Gym(id: Gym.sampleID, name: "Sample Gym")])
+        XCTAssertEqual(gyms.all.map(\.name), ["Sample Gym"])
+        gyms.save(hotel)
+        XCTAssertTrue(gyms.usualGym.isStandard)
+
+        // What an older build saved has no mark of a new phone.
+        let suite = "gym-tests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set(Data(#"{"gyms":[],"unsent":[],"movedHomeEquipment":true}"#.utf8), forKey: UserDefaultsGymBacking.key)
+        XCTAssertNil(UserDefaultsGymBacking(defaults: defaults).load().startedWithMyGym)
+        defaults.removeObject(forKey: UserDefaultsGymBacking.key)
+        XCTAssertEqual(UserDefaultsGymBacking(defaults: defaults).load().startedWithMyGym, true)
+    }
+
     func testNewIDsNeverReuseOne() {
         let gyms = store(shipped: [Gym(id: "city-gym", name: "City Gym")])
         XCTAssertEqual(gyms.newID(for: "City Gym!"), "city-gym-2")

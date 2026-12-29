@@ -58,15 +58,11 @@ public struct RepScheme: Sendable, Equatable {
         self.progressionGate = progressionGate
     }
 
-    /// "4×4–6 · wave 2/4" (plus " · <note>" when set) — the working-round
-    /// count and rep range, stamped with which wave of the macrocycle
-    /// this is so a lifter can see progression at a glance without
-    /// checking the calendar.
-    public func repGuidanceText(wave: Int, wavesPerCycle: Int = PeriodizationStructure.classic.wavesPerCycle) -> String {
-        let repsText = reps.lowerBound == reps.upperBound
-            ? "\(reps.lowerBound)"
-            : "\(reps.lowerBound)–\(reps.upperBound)"
-        var text = "\(rounds)×\(repsText) · wave \(wave)/\(wavesPerCycle)"
+    /// "4 sets of 4–6" (plus " · <note>" when set).
+    public func repGuidanceText(unit: ExerciseEffortUnit = .reps) -> String {
+        var text = "\(rounds) set\(rounds == 1 ? "" : "s") of \(RangeText.display(reps))"
+        // Some notes already say the unit.
+        if unit != .reps, note?.contains("sec") != true { text += " \(unit.displaySuffix)" }
         if let note, !note.isEmpty {
             text += " · \(note)"
         }

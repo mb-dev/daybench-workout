@@ -240,7 +240,7 @@ final class ProgramLibraryTests: XCTestCase {
 
         XCTAssertEqual(slot.exerciseID, "bb-goblet-squat")
         XCTAssertTrue(slot.swapPool.contains("bb-landmine-squat"), "other wave variants stay selectable")
-        XCTAssertEqual(plan.guidanceText(for: slot), "4×3–5 · wave 2/4")
+        XCTAssertEqual(plan.guidanceText(for: slot), "4 sets of 3–5")
     }
 
     // MARK: - Manual rotation offset flow (early-rotate accept)

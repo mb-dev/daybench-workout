@@ -68,25 +68,25 @@ struct MobilitySetsChart: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 14) {
                 CardHeader(
-                    title: "Mobility Progress",
-                    subtitle: "Weekly sets, measured outcomes, adjustable holds, and side balance"
+                    title: "Mobility",
+                    subtitle: "Sets each week, tests, holds and sides"
                 )
 
                 if weeklyCounts.isEmpty {
-                    Text("Complete a mobility drill to start tracking consistency and capability.")
+                    Text("Do a mobility exercise and it shows up here.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 120, alignment: .center)
                 } else {
                     Text("Sets per week")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                     Chart(weeklyCounts) { point in
                         BarMark(
                             x: .value("Week", point.weekStart, unit: .weekOfYear),
                             y: .value("Sets", point.value)
                         )
-                        .foregroundStyle(.green)
+                        .foregroundStyle(Theme.beat)
                     }
                     .chartYAxis { AxisMarks(position: .leading) }
                     .frame(height: 160)
@@ -94,9 +94,9 @@ struct MobilitySetsChart: View {
 
                 if !weeklyDurations.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Avg adjustable hold")
+                        Text("Average hold")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                         Chart(weeklyDurations) { point in
                             LineMark(
                                 x: .value("Week", point.weekStart, unit: .weekOfYear),
@@ -115,9 +115,9 @@ struct MobilitySetsChart: View {
 
                 if !latestMeasurements.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Latest measured outcomes")
+                        Text("Latest tests")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                         ForEach(latestMeasurements) { measurement in
                             HStack(spacing: 8) {
                                 Chip(text: measurement.sideLabel, color: Theme.mobility)
@@ -136,15 +136,15 @@ struct MobilitySetsChart: View {
 
                 if !sideCounts.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Side-specific entries")
+                        Text("Left and right")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                         Chart(sideCounts) { point in
                             BarMark(
                                 x: .value("Side", point.side),
                                 y: .value("Entries", point.count)
                             )
-                            .foregroundStyle(.green)
+                            .foregroundStyle(Theme.beat)
                         }
                         .chartYAxis { AxisMarks(position: .leading) }
                         .frame(height: 120)
@@ -211,12 +211,12 @@ struct ExerciseBreakdown: View {
     var body: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
-                CardHeader(title: "Mobility", subtitle: "Tap an exercise for outcomes, holds, sides, and notes")
+                CardHeader(title: "Mobility", subtitle: "Tap an exercise for its history")
 
                 if summaries.isEmpty {
-                    Text("No mobility exercises logged yet.")
+                    Text("Nothing logged yet.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 80, alignment: .center)
                 } else {
                     ForEach(summaries) { summary in
@@ -240,7 +240,7 @@ struct ExerciseBreakdown: View {
             Image(systemName: "figure.flexibility")
                 .font(.caption)
                 .fontWeight(.bold)
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.frame)
                 .frame(width: 28, height: 28)
                 .background(Theme.categoryColor(.mobility))
                 .clipShape(Circle())
@@ -249,11 +249,11 @@ struct ExerciseBreakdown: View {
                 Text(summary.exerciseName)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Theme.ink)
                     .lineLimit(1)
                 Text(detailText(for: summary))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .lineLimit(2)
             }
 
@@ -266,12 +266,12 @@ struct ExerciseBreakdown: View {
                     .monospacedDigit()
                 Text(summary.entryCount == 1 ? "entry" : "entries")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
 
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 8)
         .padding(.horizontal, 12)
@@ -290,7 +290,7 @@ struct ExerciseBreakdown: View {
             let hold = averageRecordedDuration >= 60
                 ? Int(averageRecordedDuration.rounded()).holdText
                 : averageRecordedDuration.formatted(.number.precision(.fractionLength(0...1))) + "s"
-            parts.append("Avg hold \(hold)")
+            parts.append("Average hold \(hold)")
         }
         if let sideText = summary.sideText {
             parts.append(sideText)

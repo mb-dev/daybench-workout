@@ -73,6 +73,17 @@ public struct ProgramLibrary {
         activeProgram(store: store)?.periodization ?? .classic
     }
 
+    /// "Week 3 of 12", or "Week 3" for a program without a length.
+    public static func weekText(
+        on date: Date? = nil,
+        calendar: Calendar = .mondayFirst,
+        store: ProgramProgressStore = .shared
+    ) -> String {
+        let position = clock(store: store).position(on: date, calendar: calendar)
+        guard activeProgram(store: store)?.hasCycle == true else { return "Week \(position.programWeek)" }
+        return "Week \(position.weekInCycle) of \(periodization(store: store).weeksPerCycle)"
+    }
+
     /// Manual per-rotation advances (early-rotate accepts) — same store
     /// `RotationTimeline.trackedTimelines` reads by default, so a
     /// resolved workout and the rotation table can never disagree about
@@ -108,7 +119,8 @@ public struct ProgramLibrary {
 
     /// How many days of `category` the program running that week had
     /// scheduled in the Monday-first week starting `weekStart`. Days
-    /// before the device's first recorded program start plan nothing.
+    /// before the device's first recorded program start plan nothing, and
+    /// neither does a rest day with its optional walk.
     public static func scheduledDayCount(
         of category: WorkoutCategory,
         inWeekStarting weekStart: Date,
@@ -121,10 +133,11 @@ public struct ProgramLibrary {
             else { return false }
             let anchor = running.start.mondayWeekStart(using: calendar)
             let days = calendar.dateComponents([.day], from: anchor, to: day.mondayWeekStart(using: calendar)).day ?? 0
-            return running.program.day(
+            guard let planned = running.program.day(
                 forWeekday: calendar.component(.weekday, from: day),
                 weekIndex: max(days, 0) / 7
-            )?.category == category
+            ), !running.program.isRestDay(planned) else { return false }
+            return planned.category == category
         }.count
     }
 

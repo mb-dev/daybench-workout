@@ -18,7 +18,7 @@ final class LoggedSetDisplayTests: XCTestCase {
             targetReps: 6
         )
 
-        XCTAssertEqual(set.displayResultText(unit: .lbs, decimals: 0), "5 lbs · 6/6 reps")
+        XCTAssertEqual(set.displayResultText(unit: .lbs, decimals: 0), "5 lb each · 6/6 reps")
     }
 
     @MainActor
@@ -61,10 +61,10 @@ final class LoggedSetDisplayTests: XCTestCase {
             ]
         )
 
-        XCTAssertEqual(set.displayResultText(unit: .lbs, decimals: 0), "50 lbs x 5 reps")
+        XCTAssertEqual(set.displayResultText(unit: .lbs, decimals: 0), "50 lb x 5 reps")
         XCTAssertEqual(set.displayPills(unit: .lbs, decimals: 0).map { "\($0.label):\($0.value)" }, [
-            "load:50 lbs",
-            "split:Iron 20 lbs + Air 30 lbs",
+            "load:50 lb",
+            "split:Iron 20 lb + Air 30 lb",
             "reps:5",
         ])
     }

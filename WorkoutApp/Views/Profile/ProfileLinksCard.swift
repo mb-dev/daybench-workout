@@ -11,6 +11,7 @@ struct ProfileLinksCard: View {
     let position: ProgramClock.Position
     @State private var showingProgramSettings = false
 
+    @State private var alerts = WorkoutNotificationCoordinator.shared
     @Environment(\.navigate) private var navigate
 
     var body: some View {
@@ -18,23 +19,31 @@ struct ProfileLinksCard: View {
             Button {
                 showingProgramSettings = true
             } label: {
-                linkRow(title: "Program settings", subtitle: "start date · progression rules")
+                linkRow(title: "Program settings", subtitle: "Start date")
             }
             .buttonStyle(.plain)
             if !SampleData.isActive {
                 Button {
                     navigate(.exportDetail)
                 } label: {
-                    linkRow(title: "Export", subtitle: "to your own computer")
+                    linkRow(title: "Computer and coach", subtitle: "Send your log, get your program")
+                }
+                .buttonStyle(.plain)
+            }
+            if alerts.isDeclined {
+                Button {
+                    alerts.answerRestAlerts(true)
+                } label: {
+                    linkRow(title: "Rest alerts", subtitle: "Off. Tap to be told when a rest is over")
                 }
                 .buttonStyle(.plain)
             }
             Link(destination: PrivacyPolicyLink.url) {
-                linkRow(title: "Privacy policy", subtitle: "what is kept, what is sent, how to stop", icon: "arrow.up.right")
+                linkRow(title: "Privacy policy", subtitle: "What is kept, what is sent, how to stop", icon: "arrow.up.right")
             }
         }
         .sheet(isPresented: $showingProgramSettings) {
-            ProgramSettingsSheet(programStore: programStore, position: position)
+            ProgramSettingsSheet(programStore: programStore, today: .now)
                 .presentationDragIndicator(.visible)
         }
     }
@@ -42,15 +51,15 @@ struct ProfileLinksCard: View {
     private func linkRow(title: String, subtitle: String, icon: String = "chevron.right") -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).sessionFont(13).foregroundStyle(Theme.ink)
-                Text(subtitle).sessionFont(11).foregroundStyle(Theme.faint)
+                Text(title).sessionFont(15).foregroundStyle(Theme.ink)
+                Text(subtitle).sessionFont(13).foregroundStyle(Theme.dim)
             }
             Spacer()
             Image(systemName: icon)
                 .sessionFont(11, weight: .semibold)
                 .foregroundStyle(Theme.faint)
         }
-        .padding(.vertical, 3)
+        .frame(minHeight: 44)
         .contentShape(Rectangle())
     }
 }

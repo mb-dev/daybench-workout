@@ -30,22 +30,14 @@ struct ProfileBodyWeightCard: View {
 
     var body: some View {
         Card(.tile) {
-            SectionLabel(text: "Body weight · used at each exercise's date")
-                .onAppear {
-                    // First visit IS the opt-in moment for Health
-                    // body-weight sync — the deferred authorization
-                    // happens where the feature lives, not at launch.
-                    guard !BodyWeightHealthKitCoordinator.isSyncEnabled else { return }
-                    BodyWeightHealthKitCoordinator.isSyncEnabled = true
-                    BodyWeightHealthKitCoordinator.shared.start(modelContext: modelContext)
-                }
+            SectionLabel(text: "Body weight")
             HStack(alignment: .lastTextBaseline, spacing: 10) {
                 if let current = summary.current {
                     // `Text` concatenation (`+`) requires both operands to
                     // stay `Text` — call `Theme.scaledFont` directly
                     // (same Dynamic Type scaling as `.sessionFont`/`.sessionMono`,
                     // preserves the concrete `Text` type `+` needs).
-                    (Text(current.weight.value(in: unit).formatted(.number.precision(.fractionLength(0...0))))
+                    (Text(current.weight.value(in: unit).formatted(.number.precision(.fractionLength(0...1))))
                         .font(Theme.scaledFont(size: 28, weight: .bold, design: .monospaced, relativeTo: Theme.relativeStyle(forSize: 28)))
                         + Text(" \(unit.label)").font(Theme.scaledFont(size: 13, relativeTo: Theme.relativeStyle(forSize: 13))).foregroundStyle(Theme.dim))
                         .foregroundStyle(Theme.ink)
@@ -65,12 +57,8 @@ struct ProfileBodyWeightCard: View {
                     showingLogSheet = true
                 } label: {
                     Text("+ Log")
-                        .sessionFont(12, weight: .bold)
-                        .foregroundStyle(Theme.ink)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 4)
-                        .overlay { Capsule().stroke(Theme.edge, lineWidth: 1) }
                 }
+                .buttonStyle(.app(.second, isCompact: true, fillsWidth: false))
             }
             if sortedEntries.count > 1 {
                 Sparkline(values: sortedEntries.map { $0.weight.value(in: unit) }, tint: Theme.faint)
@@ -89,7 +77,7 @@ struct ProfileBodyWeightCard: View {
                 let entry = BodyWeightEntry(date: date, weight: weight, source: .loggedHere)
                 modelContext.insert(entry)
                 try? modelContext.save()
-                BodyWeightHealthKitCoordinator.shared.writeBackPendingEntries(entries: entries + [entry])
+                syncWithHealth(entry)
             }
             .presentationDragIndicator(.visible)
         }
@@ -97,6 +85,19 @@ struct ProfileBodyWeightCard: View {
             BodyWeightEntryEditorSheet(entry: entry)
                 .presentationDragIndicator(.visible)
         }
+    }
+}
+
+private extension ProfileBodyWeightCard {
+    /// The first weight a person logs is when iOS asks about Apple Health:
+    /// opening the page never does.
+    func syncWithHealth(_ entry: BodyWeightEntry) {
+        let coordinator = BodyWeightHealthKitCoordinator.shared
+        if !BodyWeightHealthKitCoordinator.isSyncEnabled {
+            BodyWeightHealthKitCoordinator.isSyncEnabled = true
+            coordinator.start(modelContext: modelContext)
+        }
+        coordinator.writeBackPendingEntries(entries: entries + [entry])
     }
 }
 
@@ -108,8 +109,8 @@ private struct BodyWeightHistoryRow: View {
 
     private var provenanceText: String {
         switch entry.source {
-        case .health: "Health"
-        case .loggedHere: isFirstEntry ? "first entry" : "logged here"
+        case .health: "Apple Health"
+        case .loggedHere: isFirstEntry ? "First entry" : "Logged here"
         }
     }
 
@@ -123,7 +124,7 @@ private struct BodyWeightHistoryRow: View {
                         .sessionFont(13)
                         .foregroundStyle(Theme.ink)
                     Text(provenanceText)
-                        .sessionFont(10)
+                        .sessionFont(12)
                         .foregroundStyle(Theme.faint)
                 }
                 Spacer()
@@ -158,7 +159,7 @@ private struct BodyWeightQuickLogSheet: View {
                     LogField(label: unit.label, value: $draftWeight, keyboardType: .decimalPad, range: 0...1000)
                 }
             }
-            .navigationTitle("Log Body Weight")
+            .navigationTitle("Body weight")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -204,23 +205,25 @@ private struct BodyWeightEntryEditorSheet: View {
                     if !draft.trimmedWeightText.isEmpty && !draft.weightIsValid {
                         Text("Use a weight greater than 0 and at or below 1000.")
                             .font(.caption)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(Theme.missed)
                     }
                 }
                 Section {
-                    Button("Delete Entry", role: .destructive) {
+                    Button("Delete", role: .destructive) {
+                        let id = entry.id
                         modelContext.delete(entry)
                         try? modelContext.save()
+                        PhonePairing.deleted(.bodyweight, id: id, context: modelContext)
                         dismiss()
                     }
                 }
                 if let saveError {
                     Section {
-                        Text(saveError).font(.caption).foregroundStyle(.red)
+                        Text(saveError).font(.caption).foregroundStyle(Theme.missed)
                     }
                 }
             }
-            .navigationTitle("Edit Body Weight")
+            .navigationTitle("Correct body weight")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

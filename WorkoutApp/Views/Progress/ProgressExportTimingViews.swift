@@ -3,14 +3,15 @@ import SwiftUI
 import WorkoutCore
 import WorkoutFlow
 
-// MARK: - Publish to laptop
+// MARK: - Computer and coach
 
 /// Settings and manual trigger for `ProgressPublisher`. Publishing is off
 /// until a URL is typed; sessions also publish on their own when they end.
-struct PublishToLaptopSection: View {
+struct ComputerSection: View {
     @Environment(\.modelContext) private var modelContext
     @State private var url: String
     @State private var token: String
+    @State private var entersByHand = false
     private let publisher = ProgressPublisher.shared
     private let health = HealthDailyPublisher.shared
 
@@ -24,58 +25,65 @@ struct PublishToLaptopSection: View {
     }
 
     private var statusLine: String {
-        guard !isOff else { return "Off. Enter your laptop's address to publish logged sessions." }
-        guard let result = publisher.lastResult, let at = publisher.lastAttemptAt else { return "Nothing published yet." }
+        guard !isOff else { return "Nothing is sent until your computer is connected." }
+        guard let result = publisher.lastResult, let at = publisher.lastAttemptAt else { return "Nothing sent yet." }
         return "\(at.formatted(date: .abbreviated, time: .shortened)): \(result.summary)"
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             CardHeader(
-                title: "Publish to laptop",
-                subtitle: "Sends finished workouts, cardio, heart rate during them and body weight to your own computer."
+                title: "Your computer",
+                subtitle: "Keeps your program and your log, and runs your coach. Finished workouts, cardio and body weight go there by themselves."
             )
             PairingControls()
-            field(TextField("http://100.x.y.z:8787", text: $url).keyboardType(.URL))
-            field(SecureField("Token (optional)", text: $token))
+            DisclosureGroup("Enter by hand", isExpanded: $entersByHand) {
+                VStack(spacing: 8) {
+                    field(TextField("Address of your computer", text: $url).keyboardType(.URL))
+                    field(SecureField("Password (optional)", text: $token))
+                }
+                .padding(.top, 8)
+            }
+            .sessionFont(15, weight: .semibold)
+            .tint(Theme.ink)
 
-            HStack {
-                Button {
-                    publish()
-                } label: {
-                    if publisher.isPublishing {
-                        SwiftUI.ProgressView()
-                    } else {
-                        Label("Publish now", systemImage: "laptopcomputer.and.iphone")
-                            .foregroundStyle(Theme.frame)
+            if !isOff {
+                AdaptiveRow(spacing: 10) {
+                    Button {
+                        publish()
+                    } label: {
+                        if publisher.isPublishing {
+                            SwiftUI.ProgressView()
+                        } else {
+                            Text("Send now")
+                        }
                     }
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(Theme.ink)
-                .disabled(isOff || publisher.isPublishing)
+                    .buttonStyle(.app(.second))
 
-                Button("Resend all") {
-                    publisher.forgetAcknowledgements()
-                    publish(resendAll: true)
+                    Button("Send everything again") {
+                        publisher.forgetAcknowledgements()
+                        publish(resendAll: true)
+                    }
+                    .buttonStyle(.app(.quiet))
                 }
-                .buttonStyle(.borderless)
-                .disabled(isOff || publisher.isPublishing)
+                .disabled(publisher.isPublishing)
             }
 
             Text(statusLine)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.dim)
 
-            Toggle("Send Apple Health to this laptop", isOn: Binding(
+            Toggle("Send Apple Health to my computer", isOn: Binding(
                 get: { health.isEnabled && !isOff },
                 set: { enabled in Task { await health.setEnabled(enabled) } }
             ))
             .font(.subheadline)
+            .tint(Theme.beat)
             .disabled(isOff)
 
             Text(healthStatusLine)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.dim)
 
             PrivacyPolicyLink()
         }
@@ -99,7 +107,9 @@ struct PublishToLaptopSection: View {
 
     private var healthStatusLine: String {
         guard !isOff, health.isEnabled else {
-            return "Off. Sends one summary per day: sleep, resting heart rate, HRV, steps, exercise minutes, active energy, VO2 max and body weight."
+            return isOff
+                ? "Connect your computer first."
+                : "Off. Sends one summary a day: sleep, resting heart rate, heart rate variability, steps, exercise minutes, active energy, VO2 max and body weight."
         }
         if let progress = health.progress {
             return "Sending: \(progress.done) of \(progress.total) months done."
@@ -111,10 +121,7 @@ struct PublishToLaptopSection: View {
 
     /// Workouts first; Apple Health follows on its own.
     private func publish(resendAll: Bool = false) {
-        Task {
-            await publisher.publishPending(context: modelContext)
-            await health.run(mayAsk: true, resendAll: resendAll)
-        }
+        Task { await PhonePairing.send(context: modelContext, mayAsk: true, resendAll: resendAll) }
     }
 }
 
@@ -149,22 +156,22 @@ struct SessionTimingSummary: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
                 CardHeader(
-                    title: "Workout Timing",
-                    subtitle: "Actual session, giant-set, and rest time"
+                    title: "Workout time",
+                    subtitle: "How long you train and rest"
                 )
 
                 if timedSessions.isEmpty {
-                    Text("Complete a workout to start learning where the time goes.")
+                    Text("Finish a workout to see where the time goes.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 120, alignment: .center)
                 } else {
                     HStack(spacing: 18) {
-                        MetricCell(label: "Avg", value: averageDurationSeconds.durationText)
+                        MetricCell(label: "Average", value: averageDurationSeconds.durationText)
                         if let averageRoundSeconds {
                             MetricCell(label: "Round", value: averageRoundSeconds.mmss)
                         }
-                        MetricCell(label: "Sessions", value: "\(timedSessions.count)")
+                        MetricCell(label: "Workouts", value: "\(timedSessions.count)")
                     }
 
                     Divider()
@@ -189,13 +196,13 @@ struct SessionTimingSummary: View {
         let restSeconds = duration(in: session, matching: [.rest])
         return HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(session.workoutName)
+                Text(session.displayName)
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .lineLimit(1)
                 Text(session.date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
@@ -204,9 +211,9 @@ struct SessionTimingSummary: View {
                     .fontWeight(.semibold)
                     .monospacedDigit()
                 if workSeconds > 0 || restSeconds > 0 {
-                    Text("Work \(workSeconds.durationText) / Rest \(restSeconds.durationText)")
+                    Text("Sets \(workSeconds.durationText) · rest \(restSeconds.durationText)")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .monospacedDigit()
                 }
             }

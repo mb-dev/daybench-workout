@@ -11,7 +11,6 @@ struct WorkoutConfigureView: View {
     var sessionVM: SessionEngine
     @Binding var selectedTab: AppTab
     @State private var configuration: WorkoutOccurrenceConfigurationModel
-    @Environment(\.dismiss) private var dismiss
 
     /// `baseline` is the rotation's own resolution for `date`,
     /// override-free: the picker seeds from it plus any saved override,
@@ -68,6 +67,9 @@ struct WorkoutConfigureView: View {
                             .foregroundStyle(Theme.dim)
                     }
                 }
+                Text("Changes are saved as you make them.")
+                    .sessionFont(13)
+                    .foregroundStyle(Theme.dim)
                 WorkoutSlotPickerSection(
                     configuredPlan: Binding(
                         get: { configuration.plan },
@@ -87,10 +89,9 @@ struct WorkoutConfigureView: View {
                         plan: configuredPlan,
                         engine: sessionVM,
                         selectedTab: $selectedTab,
-                        title: "Start"
+                        title: "Start \(configuration.baseline.dayName)"
                     )
                 } else {
-                    saveButton
                     if configuration.hasSavedOccurrence {
                         removeButton
                     }
@@ -98,44 +99,20 @@ struct WorkoutConfigureView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
-    }
-
-    /// An unchanged picker captures as an empty override, which `save`
-    /// treats as removal — so the button only enables once there's
-    /// either a difference to keep or a saved override this save would
-    /// clear.
-    private var saveButton: some View {
-        CTAButton(title: "Done") {
-            configuration.save()
-            dismiss()
-        }
-        .disabled(
-            configuration.pendingOccurrence.isEmpty
-                && !configuration.hasSavedOccurrence
-        )
+        .screenBar(configuration.baseline.name)
     }
 
     private var removeButton: some View {
-        Button {
-            configuration.remove()
-            dismiss()
-        } label: {
-            Text("Remove Customization")
-                .sessionFont(13, weight: .semibold)
-                .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.bordered)
-        .tint(Theme.dim)
+        Button("Use the program's own exercises") { configuration.remove() }
+            .buttonStyle(.app(.quiet))
+            .accessibilityIdentifier("configure-reset")
     }
 
     @ViewBuilder
     private var tempoExerciseSection: some View {
         if !tempoExercises.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Tempo Exercises").sessionFont(17, weight: .bold).foregroundStyle(Theme.ink)
+                Text("Timed for you").sessionFont(17, weight: .bold).foregroundStyle(Theme.ink)
                 ForEach(tempoExercises) { exercise in
                     ExerciseDetailLink(
                         exerciseID: exercise.id,
@@ -161,7 +138,7 @@ struct WorkoutConfigureView: View {
                         set: { configuration.setUsesRegularRest($0) }
                     )
                 ) {
-                    Label("Use \(sessionVM.regularRestSeconds)s rests instead", systemImage: "pause.circle")
+                    Label("Rest \(sessionVM.regularRestSeconds) seconds instead of stretching", systemImage: "pause.circle")
                         .sessionFont(13)
                         .foregroundStyle(Theme.ink)
                 }
@@ -189,12 +166,12 @@ private struct TempoExerciseConfigurationRow: View {
                         .sessionFont(14, weight: .semibold)
                         .foregroundStyle(Theme.ink)
                     Text(exercise.pattern)
-                        .sessionFont(11)
+                        .sessionFont(13)
                         .foregroundStyle(Theme.dim)
                 }
                 Spacer()
                 Image(systemName: "chevron.right")
-                    .sessionFont(11)
+                    .sessionFont(13)
                     .foregroundStyle(Theme.faint)
             }
         }

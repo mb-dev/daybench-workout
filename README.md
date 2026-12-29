@@ -66,11 +66,14 @@ xcrun simctl launch booted com.moshechen.workoutapp.WorkoutApp
 ```
 
 The first screen has three choices: **Start a ready-made program** (push, pull,
-legs, with a sample gym and a general exercise library), **Connect my computer**,
+legs, with a gym to edit and a general exercise library), **Connect my computer**,
 and **Look around with sample data**, which fills every tab with made-up history
 until you tap **Leave**. On the Home Screen the app is labelled "Daybench".
 
 ### Add your computer and a coach
+
+On your own phone, follow [Connect your computer](docs/connect-your-computer.md),
+which assumes nothing. This is the short way for the simulator.
 
 The server is Python 3 (3.9 or newer) with no packages to install. To try it
 with the simulator, using a throwaway data folder:
@@ -164,7 +167,7 @@ proposes is part of how it is meant to be used.
 A gym lists its sections, machines (with their weight stacks and the exercises
 done on them), and dumbbell, plate and other racks. The app uses it to offer
 weights you can actually load and exercises you have the equipment for. Edit
-gyms under your profile, or as files on the computer; see
+gyms under Settings (the person symbol on Home), or as files on the computer; see
 [gyms](docs/progress-publishing.md#gyms-both-ways).
 
 ### Your computer

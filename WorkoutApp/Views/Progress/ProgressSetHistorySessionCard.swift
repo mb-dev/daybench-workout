@@ -42,7 +42,7 @@ func groupLoggedSetsBySession(_ sets: [LoggedSet]) -> (groups: [LoggedSetSession
 /// pattern page and the per-exercise page never drift into two different
 /// header grammars for the same underlying fact.
 private func sessionCardHeaderText(for session: WorkoutSession) -> String {
-    "\(session.date.formatted(.dateTime.month(.abbreviated).day())) · \(session.workoutName)"
+    "\(session.date.formatted(.dateTime.month(.abbreviated).day())) · \(session.displayName)"
 }
 
 /// One card per workout session, on both the pattern page
@@ -61,7 +61,7 @@ struct SetHistoryCard: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(sessionCardHeaderText(for: group.session))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .lineLimit(1)
                     .truncationMode(.tail)
                 VStack(alignment: .leading, spacing: 6) {
@@ -80,21 +80,27 @@ struct SetHistoryCard: View {
         }
     }
 
+    /// Only a workout done in rounds has them.
+    private func setName(_ round: LoggedSetRoundGroup) -> String {
+        group.session.countedRounds > 0
+            ? RoundDisplay.setHistoryTag(roundNumber: round.roundNumber) : "Set \(round.roundNumber)"
+    }
+
     private func row(round: LoggedSetRoundGroup, set: LoggedSet) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text("\(RoundDisplay.setHistoryTag(roundNumber: round.roundNumber)) · \(set.displayResultText(unit: unit, decimals: 0))")
+                WrapRow {
+                    Text("\(setName(round)) · \(set.displayResultText(unit: unit, decimals: 0))")
                         .font(.subheadline)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Theme.ink)
                     if let sideChip = set.techniqueSideChip {
-                        Chip(text: sideChip, color: Theme.mobility)
+                        Chip(text: sideChip, color: Theme.dim)
                     }
                     if let grip = set.grip {
-                        Chip(text: grip.displayName, color: Theme.strength)
+                        Chip(text: grip.displayName, color: Theme.dim)
                     }
                     if let progression = set.progressionOptionLabel {
-                        Chip(text: progression, color: Theme.strength)
+                        Chip(text: progression, color: Theme.dim)
                     }
                 }
                 TechniquePassDetails(pass: set)
@@ -102,7 +108,7 @@ struct SetHistoryCard: View {
             Spacer()
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 6)
         .padding(.horizontal, 12)

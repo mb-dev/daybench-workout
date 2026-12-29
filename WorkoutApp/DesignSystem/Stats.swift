@@ -15,7 +15,7 @@ struct StatTile: View {
     var body: some View {
         VStack(spacing: 1) {
             Text(label.uppercased())
-                .sessionFont(9, weight: .semibold)
+                .sessionFont(11, weight: .semibold)
                 .tracking(0.4)
                 .foregroundStyle(Theme.faint)
             HStack(spacing: 2) {
@@ -26,7 +26,7 @@ struct StatTile: View {
                     .minimumScaleFactor(0.55)
                 if let trend, trend != 0 {
                     Text(trend > 0 ? "▲" : "▼")
-                        .sessionFont(9, weight: .bold)
+                        .sessionFont(11, weight: .bold)
                         .foregroundStyle(valueColor)
                 }
             }

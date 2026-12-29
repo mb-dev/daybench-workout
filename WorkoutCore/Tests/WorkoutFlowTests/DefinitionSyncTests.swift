@@ -161,7 +161,7 @@ final class DefinitionSyncTests: XCTestCase {
         XCTAssertEqual(liveProgram?.version, DefinitionVersion("1.2"))
         XCTAssertEqual(activations, 1)
         XCTAssertEqual(sync.lastResult, result)
-        XCTAssertEqual(sync.activeOriginDescription, "Laptop")
+        XCTAssertEqual(sync.activeOriginDescription, "From your computer")
         XCTAssertEqual(laptop.requests.first?.value(forHTTPHeaderField: "Authorization"), "Bearer secret", "the publisher's token is reused")
 
         let relaunched = ContentRegistry()

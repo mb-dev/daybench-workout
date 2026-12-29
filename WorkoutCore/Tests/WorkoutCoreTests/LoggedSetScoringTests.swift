@@ -39,7 +39,7 @@ final class LoggedSetScoringTests: XCTestCase {
             ]
         )
 
-        XCTAssertEqual(scoring.resultDisplay(unit: .lbs, decimals: 0), "50 lbs x 30 sec")
+        XCTAssertEqual(scoring.resultDisplay(unit: .lbs, decimals: 0), "50 lb x 30 sec")
         XCTAssertFalse(scoring.contributesToStrengthProgress)
         XCTAssertTrue(scoring.contributesToLoadedDurationProgress)
         XCTAssertEqual(scoring.loadDurationScoreKgSeconds, LoggedWeight(value: 50, unit: .lbs).value(in: .kg) * 30, accuracy: 0.01)
@@ -110,11 +110,11 @@ final class LoggedSetScoringTests: XCTestCase {
             ]
         )
 
-        XCTAssertEqual(keiser.resultDisplay(unit: .lbs, decimals: 0), "50 lbs x 5 reps")
-        XCTAssertEqual(keiser.splitLoadDisplay(), "Iron 20 lbs + Air 30 lbs")
+        XCTAssertEqual(keiser.resultDisplay(unit: .lbs, decimals: 0), "50 lb x 5 reps")
+        XCTAssertEqual(keiser.splitLoadDisplay(), "Iron 20 lb + Air 30 lb")
         XCTAssertEqual(keiser.displayPills(unit: .lbs, decimals: 0), [
-            LoggedSetDisplayPill(id: LoggedSetField.totalLoadID, label: "load", value: "50 lbs", isPlaceholder: false),
-            LoggedSetDisplayPill(id: "split-load", label: "split", value: "Iron 20 lbs + Air 30 lbs", isPlaceholder: false),
+            LoggedSetDisplayPill(id: LoggedSetField.totalLoadID, label: "load", value: "50 lb", isPlaceholder: false),
+            LoggedSetDisplayPill(id: "split-load", label: "split", value: "Iron 20 lb + Air 30 lb", isPlaceholder: false),
             LoggedSetDisplayPill(id: LoggedSetField.repsID, label: "reps", value: "5", isPlaceholder: false),
         ])
 
@@ -126,9 +126,9 @@ final class LoggedSetScoringTests: XCTestCase {
             ]
         )
 
-        XCTAssertEqual(assisted.resultDisplay(unit: .lbs, decimals: 0), "assist 40 lbs x 5 reps")
+        XCTAssertEqual(assisted.resultDisplay(unit: .lbs, decimals: 0), "assist 40 lb x 5 reps")
         XCTAssertEqual(assisted.displayPills(unit: .lbs, decimals: 0), [
-            LoggedSetDisplayPill(id: LoggedSetField.assistanceLoadID, label: "assist", value: "40 lbs", isPlaceholder: false),
+            LoggedSetDisplayPill(id: LoggedSetField.assistanceLoadID, label: "assist", value: "40 lb", isPlaceholder: false),
             LoggedSetDisplayPill(id: LoggedSetField.repsID, label: "reps", value: "5", isPlaceholder: false),
         ])
     }
@@ -245,7 +245,7 @@ final class LoggedSetScoringTests: XCTestCase {
 
     /// A loaded single-leg calf raise moves bodyweight + dumbbell: its
     /// e1RM runs on the relative line (bodyweight − assistance + added),
-    /// never the dumbbell alone — 8 reps with 20 lbs added at 180 lbs
+    /// never the dumbbell alone — 8 reps with 20 lb added at 180 lb
     /// bodyweight is a ~253 lb effective e1RM, not 25.
     func testCalfRaiseE1RMUsesEffectiveLoad() {
         let scoring = LoggedSetScoring(

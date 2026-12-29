@@ -31,7 +31,7 @@ struct StrengthDetailView: View {
                 )
 
                 Card(.tile) {
-                    SectionLabel(text: "Patterns · tap for detail")
+                    SectionLabel(text: "Lifts")
                     ForEach(mainLiftMinis(
                         loggedSets: loggedSets,
                         bodyWeightEntries: bodyWeightEntries,
@@ -51,22 +51,20 @@ struct StrengthDetailView: View {
                     Button {
                         navigate(.volumeBalanceDetail)
                     } label: {
-                        moreRow(title: "Volume balance", subtitle: "sets per pattern per week")
+                        moreRow(title: "Volume balance", subtitle: "Sets per kind of lift, each week")
                     }
                     .buttonStyle(.plain)
                     Button {
                         navigate(.loadedDurationDetail)
                     } label: {
-                        moreRow(title: "Loaded duration", subtitle: "carries + holds")
+                        moreRow(title: "Carries and holds", subtitle: "Weight and time")
                     }
                     .buttonStyle(.plain)
                 }
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar("Strength")
     }
 
     private func patternID(for label: String) -> String {
@@ -83,13 +81,13 @@ struct StrengthDetailView: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(mini.label).sessionFont(13, weight: .semibold).foregroundStyle(Theme.ink)
-                Text(mini.isStalled ? "\(mini.exerciseName) · stalled ×2" : mini.exerciseName)
+                Text(mini.isStalled ? "\(mini.exerciseName) · no progress in 2 workouts" : mini.exerciseName)
                     .sessionFont(10)
                     .foregroundStyle(mini.isStalled ? Theme.matched : Theme.faint)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 0) {
-                Text(mini.valueText).sessionMono(13, weight: .bold).foregroundStyle(Theme.ink)
+                Text("\(mini.valueText) \(unit.label)").sessionMono(13, weight: .bold).foregroundStyle(Theme.ink)
             }
             if let trend = mini.trend {
                 Text(trend > 0 ? "▲\(Int(trend))" : (trend < 0 ? "▼\(Int(-trend))" : "→"))
@@ -121,14 +119,12 @@ struct VolumeBalanceDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                ScreenHeader(title: "Volume Balance")
+                ScreenHeader(title: "Volume balance")
                 PatternVolumeBalanceChart(loggedSets: loggedSets)
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar("Volume balance")
     }
 }
 
@@ -138,14 +134,12 @@ struct LoadedDurationDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                ScreenHeader(title: "Loaded Duration")
+                ScreenHeader(title: "Carries and holds")
                 LoadedDurationChart(loggedSets: loggedSets)
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar("Carries and holds")
     }
 }
 
@@ -158,7 +152,7 @@ struct CardioDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                ScreenHeader(title: "Aerobic Base")
+                ScreenHeader(title: "Easy cardio")
                 RunningDistanceCard(logs: cardioLogs)
                 CardioAerobicBaseChart(logs: cardioLogs)
                 ConditioningMinutesCard(logs: cardioLogs)
@@ -166,9 +160,7 @@ struct CardioDetailView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar("Easy cardio")
     }
 }
 
@@ -209,11 +201,13 @@ struct ShowingUpDetailView: View {
     }
 
     private var skippedItems: [SkippedItem] {
-        workoutSessions
+        let start = weeks.first?.weekStart ?? .distantPast
+        return workoutSessions
+            .filter { $0.date >= start }
             .sorted { $0.date > $1.date }
             .flatMap { session in
-                session.activityTimings.filter(\.skipped).map { timing in
-                    SkippedItem(id: timing.id, label: timing.label, workoutName: session.workoutName, date: session.date)
+                session.skippedExerciseNames.map { name in
+                    SkippedItem(id: "\(session.id)-\(name)", label: name, workoutName: session.displayName, date: session.date)
                 }
             }
     }
@@ -227,18 +221,20 @@ struct ShowingUpDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                ScreenHeader(title: "Training Rhythm")
+                ScreenHeader(title: "Workouts done")
                 Card(.tile) {
-                    SectionLabel(text: "Plan-aware · recovery days never break rhythm")
+                    SectionLabel(text: "This week · rest days never count against you")
                     ForEach(rhythms, id: \.category.rawValue) { rhythm in
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(rhythm.category.rawValue)
                                     .sessionFont(13, weight: .semibold)
                                     .foregroundStyle(Theme.ink)
-                                Text("\(Int((rhythm.rollingFourWeekCompletionRate * 100).rounded()))% over 4 weeks")
-                                    .sessionFont(10)
-                                    .foregroundStyle(Theme.faint)
+                                if let percent = rhythm.fourWeekPercent {
+                                    Text("\(percent)% over 4 weeks")
+                                        .sessionFont(12)
+                                        .foregroundStyle(Theme.faint)
+                                }
                             }
                             Spacer()
                             VStack(alignment: .trailing, spacing: 2) {
@@ -247,7 +243,7 @@ struct ShowingUpDetailView: View {
                                     .foregroundStyle(rhythm.completedPlannedWeek ? Theme.beat : Theme.ink)
                                 if let text = rhythm.rhythmText {
                                     Text(text)
-                                        .sessionFont(9)
+                                        .sessionFont(11)
                                         .foregroundStyle(Theme.beat)
                                 }
                             }
@@ -256,13 +252,13 @@ struct ShowingUpDetailView: View {
                     }
                 }
                 Card(.tile) {
-                    SectionLabel(text: "Activity calendar · tap a dot for the day")
+                    SectionLabel(text: "Last 4 weeks")
                     ForEach(weeks) { week in
                         HStack(spacing: 8) {
                             Text(week.weekStart.formatted(.dateTime.month(.abbreviated).day()))
                                 .sessionMono(10)
                                 .foregroundStyle(Theme.faint)
-                                .frame(width: 36, alignment: .leading)
+                                .frame(minWidth: 44, alignment: .leading)
                             HStack(spacing: 6) {
                                 ForEach(week.days) { day in
                                     if let session = day.sessionsThatDay.first {
@@ -277,25 +273,25 @@ struct ShowingUpDetailView: View {
                                     }
                                 }
                             }
-                            Text("\(week.doneCount)/\(week.applicableCount)")
+                            Text("\(week.doneCount) of \(week.applicableCount)")
                                 .sessionMono(11)
                                 .foregroundStyle(Theme.dim)
-                                .frame(width: 30, alignment: .trailing)
+                                .frame(minWidth: 44, alignment: .trailing)
                         }
                         .padding(.vertical, 3)
                     }
                     HStack(spacing: 10) {
                         legend(color: Theme.beat, text: "done")
-                        legend(color: Theme.matched, text: "done w/ skips")
+                        legend(color: Theme.matched, text: "done, some skipped")
                         legend(color: Theme.missed, text: "missed")
                     }
                     .padding(.top, 6)
                 }
 
                 Card(.tile) {
-                    SectionLabel(text: "Skipped work · last 4 weeks")
+                    SectionLabel(text: "Skipped exercises · last 4 weeks")
                     if skippedItems.isEmpty {
-                        Text("Nothing skipped recently.")
+                        Text("Nothing skipped.")
                             .font(.caption)
                             .foregroundStyle(Theme.dim)
                     } else {
@@ -311,12 +307,12 @@ struct ShowingUpDetailView: View {
                                 }
                                 Spacer()
                                 Text("skipped")
-                                    .sessionFont(9, weight: .bold)
+                                    .sessionFont(11, weight: .bold)
                                     .tracking(0.4)
-                                    .foregroundStyle(Theme.matched)
+                                    .foregroundStyle(Theme.dim)
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 2)
-                                    .overlay { Capsule().stroke(Theme.matched.opacity(0.45), lineWidth: 1) }
+                                    .overlay { Capsule().stroke(Theme.edge, lineWidth: 1) }
                             }
                             .padding(.vertical, 4)
                         }
@@ -325,9 +321,7 @@ struct ShowingUpDetailView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar("Workouts done")
     }
 
     private func gridDot(_ day: ShowingUpDay) -> some View {
@@ -338,7 +332,7 @@ struct ShowingUpDetailView: View {
             case .skipped: return ("asterisk", false)
             case .missed: return ("xmark", false)
             case .today: return ("circle.fill", false)
-            case .upcoming, .beforeStart: return ("circle", false)
+            case .upcoming, .beforeStart, .rest: return ("circle", false)
             }
         }()
         return ZStack {
@@ -346,9 +340,9 @@ struct ShowingUpDetailView: View {
                 .strokeBorder(color, lineWidth: 1.5)
                 .background(Circle().fill(filled ? color : Color.clear))
                 .frame(width: 22, height: 22)
-            if day.state != .upcoming, day.state != .beforeStart {
+            if ![.upcoming, .beforeStart, .rest].contains(day.state) {
                 Image(systemName: symbol)
-                    .sessionFont(9, weight: .bold)
+                    .sessionFont(11, weight: .bold)
                     .foregroundStyle(filled ? Theme.bg : color)
             }
         }
@@ -375,9 +369,7 @@ struct TimingDetailView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar("Timing")
     }
 }
 
@@ -385,16 +377,14 @@ struct ExportDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                ScreenHeader(title: "Export")
+                ScreenHeader(title: "Computer and coach")
                 Card(.tile) {
-                    PublishToLaptopSection()
+                    ComputerSection()
                 }
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar("Computer and coach")
     }
 }
 
@@ -410,8 +400,6 @@ struct AllExercisesDetailView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar("Exercises")
     }
 }

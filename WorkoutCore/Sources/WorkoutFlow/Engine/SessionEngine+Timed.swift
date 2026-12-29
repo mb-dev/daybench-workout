@@ -166,7 +166,7 @@ public extension SessionEngine {
     /// item — a stretch between strength rounds, a rest-period stretch — is
     /// held time: it is written as a `LoggedSet` with `heldSeconds` and
     /// never reaches the ledger, so it can't be counted as conditioning.
-    internal func finalizeCurrentTimedExercise() {
+    internal func finalizeCurrentTimedExercise(at date: Date? = nil) {
         guard let item = currentItem, let exercise = currentTimedExercise,
               let durationSeconds = exercise.durationSeconds, let current = state else { return }
         let served = min(durationSeconds, current.timed.servedSeconds(now: clock.now()))
@@ -185,7 +185,8 @@ public extension SessionEngine {
                 completed: served >= durationSeconds,
                 storageRound: StorageRounds.storageRound(forPlanRound: item.round),
                 roundStartedAt: current.groupStartedAt ?? clock.now(),
-                session: activeSession
+                session: activeSession,
+                at: date
             )
         }
         mutateState { state in

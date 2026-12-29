@@ -184,7 +184,7 @@ struct ReadmeCaptureRootView: View {
             message(
                 "example-3",
                 "Thanks. What should I beat on the bench?",
-                "Last time you did **135 lbs for 8 reps**. Keep the weight and aim for 9.",
+                "Last time you did **135 lb for 8 reps**. Keep the weight and aim for 9.",
                 minutesAgo: 6
             ),
         ])

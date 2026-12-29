@@ -18,7 +18,7 @@ struct RecordMetadataDraft: Equatable {
     var note: String
 
     init(session: WorkoutSession) {
-        self.workoutName = session.workoutName
+        self.workoutName = session.displayName
         self.date = session.date
         self.durationMinutes = max(0, session.durationSeconds / 60)
         self.durationRemainderSeconds = max(0, session.durationSeconds % 60)
@@ -30,7 +30,7 @@ struct RecordMetadataDraft: Equatable {
     }
 
     init(log: CardioSessionLog) {
-        self.workoutName = log.workoutName
+        self.workoutName = log.displayName
         self.date = log.date
         self.durationMinutes = max(0, log.totalDurationSeconds / 60)
         self.durationRemainderSeconds = max(0, log.totalDurationSeconds % 60)
@@ -43,6 +43,11 @@ struct RecordMetadataDraft: Equatable {
 
     var trimmedWorkoutName: String {
         workoutName.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// The name to store: a name nobody edited keeps its stored form.
+    private func storedName(replacing stored: String) -> String {
+        SessionPlan.displayName(ofStored: stored) == trimmedWorkoutName ? stored : trimmedWorkoutName
     }
 
     var trimmedNote: String {
@@ -109,7 +114,7 @@ struct RecordMetadataDraft: Equatable {
     func apply(to session: WorkoutSession) {
         let originalDate = session.date
         let dateShift = date.timeIntervalSince(originalDate)
-        session.workoutName = trimmedWorkoutName
+        session.workoutName = storedName(replacing: session.workoutName)
         session.date = date
         session.isComplete = true
         session.durationSeconds = totalDurationSeconds
@@ -119,7 +124,7 @@ struct RecordMetadataDraft: Equatable {
 
         guard !session.cardioLogs.isEmpty, session.isCardioOnlySummary else { return }
         for log in session.cardioLogs {
-            log.workoutName = trimmedWorkoutName
+            log.workoutName = storedName(replacing: log.workoutName)
             log.totalDurationSeconds = totalDurationSeconds
             log.pausedDurationSeconds = min(log.pausedDurationSeconds, totalDurationSeconds)
             log.mainPhaseDurationSeconds = min(log.mainPhaseDurationSeconds, totalDurationSeconds)
@@ -129,7 +134,7 @@ struct RecordMetadataDraft: Equatable {
     }
 
     func apply(to log: CardioSessionLog) {
-        let name = trimmedWorkoutName
+        let name = storedName(replacing: log.workoutName)
         let noteText = trimmedNote.isEmpty ? nil : trimmedNote
 
         log.workoutName = name

@@ -33,9 +33,14 @@ edition ("1.1") when the plan was resolved, next to the content hash in
 laptop's `index.json` carries them and `SUMMARY.md` marks a stand-in in the
 Day column.
 
-Publishing runs when a session ends and when "Publish now" is tapped
-(Progress, Export). It sends only documents the server has not acknowledged
-at their current hash, so a session edited later is re-sent.
+Publishing runs when a session ends and when "Send now" is tapped
+(Progress, Computer and coach). It first asks the server what it has
+(`GET /v1/index`) and sends the documents that are missing there or differ, so
+a session edited later is sent again, and a computer that was emptied or
+rebuilt gets the whole log back by itself. When the computer does not answer,
+the app says "Could not reach <computer>"; it never says "up to date" without
+having asked. A new pairing, or a computer that lost the whole log, also makes
+the phone send every Apple Health month again.
 
 Bytes are deterministic: sorted keys, stable ordering of sets, ISO-8601 UTC
 dates (`Z`). A device-local offset would change every document's hash when
@@ -59,8 +64,32 @@ bodies over 5 MB, a hash that does not match, and non-JSON. `GET /v1/index`,
 `GET /v1/documents/{kind}/{id}` and `GET /healthz` exist for convenience. The
 files on disk are the interface; see `scripts/progress/README.md`.
 
-The phone records the hash the server acknowledged for each document, per
-server URL, and treats a reply whose hash differs from its own as a failure.
+The phone treats a reply whose hash differs from its own as a failure. A
+server that answers `GET /v1/index` with anything but the list is taken as one
+that has none: the phone then goes by the hashes it acknowledged, per server URL.
+
+### Taking a document off the computer
+
+```
+DELETE {base}/v1/documents/{sessions|cardio|bodyweight}/{id}
+Authorization: Bearer <a paired phone's token>
+200  {"id": ..., "removed": true|false}
+```
+
+When someone deletes a workout, a cardio entry or a body weight in the app, the
+phone remembers that id and asks for this at its next contact. The server moves
+the file to `{data-dir}/removed/{kind}/{id}.{time}.json` and leaves it out of
+`index.json` and `SUMMARY.md`; it erases nothing. What is in `removed/` was taken
+back by the person and does not count as training.
+
+- Only that explicit delete does this. A document the phone merely does not
+  have, or an empty, new or reinstalled phone, removes nothing.
+- Only paired phones may ask, also on a server that is otherwise open;
+  `removed: false` means it was not there.
+- Sending the same document again stores it again.
+- An older server answers 501. The phone keeps the request for later, still
+  sends everything else, and says "1 deleted here but still there". An older
+  app never asks.
 
 ## Pairing
 
@@ -81,16 +110,17 @@ POST {base}/v1/pair          {"code": ..., "device": ...}
 
 The app takes `workout://pair?url=<server>&code=<code>` (the page's button) or
 the `https://…/pair/<code>` link itself (scanned or pasted under Progress,
-Export). It accepts HTTPS only, except for a server on the device itself. The
+Computer and coach). It accepts HTTPS only, except for a server on the device itself. The
 token and the server's address are kept in the Keychain; the token is sent to
 that address and no other, and wins over a typed one. Pairing sets the publish
-address and syncs at once.
+address and syncs at once. A pairing outlives a deleted app: installed again,
+the app takes the address from it and goes on.
 
 A code lasts ten minutes. The server stores only hashes of codes and tokens, in
 `--state-dir` (`~/.config/workout-progress`), which may not be inside the data
 folder. Neither is logged. `pair.py --list` shows the paired phones and
-`pair.py --remove <id>` stops one at its next request: the app then says "Pair
-this phone again" and keeps everything on the phone. **Disconnect** (Progress, Export)
+`pair.py --remove <id>` stops one at its next request: the app then says "Connect
+this phone again" and keeps everything on the phone. **Disconnect** (Progress, Computer and coach)
 stops it from the phone's side: the address, the token and the Apple Health
 switch are cleared, and what is on the phone stays.
 
@@ -158,7 +188,7 @@ rate, heart rate variability, steps, exercise minutes, active energy, VO2 max
 and body weight. Daily totals and averages only, never single readings. For
 the owner's health bot; the planner does not use it.
 
-Off until "Send Apple Health to this laptop" is turned on (Progress, Export).
+Off until "Send Apple Health to my computer" is turned on (Progress, Computer and coach).
 The switch needs a laptop address, and turning it on asks iOS for read access
 and sends the whole history, newest month first.
 
@@ -197,7 +227,7 @@ How to read it:
 - `days` is empty when everything in a sent month was later deleted.
 
 When it runs: on opening the app or returning to it, after a session's own
-documents were sent, and after "Publish now". "Resend all" sends every month
+documents were sent, and after "Send now". "Send everything again" sends every month
 again. It runs off the main thread, and a failure on either side does not
 touch the other. iOS's access sheet never appears during a workout.
 

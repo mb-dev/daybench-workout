@@ -73,8 +73,8 @@ final class ProgressSetHistoryGroupingTests: XCTestCase {
     }
 
     func testRoundTagsMirrorStoredRoundNumbers() {
-        XCTAssertEqual(RoundDisplay.setHistoryTag(roundNumber: 1), "R1")
-        XCTAssertEqual(RoundDisplay.setHistoryTag(roundNumber: 4), "R4")
+        XCTAssertEqual(RoundDisplay.setHistoryTag(roundNumber: 1), "Round 1")
+        XCTAssertEqual(RoundDisplay.setHistoryTag(roundNumber: 4), "Round 4")
     }
 
     func testSetsWithNoRoundOrSessionAreReturnedOrphanedNotDropped() {

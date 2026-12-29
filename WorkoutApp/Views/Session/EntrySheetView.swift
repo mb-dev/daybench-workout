@@ -5,6 +5,9 @@ import WorkoutFlow
 struct EntrySheetView: View {
     @Bindable var engine: SessionEngine
     let item: PlannedItem
+    /// The number that was tapped; without one the pad starts where the
+    /// next number is expected.
+    var openingFieldID: String?
     @Environment(\.dismiss) private var dismiss
 
     @State private var selectedFieldID: String = "effort"
@@ -25,7 +28,7 @@ struct EntrySheetView: View {
             fields: model.fields,
             notePrompt: model.notePrompt,
             presets: model.presets,
-            unloadedHint: model.unloadedHint,
+            hints: [model.firstWeightHint, model.unloadedHint].compactMap(\.self),
             validationMessage: model.validationMessage,
             selectedFieldID: $selectedFieldID,
             draft: $draft,
@@ -39,7 +42,12 @@ struct EntrySheetView: View {
         )
         .onAppear {
             noteText = editorModel.noteText
-            selectedFieldID = editorModel.selectedFieldID
+            let opening = openingFieldID.flatMap { id in
+                editorModel.valueFields.first { $0.id == id }?.id
+                    // "Bodyweight" stands for either weight field.
+                    ?? (id.hasPrefix("load:") ? editorModel.valueFields.first { $0.id.hasPrefix("load:") }?.id : nil)
+            }
+            selectedFieldID = opening ?? editorModel.selectedFieldID
             if let optionID = editorModel.progressionOptionID {
                 engine.setProgressionOption(optionID, for: item)
             }

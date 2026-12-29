@@ -49,7 +49,7 @@ struct ThisWeekCard: View {
                         navigate(.upcomingWorkoutDay(date: item.date))
                     }
                 } label: {
-                    dayRow(item: item, isToday: Calendar.mondayFirst.isDateInToday(item.date), isComplete: isComplete, dayOff: dayOff)
+                    dayRow(item: item, isToday: Calendar.mondayFirst.isDate(item.date, inSameDayAs: referenceDate), isComplete: isComplete, dayOff: dayOff)
                 }
                 .buttonStyle(.plain)
             }
@@ -57,22 +57,22 @@ struct ThisWeekCard: View {
     }
 
     private func dayRow(item: (date: Date, plan: SessionPlan), isToday: Bool, isComplete: Bool, dayOff: String?) -> some View {
-        HStack(spacing: 10) {
+        AdaptiveRow(spacing: 10, stackedSpacing: 2) {
             Text(shortLabel(for: item.date))
                 .sessionMono(11)
                 .foregroundStyle(Theme.faint)
-                .frame(width: 34, alignment: .leading)
+                .frame(minWidth: 34, alignment: .leading)
             VStack(alignment: .leading, spacing: 1) {
-                Text(dayOff == nil ? item.plan.name : "No workout")
+                Text(dayOff == nil ? item.plan.dayName : "No workout")
                     .sessionFont(13, weight: .semibold)
                     .foregroundStyle(dayOff == nil ? Theme.ink : Theme.dim)
                     .lineLimit(1)
                 Text(dayOff ?? subtitle(for: item.plan))
-                    .sessionFont(10)
+                    .sessionFont(12)
                     .foregroundStyle(Theme.faint)
                     .lineLimit(1)
             }
-            Spacer()
+            .frame(maxWidth: .infinity, alignment: .leading)
             if dayOff == nil, overrideStore.occurrence(for: item.date) != nil {
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 10))
@@ -80,8 +80,9 @@ struct ThisWeekCard: View {
             }
             if isComplete {
                 Image(systemName: "checkmark")
-                    .font(.system(size: 11, weight: .bold))
+                    .sessionFont(13, weight: .bold)
                     .foregroundStyle(Theme.beat)
+                    .accessibilityLabel("Done")
             }
         }
         .padding(.vertical, 6)

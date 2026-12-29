@@ -130,33 +130,33 @@ final class BodybuildingContentTests: XCTestCase {
         XCTAssertEqual(waveOne.stationLineup.compactMap(\.exerciseID), [
             "bb-hammer-curl", "bb-machine-chest-press", "bb-single-arm-kneeling-pulldown",
         ])
-        XCTAssertEqual(waveOne.stationLineup.first.map { waveOne.guidanceText(for: $0) }, "4×14–18 · wave 1/6")
+        XCTAssertEqual(waveOne.stationLineup.first.map { waveOne.guidanceText(for: $0) }, "4 sets of 14–18")
 
         let waveTwo = try tuesday(weekOffset: 1)
         XCTAssertEqual(waveTwo.wave, 2)
         XCTAssertEqual(waveTwo.stationLineup.compactMap(\.exerciseID), waveOne.stationLineup.compactMap(\.exerciseID))
-        XCTAssertEqual(waveTwo.stationLineup.first.map { waveTwo.guidanceText(for: $0) }, "4×11–16 · wave 2/6")
+        XCTAssertEqual(waveTwo.stationLineup.first.map { waveTwo.guidanceText(for: $0) }, "4 sets of 11–16")
 
         let waveThree = try tuesday(weekOffset: 2)
         XCTAssertEqual(waveThree.wave, 3)
         XCTAssertEqual(waveThree.stationLineup.compactMap(\.exerciseID), [
             "bb-ez-bar-curl", "cable-chest-press", "straight-arm-pulldown",
         ], "the rotation moves every second wave")
-        XCTAssertEqual(waveThree.stationLineup.first.map { waveThree.guidanceText(for: $0) }, "4×9–13 · wave 3/6")
+        XCTAssertEqual(waveThree.stationLineup.first.map { waveThree.guidanceText(for: $0) }, "4 sets of 9–13")
 
         let waveFour = try tuesday(weekOffset: 3)
         XCTAssertEqual(waveFour.wave, 4)
         XCTAssertEqual(waveFour.stationLineup.compactMap(\.exerciseID), [
             "bb-ez-bar-curl", "cable-chest-press", "straight-arm-pulldown",
         ])
-        XCTAssertEqual(waveFour.stationLineup.first.map { waveFour.guidanceText(for: $0) }, "4×14–18 · wave 4/6")
+        XCTAssertEqual(waveFour.stationLineup.first.map { waveFour.guidanceText(for: $0) }, "4 sets of 14–18")
 
         let deload = try tuesday(weekOffset: 5)
         XCTAssertEqual(deload.wave, 6)
         XCTAssertEqual(deload.items.filter { $0.role == .work && $0.round > 0 }.count, 6)
         XCTAssertEqual(
             deload.stationLineup.first.map { deload.guidanceText(for: $0) },
-            "2×11–16 · wave 6/6 · Easy week: stop well short of failure."
+            "2 sets of 11–16 · Easy week: stop well short of failure."
         )
 
         let nextCycle = try tuesday(weekOffset: 6)

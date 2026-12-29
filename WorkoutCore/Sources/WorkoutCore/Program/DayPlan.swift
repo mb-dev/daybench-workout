@@ -137,6 +137,19 @@ public struct DayPlan: Identifiable, Sendable, Equatable {
         Self.exerciseIDs(in: items)
     }
 
+    /// Whether what this day holds depends on where the cycle is: its
+    /// exercises rotate by wave, a wave has its own rep range, or an easier
+    /// week or a test week swaps something.
+    var changesWithTheCycle: Bool {
+        slots.contains { slot in
+            let rotation = slot.rotation
+            return (rotation.variants.count > 1 && !rotation.heldUntilPlanned && !rotation.rotatesPerScheduledOccurrence)
+                || !rotation.schemeByWave.isEmpty
+                || !slot.deloadVariantByExerciseID.isEmpty
+                || (roundStyle == .stations && rotation.role.hasPrefix("A1"))
+        } || (purpose == Self.primaryPurpose && category == .mobility && !items.isEmpty)
+    }
+
     /// Compatibility metadata for program/configuration surfaces. New
     /// content expresses this inside a `rounds.betweenRounds` list.
     public var restBetweenRoundsSeconds: Int?

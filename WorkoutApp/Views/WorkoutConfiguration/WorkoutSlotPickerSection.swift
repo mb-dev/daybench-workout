@@ -1,7 +1,7 @@
 import SwiftUI
 import WorkoutCore
 
-/// The giant-set option picker under the gym the day runs at — the same
+/// The exercise picker under the gym the day runs at — the same
 /// rows whether the assembled day starts a session right now
 /// (`WorkoutConfigureView`) or is saved for an upcoming date. Choosing
 /// another gym moves the rows to what that gym can do.
@@ -18,7 +18,7 @@ struct WorkoutSlotPickerSection: View {
         }
         if !configuredPlan.stationLineup.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Giant Set", subtitle: "Select the option you actually use")
+                CardHeader(title: "Exercises", subtitle: "Choose an exercise")
                 ForEach(Array(configuredPlan.stationLineup.enumerated()), id: \.element.id) { index, item in
                     WorkoutSlotOptionsCard(
                         configuredPlan: $configuredPlan,
@@ -52,12 +52,9 @@ struct WorkoutSlotPickerSection: View {
             } icon: {
                 Image(systemName: "mappin.and.ellipse")
             }
-            .sessionFont(13, weight: .semibold)
-            .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.bordered)
-        .controlSize(.regular)
-        .tint(Theme.ink)
+        .menuStyle(.button)
+        .buttonStyle(.app(.second))
         .accessibilityIdentifier("configure-gym")
     }
 }

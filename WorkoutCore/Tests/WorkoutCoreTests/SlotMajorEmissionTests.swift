@@ -66,7 +66,7 @@ final class SlotMajorEmissionTests: XCTestCase {
     func testGuidanceTextReadsSetsByExercise() {
         let plan = plan()
         let firstBench = plan.items.first { $0.role == .work }!
-        XCTAssertTrue(plan.guidanceText(for: firstBench)?.contains("4×8–12") == true,
+        XCTAssertTrue(plan.guidanceText(for: firstBench)?.contains("4 sets of 8–12") == true,
                       "guidance counts the slot's sets: \(plan.guidanceText(for: firstBench) ?? "nil")")
     }
 

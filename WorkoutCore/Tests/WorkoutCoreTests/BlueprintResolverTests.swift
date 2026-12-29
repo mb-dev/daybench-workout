@@ -77,10 +77,10 @@ final class SlotRotationTests: XCTestCase {
 
     func testRepGuidanceTextFormatting() {
         let scheme = RepScheme(rounds: 4, reps: 4...6)
-        XCTAssertEqual(scheme.repGuidanceText(wave: 2), "4×4–6 · wave 2/4")
+        XCTAssertEqual(scheme.repGuidanceText(), "4 sets of 4–6")
 
         let fixedReps = RepScheme(rounds: 4, reps: 5...5, note: "bodyweight test this week")
-        XCTAssertEqual(fixedReps.repGuidanceText(wave: 4), "4×5 · wave 4/4 · bodyweight test this week")
+        XCTAssertEqual(fixedReps.repGuidanceText(), "4 sets of 5 · bodyweight test this week")
     }
 }
 
@@ -126,7 +126,7 @@ final class DayPlanResolverStrengthTests: XCTestCase {
         let plan = day.plan(at: position(absoluteWave: 0, wave: 1), lookup: lookup)
 
         XCTAssertEqual(plan.stationLineup.first?.exerciseID, "variant-a")
-        XCTAssertEqual(plan.stationLineup.first.map { plan.guidanceText(for: $0) }, "4×4–6 · wave 1/4")
+        XCTAssertEqual(plan.stationLineup.first.map { plan.guidanceText(for: $0) }, "4 sets of 4–6")
         XCTAssertEqual(plan.stationLineup.first?.swapPool.count, 3, "other options are preserved for manual override")
         XCTAssertTrue(plan.name.contains("Wave 1"))
     }
@@ -144,7 +144,7 @@ final class DayPlanResolverStrengthTests: XCTestCase {
         let plan = day.plan(at: position(absoluteWave: 1, wave: 2), lookup: lookup)
 
         XCTAssertEqual(plan.stationLineup.first?.exerciseID, "variant-b")
-        XCTAssertEqual(plan.stationLineup.first.map { plan.guidanceText(for: $0) }, "4×4–6 · wave 2/4")
+        XCTAssertEqual(plan.stationLineup.first.map { plan.guidanceText(for: $0) }, "4 sets of 4–6")
         XCTAssertTrue(plan.name.contains("Wave 2"))
     }
 

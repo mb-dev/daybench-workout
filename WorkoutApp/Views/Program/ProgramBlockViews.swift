@@ -8,13 +8,13 @@ struct StrengthProgressionCard: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
                 CardHeader(
-                    title: "Strength Progression",
-                    subtitle: "\(program.strengthProgramName) · \(program.strengthProgression.name)"
+                    title: "How you get stronger",
+                    subtitle: program.strengthProgression.name
                 )
 
                 Text(program.strengthProgression.summary)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(alignment: .leading, spacing: 8) {
@@ -37,16 +37,16 @@ struct ProgramStartDateCard: View {
 
     var body: some View {
         Card(.tile) {
-            HStack(alignment: .center, spacing: 12) {
+            AdaptiveRow(spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Program Start Date")
+                    Text("Start date")
                         .font(.subheadline)
                         .fontWeight(.semibold)
-                    Text("Drives which wave/week every weekday resolves to")
+                    Text("The day week 1 begins")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
-                Spacer()
+                Spacer(minLength: 0)
                 DatePicker(
                     "Start",
                     selection: Binding(
@@ -58,6 +58,7 @@ struct ProgramStartDateCard: View {
                     displayedComponents: .date
                 )
                 .labelsHidden()
+                .tint(Theme.ink)
                 .accessibilityLabel("Program start date")
                 .accessibilityValue(Self.accessibilityDateFormatter.string(from: programStore.startDate(for: ProgramLibrary.activePlanID(store: programStore))))
             }
@@ -92,7 +93,7 @@ private struct NumberedRuleRow: View {
                 .clipShape(Circle())
             Text(text)
                 .font(.caption)
-                .foregroundStyle(.primary)
+                .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

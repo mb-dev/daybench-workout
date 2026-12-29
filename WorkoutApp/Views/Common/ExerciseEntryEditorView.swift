@@ -9,7 +9,9 @@ struct ExerciseEntryEditorView: View {
     var notePrompt: String = "Note (optional)"
     var showsNoteField = true
     var presets: [TargetEntryReference] = []
-    var unloadedHint: String?
+    /// Lines under the fields: what a first weight could be, or how to log
+    /// without one.
+    var hints: [String] = []
     var validationMessage: String?
     @Binding var selectedFieldID: String
     @Binding var draft: String
@@ -39,15 +41,15 @@ struct ExerciseEntryEditorView: View {
                     if !valueFields.isEmpty {
                         valueRows
                     }
-                    if let unloadedHint {
-                        Text(unloadedHint)
-                            .sessionFont(10)
-                            .foregroundStyle(Theme.faint)
+                    ForEach(hints, id: \.self) { hint in
+                        Text(hint)
+                            .sessionFont(14)
+                            .foregroundStyle(Theme.dim)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     if let validationMessage {
                         Text(validationMessage)
-                            .sessionFont(10)
+                            .sessionFont(13)
                             .foregroundStyle(Theme.matched)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
@@ -79,18 +81,8 @@ struct ExerciseEntryEditorView: View {
     }
 
     private var doneButton: some View {
-        Button(action: onConfirm) {
-            Text("Done")
-                .sessionFont(16, weight: .bold)
-                .foregroundStyle(Theme.bg)
-                .frame(maxWidth: .infinity)
-                .frame(height: 50)
-                .background(Theme.ink)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-        }
-        .buttonStyle(AppPressButtonStyle())
+        CTAButton(title: "Save", action: onConfirm)
         .disabled(!isConfirmEnabled)
-        .opacity(isConfirmEnabled ? 1 : 0.35)
         .accessibilityIdentifier("keypad-log")
     }
 
@@ -103,9 +95,9 @@ struct ExerciseEntryEditorView: View {
                 } label: {
                     HStack(spacing: 10) {
                         Text(preset.label.uppercased())
-                            .sessionFont(9, weight: .bold)
+                            .sessionFont(11, weight: .bold)
                             .tracking(0.8)
-                            .foregroundStyle(Theme.matched)
+                            .foregroundStyle(Theme.dim)
                             .frame(width: 110, alignment: .leading)
                         Text(preset.detail)
                             .sessionMono(12, weight: .semibold)
@@ -117,6 +109,7 @@ struct ExerciseEntryEditorView: View {
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 9)
+                    .frame(minHeight: 44)
                     .background(Theme.card, in: RoundedRectangle(cornerRadius: 10))
                 }
                 .buttonStyle(.plain)
@@ -125,19 +118,37 @@ struct ExerciseEntryEditorView: View {
     }
 
     private var header: some View {
+        HStack(alignment: .top, spacing: 0) {
+            Color.clear.frame(width: 44, height: 1)
+            titles.frame(maxWidth: .infinity)
+            Button(action: onDismiss) {
+                Image(systemName: "xmark")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Close")
+        }
+        .padding(.horizontal, 8)
+    }
+
+    private var titles: some View {
         VStack(spacing: 2) {
             Text(title)
                 .sessionFont(16, weight: .heavy)
                 .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
             ForEach(subtitles.filter { !$0.isEmpty }, id: \.self) { subtitle in
                 Text(subtitle)
-                    .sessionFont(11)
+                    .sessionFont(13)
                     .foregroundStyle(Theme.dim)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(.horizontal)
+        .padding(.top, 8)
     }
 
     private var valueRows: some View {
@@ -168,7 +179,7 @@ struct ExerciseEntryEditorView: View {
                     HStack(spacing: 10) {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(field.label.uppercased())
-                                .sessionFont(9, weight: .semibold)
+                                .sessionFont(11, weight: .semibold)
                                 .tracking(0.8)
                                 .foregroundStyle(Theme.faint)
                             Text(field.valueText)
@@ -179,7 +190,7 @@ struct ExerciseEntryEditorView: View {
                         Spacer()
                         Image(systemName: "chevron.up.chevron.down")
                             .font(.caption)
-                            .foregroundStyle(Theme.matched)
+                            .foregroundStyle(Theme.ink)
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 10)
@@ -198,20 +209,22 @@ struct ExerciseEntryEditorView: View {
         } label: {
             VStack(spacing: 3) {
                 Text(field.label.uppercased())
-                    .sessionFont(9, weight: .semibold)
+                    .sessionFont(11, weight: .semibold)
                     .tracking(0.8)
                     .foregroundStyle(Theme.faint)
                 Text(isSelected && !draft.isEmpty ? draft : field.valueText)
                     .sessionMono(20, weight: .bold)
-                    .foregroundStyle(isSelected ? Theme.matched : Theme.ink)
+                    .foregroundStyle(Theme.ink)
                     .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 10)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 10))
             .overlay(
                 RoundedRectangle(cornerRadius: 10)
-                    .stroke(isSelected ? Theme.matched : .clear, lineWidth: 1)
+                    .stroke(isSelected ? Theme.ink : .clear, lineWidth: 1.5)
             )
         }
         .buttonStyle(.plain)
@@ -227,10 +240,6 @@ struct ExerciseEntryEditorView: View {
     }
 
     private func applyKey(_ key: String) {
-        if key == "hide" {
-            onDismiss()
-            return
-        }
         var input = EntryKeypadInput(selectedFieldID: selectedFieldID, draft: draft)
         let outcome = input.apply(key: key, valueFields: valueFields)
         selectedFieldID = input.selectedFieldID

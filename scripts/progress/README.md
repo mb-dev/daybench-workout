@@ -101,7 +101,7 @@ python3 scripts/progress/pair.py --url https://workout.<tailnet>.ts.net
 
 `--url` is remembered, so later `pair.py` alone prints a new link. Open the
 link on the phone and tap "Open Daybench"; or open it on the computer and point
-the iPhone camera (or Progress, Export, "Scan pairing code") at the QR code. A
+the iPhone camera (or Progress, Computer and coach, "Scan the code") at the QR code. A
 link works once, for ten minutes. `pair.py --list` and `pair.py --remove <id>`
 manage phones. Give `pair.py` the server's `--state-dir` if it has its own.
 
@@ -129,23 +129,24 @@ for its path, `--model` to choose one). What each is sent and may do:
    `launchctl bootout …` then `bootstrap …`). The phone's existing publishing
    keeps working.
 2. Install the app build that has pairing.
-3. Run `pair.py --url …` and open the link on the phone. Progress, Export then
-   says "Paired with …" and Home shows the coach button.
+3. Run `pair.py --url …` and open the link on the phone. Progress, Computer
+   and coach then says "Connected to …" and Home shows the coach button.
 4. Once every phone that publishes is paired, add `--require-pairing` and
    restart.
 
 ## On the phone
 
-Progress tab, Export screen, "Publish to laptop" (pairing fills these in):
+Progress tab, Computer and coach, "Enter by hand" (pairing fills these in):
 
 - URL: `https://workout.<tailnet>.ts.net` with the service above, or
   `http://<tailscale-ip>:<port>` without it. A dotted name over plain HTTP
   is blocked by iOS transport security; dotted names need HTTPS.
 - Token: the contents of the token file, if the receiver was started with
   one.
-- "Publish now" sends everything not yet acknowledged. Sessions also publish
-  by themselves when they end. "Resend all" forgets what the server has and
-  sends everything again (use it if you wipe the data folder).
+- "Send now" asks the server what it has and sends the rest. Sessions also
+  publish by themselves when they end. A data folder that was wiped gets
+  everything again the same way; "Send everything again" does it whatever the
+  server has.
 
 ## The athlete
 
@@ -206,10 +207,10 @@ The phone can also send daily Apple Health summaries, one file per month, to
 - If the health folder is inside the data folder or a git repository, the
   server says so in its log and answers health uploads with 503. Workouts are
   published as usual.
-- After deleting these files, tap "Resend all" on the phone.
+- After deleting these files, tap "Send everything again" on the phone.
 
-On the phone: Progress, Export, set the address, then turn on "Send Apple
-Health to this laptop". Choose the topics to allow, and on the next page "All
+On the phone: Progress, Computer and coach, set the address, then turn on "Send Apple
+Health to my computer". Choose the topics to allow, and on the next page "All
 Recorded Data and Future Data"; "Past 30 Days" sends no older history.
 
 ## What lands where
@@ -218,6 +219,7 @@ Recorded Data and Future Data"; "Past 30 Days" sends no older history.
 {data-dir}/sessions/{id}.json    one closed session each: plan, sets, targets
 {data-dir}/cardio/{id}.json      standalone cardio logs
 {data-dir}/bodyweight/{id}.json  body-weight entries
+{data-dir}/removed/              what the person deleted on the phone, kept aside; not training
 {data-dir}/index.json            every stored document: kind, id, sha256, date, dayID, programID
 {data-dir}/SUMMARY.md            sessions by date, newest first
 {data-dir}/definitions/programs/  program files offered to the phone (offer-definitions.py)
@@ -241,4 +243,5 @@ Recorded Data and Future Data"; "Past 30 Days" sends no older history.
 3. Treat only these files as evidence of what happened. Dates are UTC
    (`...Z`); convert to the owner's zone before deciding which calendar day
    or week a session belongs to.
-4. Never write into this folder. A document is replaced only by the phone.
+4. Never write into this folder. A document is replaced or
+   removed only by the phone. Leave `removed/` out: the person took those back.

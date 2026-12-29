@@ -38,6 +38,12 @@ public struct PeriodizationStructure: Codable, Equatable, Sendable {
         deloadWeeks: [6, 12], testWeeks: [12]
     )
 
+    /// The shape of a program that has no cycle of its own: the same week
+    /// again and again, with no easier weeks and no test weeks.
+    public static let steady = PeriodizationStructure(
+        weeksPerWave: classic.weeksPerWave, wavesPerCycle: classic.wavesPerCycle
+    )
+
     public var weeksPerCycle: Int { weeksPerWave * wavesPerCycle + pivotWeeks }
 }
 
@@ -61,6 +67,8 @@ public struct ProgramClock: Sendable {
         public var weekInWave: Int
         /// 1...12 within the current macrocycle.
         public var weekInCycle: Int
+        /// 1-based count of calendar weeks since the program began.
+        public var programWeek: Int
         /// 0-based, monotonically increasing across macrocycles — the
         /// stable counter `SlotRotation` advances on, so a rotation never
         /// resets or repeats a variant early just because a new
@@ -84,8 +92,10 @@ public struct ProgramClock: Sendable {
             absoluteWave: Int,
             isTestWeek: Bool,
             isMobilityDeloadWeek: Bool,
-            wavesPerCycle: Int = PeriodizationStructure.classic.wavesPerCycle
+            wavesPerCycle: Int = PeriodizationStructure.classic.wavesPerCycle,
+            programWeek: Int? = nil
         ) {
+            self.programWeek = programWeek ?? weekInCycle
             self.macrocycle = macrocycle
             self.wave = wave
             self.weekInWave = weekInWave
@@ -125,7 +135,8 @@ public struct ProgramClock: Sendable {
             absoluteWave: absoluteWave,
             isTestWeek: structure.testWeeks.contains(weekInCycle),
             isMobilityDeloadWeek: structure.deloadWeeks.contains(weekInCycle),
-            wavesPerCycle: structure.wavesPerCycle
+            wavesPerCycle: structure.wavesPerCycle,
+            programWeek: zeroBasedWeek + 1
         )
     }
 }

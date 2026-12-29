@@ -111,7 +111,7 @@ final class StationSheetPrefillScenarioTests: XCTestCase {
         XCTAssertEqual(topSetTarget.loadValue, 65, "60×13 should advance the top set to 65, not 62.5")
         XCTAssertEqual(
             row.pills.first { $0.id == primary.id }?.value,
-            target.loadValue.map { "\(Format.compact($0)) lbs" }
+            target.loadValue.map { "\(Format.compact($0)) lb" }
         )
         XCTAssertEqual(
             row.pills.first { $0.id == "effort" }?.value,
@@ -363,7 +363,7 @@ final class StationSheetPrefillScenarioTests: XCTestCase {
         let targets = dipItems.map { driver.engine.target(for: $0) }
         XCTAssertEqual(targets.map(\.loadValue), [100, 100, 100, 100])
         XCTAssertEqual(targets.map(\.effortValue), [8, 8, 8, 8], "weakest set (7) + one step; load holds because the gate was not earned")
-        XCTAssertEqual(driver.engine.targetText(for: dipItems[3]), "assist 100 lbs × 8 reps")
+        XCTAssertEqual(driver.engine.targetText(for: dipItems[3]), "assist 100 lb × 8 reps")
 
         driver.engine.confirmTarget(for: dipItems[3])
         XCTAssertEqual(

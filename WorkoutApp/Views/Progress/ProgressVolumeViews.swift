@@ -45,14 +45,14 @@ struct PatternVolumeBalanceChart: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
                 CardHeader(
-                    title: "Pattern Volume",
-                    subtitle: "Weekly hard sets and external tonnage by movement pattern"
+                    title: "Volume",
+                    subtitle: "Sets and weight moved, each week"
                 )
 
                 if points.isEmpty {
-                    Text("Log work, assisted, or failure sets to see weekly balance.")
+                    Text("Log a few sets to see how your week is spread.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 120, alignment: .center)
                 } else {
                     Chart(points) { point in
@@ -80,7 +80,7 @@ struct PatternVolumeBalanceChart: View {
                                     .monospacedDigit()
                                 Text(unit.format(point.tonnageKg, decimals: 0))
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Theme.dim)
                                     .monospacedDigit()
                             }
                         }
@@ -125,14 +125,14 @@ struct LoadedDurationChart: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 8) {
                 CardHeader(
-                    title: "Loaded Carries / Holds",
-                    subtitle: "Best load x duration per week — \(unit.label)-sec"
+                    title: "Carries and holds",
+                    subtitle: "The best of each week: weight × seconds"
                 )
 
                 if points.isEmpty {
-                    Text("Log loaded carries or holds to see load-duration progress.")
+                    Text("Log a carry or a hold with weight to see it here.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 120, alignment: .center)
                 } else {
                     Chart(points) { point in

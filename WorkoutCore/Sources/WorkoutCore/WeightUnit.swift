@@ -19,8 +19,14 @@ public enum WeightUnit: String, Codable, CaseIterable, Sendable {
     public var label: String {
         switch self {
         case .kg:  "kg"
-        case .lbs: "lbs"
+        case .lbs: "lb"
         }
+    }
+
+    /// The unit beside a weight of `exercise`: "lb each" where the number is
+    /// one of the two dumbbells held.
+    public func label(for exercise: Exercise?) -> String {
+        exercise?.logsOneOfTwoDumbbells == true ? "\(label) each" : label
     }
 
     /// Convert a stored kg value to display value in this unit.

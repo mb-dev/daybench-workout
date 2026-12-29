@@ -71,7 +71,7 @@ final class WatchSessionCardTests: XCTestCase {
             XCTAssertEqual(a.scheme, expected.scheme)
         }
         XCTAssertEqual(Array(after.lines.dropFirst()), Array(before.lines.dropFirst()))
-        XCTAssertEqual(after.lines.first?.target, "100 lbs × 8")
+        XCTAssertEqual(after.lines.first?.target, "100 lb × 8")
     }
 
     func testTypedLoadAndRepsShowInTarget() throws {
@@ -167,8 +167,8 @@ final class WatchSessionCardTests: XCTestCase {
         let card = WatchSessionCard(
             sessionID: "s1", heading: "Round 2 of 3",
             countdownEndsAt: Date(timeIntervalSinceReferenceDate: 1_000),
-            lines: [.init(id: "a", name: "Bench", variation: "Neutral", target: "125 lbs × 8",
-                          scheme: "3 × 8–10 reps", plates: "35 + 5 per side", last: "Last: 125 lbs × 8", isDone: true)]
+            lines: [.init(id: "a", name: "Bench", variation: "Neutral", target: "125 lb × 8",
+                          scheme: "3 × 8–10 reps", plates: "35 + 5 per side", last: "Last: 125 lb × 8", isDone: true)]
         )
         let cardData = try XCTUnwrap(WatchSessionCardCodec.encode(card))
         XCTAssertEqual(WatchSessionCardCodec.decode(cardData), card)

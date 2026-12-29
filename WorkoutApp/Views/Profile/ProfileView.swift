@@ -10,7 +10,6 @@ import WorkoutFlow
 struct ProfileView: View {
     @Query(sort: \BodyWeightEntry.date, order: .reverse) private var bodyWeightEntries: [BodyWeightEntry]
     @Environment(\.modelContext) private var modelContext
-    @State private var athleteProfile = AthleteProfileStore.shared
     @State private var healthCardioSyncEnabled = HealthKitCardioImporter.isSyncEnabled
     let programStore: ProgramProgressStore
     let position: ProgramClock.Position
@@ -25,7 +24,7 @@ struct ProfileView: View {
     var body: some View {
         VStack(spacing: 0) {
             TabHeader(
-                title: "Profile",
+                title: "Settings",
                 subtitle: "Training since \(startDate.formatted(.dateTime.month(.abbreviated).day()))"
             )
             ScrollView {
@@ -38,7 +37,7 @@ struct ProfileView: View {
                             )
                         }
                     } else {
-                        athleteCard
+                        healthCard
                     }
                     if let next = AthleteStore.shared.upcoming(on: .now),
                        let program = ContentRegistry.shared.snapshot.program(id: next.program) {
@@ -57,7 +56,7 @@ struct ProfileView: View {
                     }
                     ProfileLinksCard(programStore: programStore, position: position)
                     Text("For general fitness, not medical advice. Check with a doctor before you start, and stop if something hurts.")
-                        .sessionFont(11)
+                        .sessionFont(13)
                         .foregroundStyle(Theme.dim)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, 4)
@@ -73,28 +72,19 @@ struct ProfileView: View {
         .toolbarBackground(.visible, for: .navigationBar)
     }
 
-    private var athleteCard: some View {
+    private var healthCard: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Athlete", subtitle: "This install's profile")
-                if let login = athleteProfile.githubLogin {
-                    HStack(spacing: 10) {
-                        Image(systemName: "person.crop.circle")
-                            .foregroundStyle(.orange)
-                        Text("GitHub · \(login)")
-                            .sessionFont(13, weight: .semibold)
-                            .foregroundStyle(Theme.ink)
-                    }
-                }
-                Toggle("Import runs and stairs from Apple Health", isOn: $healthCardioSyncEnabled)
-                    .font(.caption)
+                CardHeader(title: "Apple Health")
+                Toggle("Import runs and stairs", isOn: $healthCardioSyncEnabled)
+                    .font(.subheadline)
+                    .tint(Theme.beat)
                     .onChange(of: healthCardioSyncEnabled) { _, enabled in
                         HealthKitCardioImporter.isSyncEnabled = enabled
                         if enabled {
                             Task { await HealthKitCardioImporter.shared.sync(modelContext: modelContext) }
                         }
                     }
-                PrivacyPolicyLink()
             }
         }
     }

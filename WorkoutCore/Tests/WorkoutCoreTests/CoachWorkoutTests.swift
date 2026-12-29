@@ -267,8 +267,7 @@ final class CoachWorkoutTests: XCTestCase {
             let first = items(plan, "pv-c-press")[0]
             let text = try XCTUnwrap(plan.guidanceText(for: first))
             XCTAssertFalse(text.contains("every set"), text)
-            XCTAssertTrue(text.contains("\(items(plan, "pv-c-press").count)×7–9"), text)
-            XCTAssertTrue(text.contains("wave \(plan.wave)/"), text)
+            XCTAssertTrue(text.contains("\(items(plan, "pv-c-press").count) sets of 7–9"), text)
         }
         for change in [CoachWorkout.Change(reps: "10-12"), CoachWorkout.Change(note: "Easy.")] {
             let plan = adjust(["pv-c-press": change]).apply(to: base)

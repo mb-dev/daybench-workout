@@ -33,6 +33,7 @@ public extension SessionEngine {
                 ) else { continue }
                 celebratedExerciseIDs.insert(exerciseID)
                 liveWin = win
+                liveWinItemID = item.id
                 liveWinSequence &+= 1
                 return
             }

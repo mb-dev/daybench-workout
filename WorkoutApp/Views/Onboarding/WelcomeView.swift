@@ -38,13 +38,13 @@ struct WelcomeView: View {
                     choice(
                         "Start a ready-made program",
                         note: "Push, pull, legs, three days a week. No account or computer needed.",
-                        isProminent: true,
+                        rank: .main,
                         identifier: "welcome-start",
                         action: startReadyMade
                     )
                     choice(
                         "Connect my computer",
-                        note: "Train on a program of your own, kept on your computer.",
+                        note: "Train on a program of your own, kept on your computer. Needs a Mac and some setup.",
                         identifier: "welcome-connect"
                     ) { path = [.connect] }
                     choice(
@@ -57,7 +57,7 @@ struct WelcomeView: View {
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("For general fitness, not medical advice. Check with a doctor before you start.")
-                            .sessionFont(11)
+                            .sessionFont(13)
                             .foregroundStyle(Theme.dim)
                         PrivacyPolicyLink()
                     }
@@ -88,15 +88,15 @@ struct WelcomeView: View {
     private func choice(
         _ title: String,
         note: String,
-        isProminent: Bool = false,
+        rank: ButtonRank = .second,
         identifier: String,
         action: @escaping () -> Void
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            CTAButton(title: title, isProminent: isProminent, action: action)
+            CTAButton(title: title, rank: rank, action: action)
                 .accessibilityIdentifier(identifier)
             Text(note)
-                .sessionFont(12)
+                .sessionFont(13)
                 .foregroundStyle(Theme.dim)
                 .fixedSize(horizontal: false, vertical: true)
         }

@@ -13,6 +13,9 @@ struct SessionRailView: View {
     var onEntrySheetPresentationChanged: (Bool) -> Void = { _ in }
     @State private var entrySheetItemID: String?
     @State private var editingItemID: String?
+    @State private var openingFieldID: String?
+    @State private var removingItemID: String?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -34,6 +37,9 @@ struct SessionRailView: View {
             .onChange(of: engine.stepNumber) {
                 scrollToCurrent(proxy)
             }
+            .onChange(of: dynamicTypeSize) {
+                scrollToCurrent(proxy)
+            }
             .onAppear {
                 scrollToCurrent(proxy)
                 presentAwaitedResult()
@@ -49,12 +55,12 @@ struct SessionRailView: View {
             onEntrySheetPresentationChanged(false)
         }) { itemID in
             if let item = engine.item(withID: itemID) {
-                EntrySheetView(engine: engine, item: item)
+                EntrySheetView(engine: engine, item: item, openingFieldID: openingFieldID)
                     .presentationDetents([.large])
                     .preferredColorScheme(.dark)
             }
         }
-        .sheet(item: $editingItemID) { itemID in
+        .sheet(item: $editingItemID, onDismiss: removeRequestedSet) { itemID in
             if let item = engine.item(withID: itemID),
                let set = engine.loggedSets(for: item).first {
                 let sets = engine.loggedSets(for: item)
@@ -63,11 +69,19 @@ struct SessionRailView: View {
                     linkedSets: Array(sets.dropFirst()),
                     onSubmit: { correction in
                         engine.correctLoggedSets(sets, for: item, correction: correction)
-                    }
+                    },
+                    onRemove: { removingItemID = itemID }
                 )
                     .presentationDetents([.large])
             }
         }
+    }
+
+    /// After the sheet is gone: it still reads the set while it closes.
+    private func removeRequestedSet() {
+        guard let itemID = removingItemID else { return }
+        removingItemID = nil
+        withItem(itemID) { engine.removeLoggedSets(for: $0) }
     }
 
     private func scrollToCurrent(_ proxy: ScrollViewProxy) {
@@ -87,40 +101,35 @@ struct SessionRailView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(engine.plan?.dayName ?? engine.workoutName)
-                        .sessionFont(20, weight: .heavy)
-                        .foregroundStyle(Theme.ink)
-                    HStack(spacing: 6) {
-                        if engine.plan?.isCoachReplacement != true {
-                            Text("Wave \(engine.plan?.wave ?? 1)")
-                                .sessionFont(11, weight: .semibold)
-                                .foregroundStyle(Theme.dim)
-                        }
-                        if engine.isTestWeek {
-                            Chip(text: "TEST WEEK", color: Theme.matched)
-                        }
-                    }
+            AdaptiveRow(alignment: .firstTextBaseline) {
+                Text(engine.plan?.dayName ?? engine.workoutName)
+                    .sessionFont(20, weight: .heavy)
+                    .foregroundStyle(Theme.ink)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if let position = engine.workPosition?.text {
+                    Text(position)
+                        .sessionFont(14, weight: .semibold)
+                        .foregroundStyle(Theme.dim)
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                        .appMotion(.numeric, value: position)
+                        .accessibilityIdentifier("work-position")
                 }
-                Spacer()
-                Text("Step \(engine.stepNumber)/\(engine.totalSteps)")
-                    .sessionMono(12)
-                    .foregroundStyle(Theme.faint)
-                    .contentTransition(.numericText())
-                    .appMotion(.numeric, value: engine.stepNumber)
+            }
+            if engine.isTestWeek {
+                Chip(text: "Test week", color: Theme.dim)
             }
             if let plan = engine.plan {
                 CoachWorkoutInfo(plan: plan)
             }
             if let notes = engine.plan?.notes {
                 Text(notes)
-                    .sessionFont(11)
-                    .foregroundStyle(Theme.faint)
+                    .sessionFont(13)
+                    .foregroundStyle(Theme.dim)
             }
             if let dayNote = engine.plan?.coachNotes?.day {
                 Text("Coach: \(dayNote)")
-                    .sessionFont(11)
+                    .sessionFont(13)
                     .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -135,8 +144,7 @@ struct SessionRailView: View {
                 Button("End round early") {
                     engine.endRoundEarly()
                 }
-                .sessionFont(12, weight: .semibold)
-                .foregroundStyle(Theme.dim)
+                .buttonStyle(.app(.quiet))
                 .padding(.top, 8)
             }
         }
@@ -152,6 +160,8 @@ struct SessionRailView: View {
         case .exercise(let model):
             ExerciseRowView(
                 model: model,
+                win: engine.liveWinItemID == model.itemID ? engine.liveWin : nil,
+                onOpenField: { presentEntrySheet(itemID: model.itemID, fieldID: $0) },
                 onConfirm: { confirmExercise(model) },
                 onUnconfirm: { engine.unconfirm(itemID: model.itemID) },
                 onOpenSheet: { presentEntrySheet(itemID: model.itemID) },
@@ -183,7 +193,8 @@ struct SessionRailView: View {
             RestRowView(
                 model: model,
                 onToggle: { withItem(model.itemID) { engine.toggleTempo(for: $0) } },
-                onSkip: { engine.skipCurrentStep() }
+                onSkip: { engine.skipCurrentStep() },
+                onAdjust: { engine.adjustRest(by: $0) }
             )
         }
     }
@@ -206,7 +217,8 @@ struct SessionRailView: View {
         presentEntrySheet(itemID: itemID)
     }
 
-    private func presentEntrySheet(itemID: String) {
+    private func presentEntrySheet(itemID: String, fieldID: String? = nil) {
+        openingFieldID = fieldID
         onEntrySheetPresentationChanged(true)
         entrySheetItemID = itemID
     }

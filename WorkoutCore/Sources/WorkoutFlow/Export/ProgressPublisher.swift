@@ -10,8 +10,16 @@ public struct ProgressPublishResult: Equatable, Sendable {
     /// Documents the server refused outright (a 4xx other than auth or
     /// throttling); they will be retried next time but do not stop the batch.
     public var rejected = 0
+    /// Entries deleted on this phone that the computer still has: it runs an
+    /// older version, or this phone is not paired with it. Tried again later.
+    public var notRemoved = 0
     /// Why the batch stopped early; `nil` when it ran to the end.
     public var failure: String?
+    /// The computer did not answer at all.
+    public var isUnreachable = false
+    /// The computer had none of what it once acknowledged: it was emptied or
+    /// rebuilt, and got everything again.
+    public var startedOver = false
     /// True when publishing is not configured, so nothing was attempted.
     public var isOff = false
 
@@ -19,9 +27,13 @@ public struct ProgressPublishResult: Equatable, Sendable {
 
     /// One line for the UI.
     public var summary: String {
-        if isOff { return "Publishing is off." }
-        var parts = ["Sent \(sent)", "\(unchanged) already up to date"]
-        if rejected > 0 { parts.append("\(rejected) rejected") }
+        if isOff { return "Your computer is not connected." }
+        var parts = ["Sent \(sent)", "\(unchanged) already there"]
+        if rejected > 0 { parts.append("\(rejected) not taken") }
+        if notRemoved > 0 { parts.append("\(notRemoved) deleted here but still there") }
+        if let failure, sent + unchanged + rejected == 0 {
+            return failure.prefix(1).uppercased() + failure.dropFirst() + "."
+        }
         let line = parts.joined(separator: ", ")
         guard let failure else { return line + "." }
         return "\(line). Stopped: \(failure)"
@@ -52,13 +64,61 @@ public struct ProgressEndpoint: Equatable, Sendable {
         return request
     }
 
+    /// "could not reach mac.example.ts.net"
+    var unreachable: String { "could not reach \(URL(string: baseURL)?.host() ?? "your computer")" }
+
+    private static func documentPath(_ key: String) -> String {
+        let parts = key.split(separator: "/", maxSplits: 1).map {
+            $0.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(CharacterSet(charactersIn: "/")))
+                ?? String($0)
+        }
+        return "/v1/documents/" + parts.joined(separator: "/")
+    }
+
+    /// What the computer has now, "sessions/<id>" to its hash.
+    func storedDocuments(over transport: any ProgressTransport) async -> ProgressIndexOutcome {
+        guard let request = request(path: "/v1/index") else {
+            return .stopped("the address of your computer is not valid")
+        }
+        guard let response = try? await transport.send(request) else { return .unreachable }
+        switch response.statusCode {
+        case 401, 403:
+            return .stopped("connect this phone again (\(response.statusCode))")
+        case 500...:
+            return .stopped("your computer answered \(response.statusCode)")
+        default:
+            struct Entry: Decodable { var kind: String; var id: String; var sha256: String }
+            guard response.statusCode == 200,
+                  let entries = try? JSONDecoder().decode([Entry].self, from: response.body) else { return .unknown }
+            return .listed(Dictionary(entries.map { ("\($0.kind)/\($0.id)", $0.sha256) }) { first, _ in first })
+        }
+    }
+
+    /// Takes a document off the computer, which keeps the file aside.
+    func remove(_ key: String, over transport: any ProgressTransport) async -> ProgressRemovalOutcome {
+        guard let request = request(path: Self.documentPath(key), method: "DELETE") else { return .unsupported }
+        guard let response = try? await transport.send(request) else { return .unreachable }
+        switch response.statusCode {
+        case 200: return .removed
+        case 401, 403: return .stopped("connect this phone again (\(response.statusCode))")
+        case 404, 405, 501: return .unsupported
+        default: return .stopped("your computer answered \(response.statusCode)")
+        }
+    }
+
+    /// Stores one document on the laptop, `key` being "sessions/<id>".
+    func store(_ data: Data, sha256: String, key: String, over transport: any ProgressTransport) async
+        -> ProgressStoreOutcome {
+        await store(data, sha256: sha256, path: Self.documentPath(key), name: key, over: transport)
+    }
+
     /// Stores one document on the laptop. `name` identifies it in a
     /// failure message.
     func store(
         _ data: Data, sha256: String, path: String, name: String, over transport: any ProgressTransport
     ) async -> ProgressStoreOutcome {
         guard var request = request(path: path, method: "POST") else {
-            return .stopped("the URL is not a valid http(s) address")
+            return .stopped("the address of your computer is not valid")
         }
         request.httpBody = data
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -67,18 +127,18 @@ public struct ProgressEndpoint: Equatable, Sendable {
         do {
             response = try await transport.send(request)
         } catch {
-            return .stopped("could not reach the server (\(error.localizedDescription))")
+            return .unreachable
         }
         switch response.statusCode {
         case 200, 201:
             let reply = try? JSONSerialization.jsonObject(with: response.body) as? [String: Any]
-            return reply?["sha256"] as? String == sha256 ? .stored : .stopped("the server stored different bytes for \(name)")
+            return reply?["sha256"] as? String == sha256 ? .stored : .stopped("your computer stored different bytes for \(name)")
         case 401, 403:
-            return .stopped("pair this phone again, or check the token (\(response.statusCode))")
+            return .stopped("connect this phone again (\(response.statusCode))")
         case 400...499 where response.statusCode != 408 && response.statusCode != 429:
             return .rejected(response.statusCode)
         default:
-            return .stopped("the server answered \(response.statusCode)")
+            return .stopped("your computer answered \(response.statusCode)")
         }
     }
 }
@@ -89,7 +149,28 @@ enum ProgressStoreOutcome: Equatable {
     case stored
     /// It refused this document; others may still be accepted.
     case rejected(Int)
+    /// It did not answer.
+    case unreachable
     /// Nothing more can be sent now, and why.
+    case stopped(String)
+}
+
+/// How the computer answered "what do you have?".
+enum ProgressIndexOutcome: Equatable {
+    case listed([String: String])
+    /// It has no list; only what this phone remembers can tell.
+    case unknown
+    case unreachable
+    case stopped(String)
+}
+
+/// How the computer answered the removal of one document.
+enum ProgressRemovalOutcome: Equatable {
+    /// It no longer has it.
+    case removed
+    /// An older version that cannot remove anything.
+    case unsupported
+    case unreachable
     case stopped(String)
 }
 
@@ -99,9 +180,13 @@ enum ProgressStoreOutcome: Equatable {
 /// `ProgressPublishResult.failure` and the same documents are simply tried
 /// again on the next call.
 ///
-/// Idempotence lives here, not on the server: the publisher remembers the
-/// hash the server acknowledged per document and only re-sends a document
-/// whose bytes changed (a session can be edited after it closed).
+/// Every call first asks the computer what it has, and sends what is missing
+/// or different there: a computer that was emptied or rebuilt gets the whole
+/// log again, and one that does not answer is reported as such. A server
+/// without that list falls back to the hashes it acknowledged before.
+///
+/// Only an entry the person deleted on this phone is taken off the computer
+/// (`deleted`). What the phone merely does not have is left alone.
 @MainActor
 @Observable
 public final class ProgressPublisher {
@@ -129,6 +214,7 @@ public final class ProgressPublisher {
         static let token = "progressPublisher.token"
         static let acknowledgedServer = "progressPublisher.acknowledgedServer"
         static let acknowledgedHashes = "progressPublisher.acknowledgedHashes"
+        static let deleted = "progressPublisher.deleted"
     }
 
     public init(
@@ -147,15 +233,39 @@ public final class ProgressPublisher {
         set { defaults.set(newValue, forKey: Key.baseURL) }
     }
 
+    /// An empty address on a paired phone is an app that was installed again.
+    public func adoptAddress(of pairing: LaptopPairing) {
+        if baseURLString.isEmpty, let server = pairing.server { baseURLString = server }
+    }
+
     /// Optional shared token sent as a bearer credential.
     public var token: String {
         get { defaults.string(forKey: Key.token) ?? "" }
         set { defaults.set(newValue, forKey: Key.token) }
     }
 
+    /// Set by "Send everything again": the next publish sends every
+    /// document, whatever the computer says it has.
+    @ObservationIgnored private var sendsEverything = false
+
+    /// The person deleted this entry on the phone; the next publish takes it
+    /// off the computer too.
+    public func deleted(_ kind: ExportKind, id: String) {
+        guard !SampleData.isActive else { return }
+        let key = "\(kind.rawValue)/\(id)"
+        guard !deletedKeys.contains(key) else { return }
+        deletedKeys.append(key)
+    }
+
+    private var deletedKeys: [String] {
+        get { defaults.stringArray(forKey: Key.deleted) ?? [] }
+        set { defaults.set(newValue, forKey: Key.deleted) }
+    }
+
     /// Forget which documents the server has, so the next publish re-sends
-    /// everything (e.g. after the laptop's data folder was wiped).
+    /// everything.
     public func forgetAcknowledgements() {
+        sendsEverything = true
         defaults.removeObject(forKey: Key.acknowledgedServer)
         defaults.removeObject(forKey: Key.acknowledgedHashes)
     }
@@ -185,12 +295,12 @@ public final class ProgressPublisher {
         case .off:
             return ProgressPublishResult.off
         case .invalid:
-            return record(ProgressPublishResult(failure: "the URL is not a valid http(s) address"))
+            return record(ProgressPublishResult(failure: "the address of your computer is not valid"))
         case .valid(let value):
             base = value
         }
         guard !isPublishing else {
-            return ProgressPublishResult(failure: "a publish is already running")
+            return ProgressPublishResult(failure: "it is already sending")
         }
         isPublishing = true
         defer { isPublishing = false }
@@ -199,12 +309,32 @@ public final class ProgressPublisher {
         do {
             documents = try ExportBundle.fetch(from: context).documents()
         } catch {
-            return record(ProgressPublishResult(failure: "could not read the logbook (\(error.localizedDescription))"))
+            return record(ProgressPublishResult(failure: "could not read the log (\(error.localizedDescription))"))
         }
 
         var acknowledged = acknowledgedHashes(for: base)
         let endpoint = endpoint(at: base)
         var result = ProgressPublishResult()
+        var listed: [String: String]?
+        switch await endpoint.storedDocuments(over: transport) {
+        case .listed(let stored):
+            listed = stored
+            result.startedOver = !acknowledged.isEmpty && acknowledged.keys.allSatisfy { stored[$0] == nil }
+            if !sendsEverything {
+                acknowledged = stored
+                defaults.set(acknowledged, forKey: Key.acknowledgedHashes)
+            }
+        case .unknown:
+            break
+        case .unreachable:
+            result.isUnreachable = true
+            result.failure = endpoint.unreachable
+            return record(result)
+        case .stopped(let reason):
+            result.failure = reason
+            return record(result)
+        }
+        sendsEverything = false
         for document in documents {
             let key = "\(document.kind.rawValue)/\(document.id)"
             if acknowledged[key] == document.sha256 {
@@ -216,13 +346,7 @@ public final class ProgressPublisher {
                 result.failure = "the address changed"
                 break
             }
-            let id = document.id.addingPercentEncoding(
-                withAllowedCharacters: .urlPathAllowed.subtracting(CharacterSet(charactersIn: "/"))
-            ) ?? document.id
-            let outcome = await endpoint.store(
-                document.data, sha256: document.sha256,
-                path: "/v1/documents/\(document.kind.rawValue)/\(id)", name: key, over: transport
-            )
+            let outcome = await endpoint.store(document.data, sha256: document.sha256, key: key, over: transport)
             switch outcome {
             case .stored:
                 acknowledged[key] = document.sha256
@@ -230,12 +354,52 @@ public final class ProgressPublisher {
                 result.sent += 1
             case .rejected:
                 result.rejected += 1
+            case .unreachable:
+                result.isUnreachable = true
+                result.failure = endpoint.unreachable
             case .stopped(let reason):
                 result.failure = reason
             }
             if result.failure != nil { break }
         }
+        if result.failure == nil {
+            await removeDeleted(from: endpoint, listed: listed, onPhone: documents, into: &result)
+        }
         return record(result)
+    }
+
+    private func removeDeleted(
+        from endpoint: ProgressEndpoint, listed: [String: String]?, onPhone: [ExportDocument],
+        into result: inout ProgressPublishResult
+    ) async {
+        let present = Set(onPhone.map { "\($0.kind.rawValue)/\($0.id)" })
+        let isPaired = pairedToken?(endpoint.baseURL) != nil
+        for key in deletedKeys {
+            // Back on the phone, or not on the computer: nothing to take off.
+            if present.contains(key) || (listed != nil && listed?[key] == nil) {
+                deletedKeys.removeAll { $0 == key }
+                continue
+            }
+            guard isPaired else {
+                result.notRemoved += 1
+                continue
+            }
+            // Disconnected or pointed elsewhere while this was sending.
+            guard case .valid(endpoint.baseURL) = resolvedBase() else { return }
+            switch await endpoint.remove(key, over: transport) {
+            case .removed:
+                deletedKeys.removeAll { $0 == key }
+            case .unsupported:
+                result.notRemoved += 1
+            case .unreachable:
+                result.isUnreachable = true
+                result.failure = endpoint.unreachable
+                return
+            case .stopped(let reason):
+                result.failure = reason
+                return
+            }
+        }
     }
 
     // MARK: - Internals

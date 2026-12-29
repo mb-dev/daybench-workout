@@ -2,7 +2,9 @@ import SwiftData
 import XCTest
 @testable import WorkoutFlow
 
-/// Scripted server. Echoes the request's own hash back, as the real one does.
+/// Scripted server without a list of what it has, so the publisher goes by
+/// what it remembers. Echoes the request's own hash back, as the real one
+/// does. `ComputerRecoveryTests` covers a server with the list.
 private actor FakeServer: ProgressTransport {
     private(set) var requests: [URLRequest] = []
     private var failOnRequestNumbers: Set<Int> = []
@@ -17,6 +19,7 @@ private actor FakeServer: ProgressTransport {
     func clearFailures() { failOnRequestNumbers = []; statusOverrides = [:] }
 
     func send(_ request: URLRequest) async throws -> ProgressResponse {
+        if request.url?.path == "/v1/index" { return ProgressResponse(statusCode: 404, body: Data()) }
         requests.append(request)
         await onRequest?()
         if failOnRequestNumbers.contains(requests.count) { throw URLError(.cannotConnectToHost) }

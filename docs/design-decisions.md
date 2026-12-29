@@ -12,18 +12,17 @@ Each rule below is single-sourced here; the Wall's annotation cards quote it ver
 `DesignWall/Wall/DesignRuleCard.swift`) and `WallHotspot` destinations point at the cell that
 demonstrates it.
 
-- **Entry rule** (three layers, every field, every context): Layer 1 is the row checkmark, which
-  opens the full editor and requires every displayed numeric field before the set can be logged.
-  Layer 2 is tapping a load/reps pill, which swaps it into inline ±quick-steps sized from the
-  field's own step quantum (matches the steady-block watt steppers — one adjustment grammar
-  app-wide). Layer 3 is long-press/the pencil, which opens the full editor sheet: big fields,
-  keypad with a hop-to-reps key, plate hint for barbell totals, all five `LoggedSetIntent` tags,
-  optional RPE, and a per-set note that lands on the logged set and echoes back on the row. The
-  sheet is the only editing surface — rows never reflow to show inline text fields.
+- **Entry rule**: a set is logged in two taps. The circle on the current set opens the number pad,
+  which starts from the target; the ✓ key logs it. Tapping a number on the card opens the pad on
+  that number. The pad has the values that count next to it: the last set, last time, the target.
+  A calculator is behind one key. A logged set opens the same pad to correct it, also in history;
+  there it can be removed, with an undo. An emptied number is never replaced by the old one: ✓ is
+  off and a line says why. Nothing asks for a confirmation, except more than 200 reps, once.
 - **Rest rule**: nothing the athlete performs auto-starts. Rest is the one exception — it
   auto-runs (countdown + prescribed stretch + skip), because a strength day's between-round
   limbering stretch is structurally an `.exercise` activity rendered inline as the rest row
-  ("the rest is the mobility work").
+  ("the rest is the mobility work"). The running rest can be made longer (+30 s), shorter (−15 s)
+  or skipped. A rest is never an exercise: it is never counted as done or skipped.
 - **Measurement rule**: measurement fields (subjective 0–10/1–5 scales, anchored dots) have no
   inline entry in regular sessions — they're on-demand via the pencil sheet only. Test week is the
   one context that presents them directly, since benchmarks are measured there. Optional-pass
@@ -38,9 +37,14 @@ demonstrates it.
   `WorkoutDetailView` resolved at the new wave's first affected day (Program) — an existing
   screen showing the new program in its real context, not a bespoke diff view.
 - **One-word-per-concept**: exercise, station, round, rest, block — the same noun means the
-  same thing everywhere in the UI. Program-tab copy is plain words ("New exercises", "DB Bench
-  is stuck", "Swap Early") — periodization jargon ("A1 anchor", "M4 emphasis") stays in the
-  engine layer, never surfaces in copy.
+  same thing everywhere in the UI. The words are in "Words we use" below; how the engine calls
+  something (wave, macrocycle, anchor, slot, station) never shows.
+- **Today has one answer**: `ProgramLibrary.todayOffer` decides what today offers, for Home, the
+  Session tab and the widget. It reads the log, never the calendar, for what was done: with nothing
+  logged it offers the program's first workout on any day; on a later rest day it names the next
+  workout, which can be started right away. A rest day the coach or the person chose stays one.
+- **Permissions are asked where they are used**: alerts at the first rest, heart rate at "Add heart
+  rate", body weight at the first "+ Log". Opening a screen never asks.
 - **No-auto-start**: covered by the Rest rule above — restated as its own card because it's the
   rule most tempting to break for "smoothness" (e.g. auto-starting a cooldown or the next
   station) and every regression to date has come from re-adding an auto-start.
@@ -65,11 +69,68 @@ demonstrates it.
   never becomes history, and history/streaks still come only from sessions actually started.
   "Home" is configure-screen sugar: the bulk swap saves the same plain per-slot selections, never
   a persisted home mode. One screen serves the whole flow — `WorkoutConfigureView(date:)`: today
-  gets the pre-start extras (recovery preference, Start); an upcoming date gets Save for that
-  date plus Remove Customization. Upcoming-day rows push the dated `WorkoutDetailView`
+  gets the pre-start extras (recovery preference, Start). Choices are saved as they are made, and
+  Back leaves; "Use the program's own exercises" undoes them. Upcoming-day rows push the dated `WorkoutDetailView`
   (`.upcomingWorkoutDay`), which drops Start for future days and dates its Configure push; a
   customized day's row shows a small `slider.horizontal.3` marker and the configured exercises
   come through resolution itself, not a special render path.
+
+## Color, buttons and words
+
+These rules say what each token means; "Tokens only" below says where colors come from.
+`WorkoutApp/DesignSystem/Theme.swift` holds the colors for the app, the widget, the Live Activity
+and the Watch. `ContrastTests` checks them on every surface.
+
+### A color has one meaning
+
+| Color | Means | Never for |
+|---|---|---|
+| Ink | Text, and everything that can be tapped: links, switches, pickers, the selected tab | |
+| Gold (`matched`) | Matched last time, or needs your attention | Links, switches, buttons, selection |
+| Green (`beat`) | Done, connected, or better than last time | Decoration |
+| Red (`missed`) | Missed, failed, or removes something | News, dates, "exercises change" |
+| Strength `A98BE8`, cardio `5B93E8`, mobility `3FB0AC` | The category of an exercise or workout. Never the same hue as red, gold or green above | Buttons, status |
+
+- Color is never the only sign. Pair it with a word or a symbol.
+- Text has a contrast of at least 4.5 to 1 on the surface it sits on. `faint` text is `8A8F98`.
+  Lines that only separate may be quieter.
+- The outline of a button (`outline`) has a contrast of about 3 to 1: `6A6F78`.
+- Every text style grows with the system text size. Nothing a person needs during a workout is
+  smaller than 13 points.
+
+### Button ranks
+
+1. **Main**: filled ink, dark text, 50 points high, corner radius 12. At most one on a screen.
+2. **Second**: outline `6A6F78`, ink text, same height and radius as the main button beside it.
+3. **Quiet**: ink text only.
+4. **Removes something**: red text, last on the screen, never beside the main button.
+
+- Anything tappable is at least 44 by 44 points, even when the symbol is smaller.
+- A button says what happens: "Save and finish", not "OK".
+- A symbol without a word has a spoken name that says the action: "Swap exercise", not "Syncing".
+- A disabled button has a line next to it that says what is missing.
+
+### Words we use
+
+| Use | Not |
+|---|---|
+| Week 3 | Macrocycle 1, Wave 1, M1 · W1 |
+| 4 sets of 8–12 | 4 rounds, 4×8–12 · wave 1/4 |
+| Exercises, numbered 1 to 5 | Giant Set, A1 to A5 |
+| Circuit, round | only when exercises really take turns |
+| Computer | Laptop, receiver, server |
+| Connect, Connected, Disconnect | Pair, publish, export to laptop |
+| First time | First exposure |
+| Estimated max | e1RM |
+| Test week, easier week | Deload, benchmark |
+| lb, lb each | lbs, (LBS) |
+| Settings | Profile, Export |
+
+- Identifiers, scores, file names and addresses stay out of normal screens.
+- A screen states only what the program or the log contains. A program without a rotation, a test
+  week or a length shows none.
+- A rest is never an exercise. It is not counted as done or as skipped.
+- An empty card says what to do to fill it, or is not shown.
 
 ## The taxonomy — every field-combination state that exists
 
@@ -106,38 +167,35 @@ this table disagree, one of them has a bug. Every row here is (or will be) one s
 These are the source data for `WallHotspot` — each line below is one `region → destinationCellID`
 entry in `DesignWall/Wall/WallHotspotData.swift`.
 
-**App-wide entry grammar** (index.html): tap the row checkmark to enter and review every displayed
-value before logging · tap a value for inline ±quick-steps · long-press opens the editor sheet
-(keypad, intent, RPE, note).
+**App-wide entry grammar**: see the Entry rule above.
 
 **Progress tab** (06, Concept A — CHOSEN): Strength card headline/sparkline → Strength detail;
 each pattern mini (Hinge/Push/Pull/Squat) → that pattern's detail → contributing exercises →
-`ExerciseHistoryView`. Aerobic base card headline → cardio detail; "Z2 this wk" mini → weekly
-minutes chart; "Rides" mini → ride history. Mobility card: each benchmark chip → that
-measurement's history; "next official measure" line → Program tab test-week entry. Showing-up
+`ExerciseHistoryView`. Easy cardio card headline → cardio detail, with weekly minutes and all rides. Mobility card: each benchmark chip → that
+measurement's history; "Next test week" line (only with a program that has one) → Program tab. This week
 card: each week dot → that day's `WorkoutDayDetailView`; skipped-exercises delta → skipped-work
 list; headline → 4-week adherence view. Admin pills: Body weight → entry+trend sheet · Timing →
-timing summary · Export → the owner's own computer · All exercises → full list. Rule: the tab itself
+timing summary · Computer and coach · All exercises → full list. Rule: the tab itself
 renders zero charts — every chart is exactly one tap deep.
 
 **Program tab** (07, Concept C — CHOSEN): Position card → wave-timeline detail screen. This-week
 card: each day row → `WorkoutDetailView`; completed days keep the ✓; today highlighted. Changes
-ahead card: rows stay one-liners, the card never grows; the rotation row → the existing
+ahead card (only events the program defines): rows stay one-liners, the card never grows; the rotation row → the existing
 `WorkoutDetailView` resolved for the new wave's first day (no bespoke rotation detail screen —
-owner decision); deload/test rows navigate nowhere, their sub-line is the whole story. ⚙ →
-start-date editor + strength-progression philosophy text.
+owner decision); easier-week and test-week rows navigate nowhere, their sub-line is the whole story. A program
+without phases shows one line instead: how it moves on. ⚙ → start-date editor.
 
 **Progress children** (08): Patterns → per-pattern detail; "Contributing exercises" →
 `ExerciseHistoryView`; Rides → `WorkoutSessionDetailView`; measurement dots → the day. All of
 these are existing screens, dark-restyle only, no structural change.
 
-**Program children** (09): the macrocycle screen is a week-by-week list with real dates and
+**Program children** (09): the program calendar is a week-by-week list with real dates and
 per-week badges (not abstract wave blocks); there is no rotation-detail screen — the rotation
 event row → `WorkoutDetailView` resolved for the new wave's first affected day; rotation diffs
 are labeled by day of week (Mon/Wed/Fri/Tue/Thu/Sat), never program jargon.
 
 **Support screens** (10): the ⋯ menu's contents are an explicit contract, nothing undocumented;
-Session Complete's "logbook says" rows reuse the tri-state grammar (no confetti); the exercise
+The Summary rows at the end of a workout reuse the tri-state grammar (no confetti); the exercise
 page is the one place execution text, video, numbers, and notes meet; day detail surfaces skips
 with their notes; Pattern pulse → Progress.
 
@@ -145,83 +203,45 @@ with their notes; Pattern pulse → Progress.
 
 Root cause tracker #35 fixed: two design systems coexisted — a pre-redesign light grammar
 (`CapsuleBadge`, `WorkoutCategory.color`, `.regularMaterial` cards, default nav chrome, system
-tint) alongside the `SessionTheme` token grammar. Both `CapsuleBadge` and `MaterialCard` are
+tint) alongside the `Theme` token grammar. Both `CapsuleBadge` and `MaterialCard` are
 deleted from the codebase (not deprecated, not kept for a "compat" path) so the light grammar
 cannot silently reappear at a new call site. Check every new screen/PR against this list before
 calling it done — it's the same list `scripts/wall-review.sh`'s output should be read against:
 
-- **Tokens only.** Every color on screen traces to `SessionTheme` (`bg`, `card`, `cardHi`,
-  `edge`, `ink`, `dim`, `faint`, `strength`/`cardio`/`mobility`, `beat`/`matched`/`missed`) or a
-  semantic wrapper built on it (`SessionCard`, `ProgressCard`, `SessionChip`). No inline
-  `Color.orange`/`.green`/`.accentColor` standing in for a category or status.
-- **One chip system.** `SessionChip` (hairline border, transparent fill, tinted uppercase text)
+- **Tokens only.** Every color on screen traces to `Theme` (`bg`, `card`, `cardHi`, `edge`,
+  `outline`, `ink`, `dim`, `faint`, `strength`/`cardio`/`mobility`, `beat`/`matched`/`missed`) or a
+  wrapper built on it (`Card`, `Chip`, `.buttonStyle(.app(rank))`). No system colors, also not on
+  the Watch.
+- **One chip system.** `Chip` (hairline border, transparent fill, tinted text)
   is the only badge/chip component. `CapsuleBadge` (tinted-fill capsule) is deleted.
-- **One card treatment.** `SessionCard` (session/logbook surfaces) and `ProgressCard` (the
-  lighter-padding Progress/Program/Profile sibling, `docs/design-decisions.md`'s "the mockup's
-  `.card`") are both `SessionTheme.card`/`edge`-based. `MaterialCard` (`.regularMaterial`,
+- **One card treatment.** `Card` (`.row`, `.tile`), based on `Theme.card`/`edge`. `MaterialCard` (`.regularMaterial`,
   system light/dark adaptive) is deleted — nothing renders a translucent system-material card
   anymore.
-- **Global ink tint.** `.tint(SessionTheme.ink)` is set once, at the app root
+- **Global ink tint.** `.tint(Theme.ink)` is set once, at the app root
   (`WorkoutApp.swift`'s `WindowGroup`), so back chevrons, toggles, links, and alert buttons
-  never default to system blue. Local `.tint(SessionTheme.ink)` call sites that predate this
+  never default to system blue. Local `.tint(Theme.ink)` call sites that predate this
   (`HomeView`, `SessionStartViews`, `SessionCompleteView`, `SessionLogRows`,
   `ProgressExportTimingViews`) are redundant now but harmless; the watch target's
-  `HeartRateBroadcastView` keeps its own state-driven red/green tint (broadcasting status, not
-  chrome) and is unaffected by the app-target tint.
-- **Header grammar, pushed screens.** Every pushed screen gets one left-aligned custom header
-  (title + optional subtitle/chips in the content, `navigationTitle("")` so the back chevron
-  survives with no centered system title) and a token background
-  (`.background(SessionTheme.bg)` + `.preferredColorScheme(.dark)`). Done as of this pass:
-  the exercise page (`ExerciseHistoryView` — title is the exercise name; `ExerciseInfoCard`'s
-  in-card header no longer repeats it, just carries category/pattern chips) and Day detail
-  (`WorkoutDayDetailView` — title is the date, e.g. "Friday, Jul 3"; was rendering on the
-  default *light* system background entirely, not just a stray nav title). **Deferred**: a full
-  sweep of the remaining pushed screens still using a centered `navigationTitle` — Progress
-  children (`ProgressDetailScreens.swift`: Strength/Volume Balance/Loaded Duration/Aerobic
-  Base/Showing Up/Timing/Export/Exercises, `ProgressPatternStrengthViews.swift`'s per-pattern
-  screen), workout detail (`WorkoutDetailView`, `WorkoutConfigureView`), session/ride detail
-  (`ProgressSessionViews.swift`'s `WorkoutSessionDetailView`/`CardioSessionLogDetailView`),
-  `WaveTimelineDetailView`, and the Session Complete hero (currently "`{Day} done`"; the brief's
-  target "eyebrow SQUAT DAY · ZONE A+B + title 'Done'" needs a decision on where "Zone A+B" data
-  comes from — not modeled today — before it's implemented, not a mechanical rename).
+  `HeartRateBroadcastView` uses the same tokens for its status.
+- **Header grammar, pushed screens.** A pushed screen starts with one left-aligned
+  `ScreenHeader(title:)`; `.screenBar(title)` on its scroll view gives the page color, and puts the
+  title in the bar once the header has scrolled away.
 - **One sheet grammar.** Every `.sheet(...)` presentation shows a drag indicator
   (`.presentationDragIndicator(.visible)`) — added to all seven sheet call sites (workout/ride
   metadata editors, manual cardio entry, Program Settings from both Profile and Program tab,
   body-weight quick-log + editor, the station entry sheet). Program Settings already used
-  `SessionTheme.bg` + `.preferredColorScheme(.dark)`; the others should be checked for the same
+  `Theme.bg` + `.preferredColorScheme(.dark)`; the others should be checked for the same
   background/color-scheme consistency in a follow-up pass.
-- **List rows.** N/A today — the app has no SwiftUI `List` anywhere; every row is a hand-built
-  `HStack`/`VStack`, so there's no system-default row inset/chevron grammar to migrate.
+- **List rows.** The gym screens are the only SwiftUI `List`s (`gymListStyle`); every other row is
+  built from cards.
 - **1-based round vocabulary** and **no name truncation at default size** — carried over from
   earlier passes (#22/#32); not touched by this task, still apply.
-- **One continuous round count** (`RoundDisplay`, tracker #40). Storage never changed: the
-  ramp's two warm-up passes still persist as out-of-band round 0, and work rounds are still
-  1-based (`WorkoutRound.roundNumber`). What changed is display only, and only in
-  `RoundDisplay` — every surface that renders a round position calls into it rather than
-  formatting a round number itself: the ramp's ~50% pass is "Round 1", its ~75% pass is
-  "Round 2", and work rounds continue "Round 3"… "Round N+2" for an N-round giant set. Applies
-  to the live rail's round labels and header position chip ("Round N of total"), past-session
-  detail (`WorkoutSessionDetailView`'s ramp/rounds sections), and set-history cards ("R1"/"R2"
-  for a round-0 set, keyed off that set's own `rampPass` tag since both passes share round 0;
-  "R3"… for work rounds). Workout-detail structure text ("2 ramp rounds + 4 work rounds",
-  `WorkoutDetailView.giantSetSubtitle`) is unchanged — it describes the day's shape, not a
-  position in it.
-- **The configure screen is the pre-start path** (`WorkoutConfigureView`, tracker #40). Every
-  "start today's/this workout" surface — the Home and Session tabs' Today cards,
-  `WorkoutDetailView` — offers exactly Start + Configure (`WorkoutConfigureLinkButton`, one
-  shared component so the label/destination/visibility gate can't drift between call sites);
-  the Home tab's separate "Home version" button, which swapped every home-compatible slot and
-  started directly, bypassing the per-slot picker entirely, is deleted. Home variants are
-  per-slot options (`ExerciseOption.isHomeCompatible`, tagged "home" in the option list) reached
-  the same way any other option swap is, plus a one-tap "Use Home Variants" bulk action inside
-  the configure screen for swapping every home-compatible slot at once — the one-tap
-  convenience survives, just inside the screen it used to bypass. Configuration is local to
-  `WorkoutConfigureView`'s own `@State` copy and only ever passed to `WorkoutStartButton` for
-  that one start (already true pre-#40; unchanged). `WorkoutSlotOptionsCard`/
-  `WorkoutConfigureView` swept to the token grammar in the same pass (`SessionCard`/
-  `SessionChip`/`sessionFont`/`SessionTheme` colors replacing `.regularMaterial`,
-  `Color.secondary`, and bare `.font(.headline)`/`.caption`) — it predated the chrome migration
-  and was the last configuration surface still on the old grammar.
+- **Sets and rounds.** A day that finishes one exercise before the next has no rounds on screen:
+  "Set 2 of 4", and history groups the sets under the exercise. Only a real circuit shows "Round 2
+  of 3" (`RoundDisplay`). Storage is the same for both (`WorkoutRound.roundNumber`). The workout's
+  position counts sets of real work ("Set 5 of 16"), never rests.
+- **The configure screen is the pre-start path** (`WorkoutConfigureView`). Every "start this
+  workout" surface offers exactly Start and Configure (`WorkoutConfigureLinkButton`).
 - **DesignWall runs as a native Mac app** (tracker #42). `SUPPORTS_MACCATALYST` is set on the
   `DesignWall` target only (`project.yml`) — never on `WorkoutApp`/`WorkoutWidgets`/
   `WorkoutWatchApp`, which have HealthKit/widget/watch entitlements Catalyst has no
@@ -247,10 +267,9 @@ calling it done — it's the same list `scripts/wall-review.sh`'s output should 
   paths below). Deeper interactive verification (scrolling to the tempo bench and confirming
   audible speech) needs a sighted/audible pass this environment can't script — noted as a
   limitation, not asserted as done.
-- **Dynamic Type.** `SessionTheme.scaledFont`/`sessionFont` cover the Session surfaces (#32).
-  **Deferred**: the ~60 remaining fixed `.system(size:)` call sites across
-  Program/Progress/Profile (visible in this pass's `grep -rn '.font(.system(size:'` — not
-  re-swept here; needs its own task to keep this one's diff reviewable).
+- **Dynamic Type.** Text uses `.sessionFont`/`.sessionMono` or a system text style; fixed sizes are
+  for symbols only. Rows that no longer fit stack (`AdaptiveRow`) or wrap (`WrapRow`); words are
+  never cut in the middle.
 
 ## Provenance
 

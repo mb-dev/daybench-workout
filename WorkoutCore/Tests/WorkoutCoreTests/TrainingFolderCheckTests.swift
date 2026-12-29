@@ -89,7 +89,7 @@ final class TrainingFolderCheckTests: XCTestCase {
 
     func testAWeekPlanLoadTheRackLacksIsRefused() throws {
         try write("week-plans/2026-03-02", weekPlan(load: 17))
-        assertRefused("Spare room cannot load 17 lbs for press.")
+        assertRefused("Spare room cannot load 17 lb for press.")
     }
 
     func testABadWorkoutIsRefused() throws {

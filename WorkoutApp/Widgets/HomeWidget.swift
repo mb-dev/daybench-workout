@@ -84,19 +84,52 @@ struct HomeWidgetProvider: TimelineProvider {
             predicate: #Predicate { $0.date >= weekStart && $0.date < weekEnd }
         )
         let sessions = (try? context.fetch(descriptor)) ?? []
-        let days = showingUpDays(for: weekStart, sessions: sessions)
         // The programs the app fetched, not only the ones it ships.
         ContentActivation.restoreActiveVersion()
-        let waiting = ProgramLibrary.isWaitingForTraining()
-        let todaysPlan = waiting ? nil : ProgramLibrary.plan(on: .now, overrides: .shared)
-        return HomeWidgetEntry(
-            date: .now,
-            content: HomeWidgetContent(
-                todaysWorkoutName: todaysPlan?.name ?? "Open the app",
-                todaysWorkoutPatterns: todaysPlan?.lineupNames.joined(separator: " · ") ?? "To get your training",
+        let today = Date.now
+        let days = showingUpDays(for: weekStart, sessions: sessions)
+        guard !ProgramLibrary.isWaitingForTraining(),
+              let offer = ProgramLibrary.todayOffer(
+                  on: today,
+                  ledger: TrainingLog(sessions: sessions).ledger,
+                  hasTrained: hasTrained(in: context),
+                  overrides: .shared
+              )
+        else {
+            return HomeWidgetEntry(date: today, content: HomeWidgetContent(
+                todaysWorkoutName: "Open the app",
+                todaysWorkoutPatterns: "To get your training",
                 weekDayStates: days.map(\.state)
+            ))
+        }
+        let done = TrainingLog(sessions: sessions).workouts(on: today).first { session in
+            ProgramLibrary.activeProgram().flatMap { program in program.day(id: session.planID).map { !program.isRestDay($0) } } ?? true
+        }
+        let (name, detail) = text(for: offer, done: done?.displayName, on: today)
+        return HomeWidgetEntry(
+            date: today,
+            content: HomeWidgetContent(
+                todaysWorkoutName: name, todaysWorkoutPatterns: detail, weekDayStates: days.map(\.state)
             )
         )
+    }
+
+    private static func hasTrained(in context: ModelContext) -> Bool {
+        let descriptor = FetchDescriptor<WorkoutSession>(predicate: #Predicate { $0.isComplete })
+        return ((try? context.fetch(descriptor)) ?? []).contains(where: \.isPrimaryProgramSession)
+    }
+
+    /// The same answer Home gives, in two lines.
+    static func text(for offer: TodayOffer, done: String?, on today: Date) -> (name: String, detail: String) {
+        let next = offer.nextText(from: today)
+        if let done { return ("\(done) done", next ?? "") }
+        switch offer.kind {
+        case .workout, .firstWorkout:
+            let plan = offer.start ?? offer.today
+            return (plan.dayTitle, plan.lineupNames.joined(separator: " · "))
+        case .rest, .chosenRest:
+            return ("Rest day", next ?? "")
+        }
     }
 }
 
@@ -108,13 +141,15 @@ struct HomeWidgetEntryView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Today")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                 Text(content.todaysWorkoutName)
                     .font(.headline)
+                    .foregroundStyle(Theme.ink)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Text(content.todaysWorkoutPatterns)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .lineLimit(2)
                 Spacer(minLength: 4)
                 HStack(spacing: 5) {
@@ -126,7 +161,7 @@ struct HomeWidgetEntryView: View {
                 }
             }
             .padding(12)
-            .containerBackground(.fill.tertiary, for: .widget)
+            .containerBackground(Theme.bg, for: .widget)
         } else {
             HomeWidgetPlaceholderView()
         }
@@ -142,12 +177,13 @@ struct HomeWidgetPlaceholderView: View {
         VStack(spacing: 6) {
             Image(systemName: "figure.strengthtraining.traditional")
                 .font(.title2)
+                .foregroundStyle(Theme.ink)
             Text("Open Daybench")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.dim)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .containerBackground(.fill.tertiary, for: .widget)
+        .containerBackground(Theme.bg, for: .widget)
     }
 }
 
@@ -158,8 +194,8 @@ struct HomeWidget: Widget {
         StaticConfiguration(kind: Self.kind, provider: HomeWidgetProvider()) { entry in
             HomeWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("Today's Workout")
-        .description("Today's workout and this week's adherence.")
+        .configurationDisplayName("Today's workout")
+        .description("Today's workout and what you did this week.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

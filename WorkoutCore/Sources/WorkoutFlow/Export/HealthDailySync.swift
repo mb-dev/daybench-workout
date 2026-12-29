@@ -27,13 +27,13 @@ public struct HealthDailyResult: Equatable, Sendable {
     private var outcome: String {
         var parts: [String] = []
         if sent > 0 { parts.append("Sent \(Self.months(sent))") }
-        if rejected > 0 { parts.append("\(Self.months(rejected)) refused by the laptop") }
+        if rejected > 0 { parts.append("\(Self.months(rejected)) not taken by your computer") }
         if let failure {
             if remaining > 0 { parts.append("\(Self.months(remaining)) to go") }
             return (parts + ["Stopped: \(failure)"]).joined(separator: ". ")
         }
         if held == 0, rejected == 0 { return "No Apple Health data to send yet." }
-        if rejected == 0 { parts.append("Up to date, \(Self.months(held)) on the laptop") }
+        if rejected == 0 { parts.append("Up to date, \(Self.months(held)) on your computer") }
         return parts.joined(separator: ". ") + "."
     }
 
@@ -126,7 +126,7 @@ actor HealthDailySync {
             let months = state.pending.sorted(by: >)
             for (index, month) in months.enumerated() {
                 guard await keepGoing(index, months.count) else {
-                    result.failure = "the switch or the laptop's address changed"
+                    result.failure = "the switch or the address changed"
                     break
                 }
                 let readings = try await readings(HealthDailyMetric.allCases, days: calendar.days(inMonth: month), calendar: calendar)
@@ -146,11 +146,13 @@ actor HealthDailySync {
                         state.acknowledged[month] = hash
                         result.sent += 1
                     case .rejected(404):
-                        result.failure = "the laptop's receiver does not take Apple Health yet"
+                        result.failure = "your computer does not take Apple Health yet"
                     case .rejected:
                         result.rejected += 1
                         try save()
                         continue
+                    case .unreachable:
+                        result.failure = endpoint.unreachable
                     case .stopped(let reason):
                         result.failure = reason
                     }

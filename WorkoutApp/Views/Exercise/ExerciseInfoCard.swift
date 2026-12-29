@@ -6,126 +6,73 @@ struct ExerciseInfoCard: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        Card(.tile) {
-            VStack(alignment: .leading, spacing: 12) {
-                header
-
-                if let preferenceNote = exercise.localizedAuthorNote() {
-                    Text(preferenceNote)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    ExerciseInfoRow(icon: "star", title: "Usefulness", value: evidenceSummary)
-                    ExerciseInfoRow(icon: "chart.line.uptrend.xyaxis", title: "Tracked As", value: trackingText)
-                    ExerciseInfoRow(icon: "mappin.and.ellipse", title: "Station", value: exercise.evidence.stationID)
-                    if let targetText {
-                        ExerciseInfoRow(icon: "target", title: "Target", value: targetText)
-                    }
-                    if let loadInputText {
-                        ExerciseInfoRow(icon: "scalemass", title: "Load Fields", value: loadInputText)
-                    }
-                    if !exercise.equipment.isEmpty {
-                        ExerciseInfoRow(
-                            icon: "dumbbell",
-                            title: "Equipment",
-                            value: exercise.equipment.map(\.displayName).joined(separator: ", ")
-                        )
-                    }
-                    if let cue = exercise.localizedCue() {
-                        ExerciseInfoRow(icon: "checklist", title: "Cue", value: cue)
-                    }
-                    if let measurementText {
-                        ExerciseInfoRow(icon: "ruler", title: "Outcome", value: measurementText)
-                    }
-                    if let notePrompt = exercise.notePrompt {
-                        ExerciseInfoRow(icon: "note.text", title: "Notes", value: notePrompt)
-                    }
-                    if let sideModeText {
-                        ExerciseInfoRow(icon: "arrow.left.and.right", title: "Sides", value: sideModeText)
-                    }
-                    ExerciseInfoRow(icon: "book", title: "Sources", value: exercise.evidence.sourceText)
-                    ExerciseInfoRow(icon: "scope", title: "Tracking Rule", value: exercise.evidence.trackingRule)
-                }
-
-                if let detailText = exercise.localizedHowTo() {
-                    Text(detailText)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-        }
-    }
-
-    // The exercise page's left-aligned nav header (see
-    // `ExerciseHistoryView`) already carries `context.name` as the page
-    // title, so this card must not repeat it. The chips
-    // (category/pattern) are this card's whole job.
-    private var header: some View {
-        HStack(alignment: .top, spacing: 10) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: 12) {
+            WrapRow {
                 Chip(text: exercise.category.rawValue, color: Theme.categoryColor(exercise.category))
                 Chip(text: exercise.pattern)
             }
-
-            Spacer()
-
-            if let video = exercise.videoURL {
-                Button {
-                    openURL(video)
-                } label: {
-                    Image(systemName: "play.rectangle")
+            Card(.tile) {
+                VStack(alignment: .leading, spacing: 12) {
+                    CardHeader(title: "How to do it")
+                    if let detailText = exercise.localizedHowTo() ?? exercise.localizedCue() {
+                        Text(detailText)
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let cue = exercise.localizedCue(), exercise.localizedHowTo() != nil {
+                        ExerciseInfoRow(title: "Think of", value: cue)
+                    }
+                    if let note = exercise.localizedAuthorNote() {
+                        ExerciseInfoRow(title: "Note", value: note)
+                    }
+                    if let video = exercise.videoURL {
+                        Button {
+                            openURL(video)
+                        } label: {
+                            Label("Watch how (YouTube)", systemImage: "play.rectangle")
+                        }
+                        .buttonStyle(.app(.second))
+                        .accessibilityIdentifier("open-video")
+                    }
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                .accessibilityLabel("Open demo video")
-                .accessibilityIdentifier("open-video")
+            }
+            if !facts.isEmpty {
+                Card(.tile) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        ForEach(facts, id: \.title) { fact in
+                            ExerciseInfoRow(title: fact.title, value: fact.value)
+                        }
+                    }
+                }
             }
         }
     }
 
-    private var trackingText: String {
-        if exercise.category == .mobility, exercise.tracksWeight, exercise.measurement != nil {
-            return "Load history + mobility outcome"
+    private var facts: [(title: String, value: String)] {
+        var facts: [(title: String, value: String)] = []
+        if let targetText { facts.append(("Sets and reps", targetText)) }
+        if !exercise.equipment.isEmpty {
+            facts.append(("You need", exercise.equipment.map(\.displayName).joined(separator: ", ")))
         }
-        if exercise.logsAsSet {
-            return exercise.tracksWeight ? "Set history with load" : "Set history without load"
-        }
-        return "Mobility entries"
-    }
-
-    private var evidenceSummary: String {
-        "\(exercise.evidence.scoreText) - \(exercise.evidence.functionalArea) - \(exercise.evidence.programRole)"
+        if let sideModeText { facts.append(("Sides", sideModeText)) }
+        if let measurementText { facts.append(("Measured", measurementText)) }
+        return facts
     }
 
     private var targetText: String? {
-        [
-            exercise.humanizedPrescriptionText,
-            exercise.setRange.map { range in
-                range.lowerBound == range.upperBound
-                    ? "\(range.lowerBound) sets"
-                    : "\(range.lowerBound)-\(range.upperBound) sets"
-            },
-        ]
-        .compactMap { $0 }
-        .joined(separator: "; ")
-        .nilIfEmpty
-    }
-
-    private var loadInputText: String? {
-        guard !exercise.load.isEmpty else { return nil }
-        return exercise.load
-            .map { input in
-                input.contributesToTotalLoad ? input.label : "\(input.label) (not added)"
-            }
-            .joined(separator: ", ")
+        let sets = exercise.setRange.map { range in
+            range.lowerBound == range.upperBound
+                ? "\(range.lowerBound) sets"
+                : "\(range.lowerBound)–\(range.upperBound) sets"
+        }
+        let text = [exercise.humanizedPrescriptionText, sets].compactMap(\.self).joined(separator: ", ")
+        return text.isEmpty ? nil : text
     }
 
     private var measurementText: String? {
         guard let measurement = exercise.measurement else { return nil }
-        return "\(measurement.label): \(measurement.prompt) Unit: \(measurement.unit)"
+        return "\(measurement.label), in \(measurement.unit). \(measurement.prompt)"
     }
 
     private var sideModeText: String? {
@@ -133,40 +80,26 @@ struct ExerciseInfoCard: View {
         case .bilateral:
             return nil
         case .alternating:
-            return "Alternating left/right"
+            return "Left and right in turn"
         case .blocked:
-            return "One side, then switch"
+            return "All reps on one side, then the other"
         }
     }
 }
 
 private struct ExerciseInfoRow: View {
-    let icon: String
     let title: String
     let value: String
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
-            Image(systemName: icon)
+        VStack(alignment: .leading, spacing: 1) {
+            Text(title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
-                .frame(width: 16)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title)
-                    .font(.caption2)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(.secondary)
-                Text(value)
-                    .font(.caption)
-                    .foregroundStyle(.primary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+                .foregroundStyle(Theme.dim)
+            Text(value)
+                .font(.subheadline)
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
         }
-    }
-}
-
-private extension String {
-    var nilIfEmpty: String? {
-        isEmpty ? nil : self
     }
 }

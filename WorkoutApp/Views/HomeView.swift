@@ -5,13 +5,6 @@ import WorkoutCore
 import WorkoutFlow
 
 struct HomeView: View {
-    private struct OptionalPurposeSectionModel: Identifiable {
-        var purpose: String
-        var plans: [SessionPlan]
-
-        var id: String { purpose }
-    }
-
     var sessionVM: SessionEngine
     @Binding var selectedTab: AppTab
 
@@ -39,102 +32,15 @@ struct HomeView: View {
 
     private var today: Date { sessionVM.clock.now() }
 
-    /// Everything Home derives from the log, read once per redraw. The
-    /// log and its ledger walk every session, so no view below builds
-    /// its own.
-    private struct LogReading {
-        let log: TrainingLog
-        let ledger: ExposureLedger
-        let todayPlans: TodayPlans
-        let visitOffer: VisitOffer?
-    }
-
-    private func readLog() -> LogReading {
-        let log = TrainingLog(sessions: sessions)
-        let ledger = log.ledger
-        return LogReading(
-            log: log,
-            ledger: ledger,
-            todayPlans: ProgramLibrary.todayPlans(
-                on: today,
-                ledger: ledger,
-                store: sessionVM.programStore,
-                overrides: .shared
-            ),
-            visitOffer: ProgramLibrary.visitOffer(on: today, ledger: ledger, store: sessionVM.programStore)
+    /// The next workouts after today, which has its own card. Rest days are
+    /// not listed; a day off with a reason is.
+    private var upcomingWorkouts: [ScheduledWorkoutOccurrence] {
+        let tomorrow = Calendar.mondayFirst.date(byAdding: .day, value: 1, to: today) ?? today
+        return Array(
+            ProgramLibrary.upcomingScheduledWorkouts(referenceDate: tomorrow, count: 8, store: programStore)
+                .filter { $0.dayOffReason != nil || !ProgramLibrary.isRestDay(on: $0.date, store: programStore) }
+                .prefix(3)
         )
-    }
-
-    /// The athlete's manual pick among the visit-order sessions, good for
-    /// the day it was made. UI state only: never logged, never written to
-    /// the program store.
-    private struct VisitPick {
-        var day: Date
-        var dayID: String
-    }
-
-    @State private var visitPick: VisitPick?
-
-    /// The day the athlete tapped "Train anyway" on a day off. Like
-    /// `visitPick`, it is good for that day only and never persisted.
-    @State private var trainAnywayDay: Date?
-
-    /// Today's day-off reason while the plan, not the log, decides what
-    /// Home offers: `nil` once a primary session was logged today or the
-    /// athlete chose to train anyway.
-    private func dayOffReasonToday(in reading: LogReading) -> String? {
-        guard let reason = ProgramLibrary.dayOffReason(on: today, store: sessionVM.programStore),
-              completedPrimarySessionsToday(in: reading).isEmpty
-        else { return nil }
-        if let day = trainAnywayDay, Calendar.mondayFirst.isDate(day, inSameDayAs: today) { return nil }
-        return reason
-    }
-
-    /// The pick if it was made today and is still one of the choices,
-    /// else the offered day.
-    private func selectedDayID(for offer: VisitOffer) -> String {
-        guard let pick = visitPick,
-              Calendar.mondayFirst.isDate(pick.day, inSameDayAs: today),
-              offer.choices.contains(where: { $0.dayID == pick.dayID })
-        else { return offer.offeredDayID }
-        return pick.dayID
-    }
-
-    private func resolvedPlan(dayID: String) -> SessionPlan? {
-        ProgramLibrary.plan(dayID: dayID, on: today, store: sessionVM.programStore, overrides: .shared)
-    }
-
-    /// The offered plan, or the picked day's plan when the athlete chose
-    /// another visit-order session.
-    private func primaryPlan(in reading: LogReading) -> SessionPlan {
-        guard let offer = reading.visitOffer else { return reading.todayPlans.primary }
-        let selected = selectedDayID(for: offer)
-        guard selected != offer.offeredDayID else { return reading.todayPlans.primary }
-        return resolvedPlan(dayID: selected) ?? reading.todayPlans.primary
-    }
-
-    private func visitPicker(for offer: VisitOffer) -> VisitPicker {
-        VisitPicker(
-            offer: offer,
-            titles: Dictionary(uniqueKeysWithValues: offer.choices.compactMap { choice in
-                resolvedPlan(dayID: choice.dayID).map { (choice.dayID, $0.dayTitle) }
-            }),
-            selectedDayID: selectedDayID(for: offer),
-            onSelect: { visitPick = VisitPick(day: today, dayID: $0) }
-        )
-    }
-
-    private func optionalPurposeSections(in reading: LogReading) -> [OptionalPurposeSectionModel] {
-        reading.todayPlans.listedOptionalByPurpose
-            .map { OptionalPurposeSectionModel(purpose: $0.key, plans: $0.value) }
-            .sorted { $0.purpose < $1.purpose }
-    }
-
-    /// Today's workouts of the offered plan's own category: a ride
-    /// logged today never marks today's strength card complete.
-    private func completedPrimarySessionsToday(in reading: LogReading) -> [WorkoutSession] {
-        let category = reading.todayPlans.primary.category.rawValue
-        return reading.log.workouts(on: today).filter { $0.workoutCategoryRawValue == category }
     }
 
     private func noteCompletedCoachWorkouts() {
@@ -146,8 +52,6 @@ struct HomeView: View {
         })
         WidgetCenter.shared.reloadTimelines(ofKind: "HomeWidget")
     }
-
-    private var position: ProgramClock.Position { ProgramLibrary.clock(store: programStore).position(on: today) }
 
     /// The current week's resolved lineup is the current wave's lineup:
     /// strength rotations are wave-stable, while this avoids treating a
@@ -164,42 +68,34 @@ struct HomeView: View {
     }
 
     var body: some View {
-        let reading = readLog()
+        let reading = TodayReading(sessions: sessions, engine: sessionVM)
         let waiting = isWaiting
         return RoutedTabStack(tab: .home) {
             VStack(spacing: 0) {
                 // Same dark-theme header grammar as every other tab
                 // (Progress/Program/Session).
                 HStack(alignment: .top) {
-                    TabHeader(title: "Home", subtitle: waiting ? "" : position.headerSubtitle)
+                    TabHeader(title: "Home", subtitle: waiting ? "" : ProgramLibrary.weekText(on: today, store: programStore))
                     CoachButton {
                         CoachContext.current(
                             engine: sessionVM,
-                            today: waiting || dayOffReasonToday(in: reading) != nil ? nil : primaryPlan(in: reading)
+                            today: waiting || !reading.isWorkoutOpen ? nil : reading.start
                         )
                     } label: {
-                        Image(systemName: "bubble.left")
-                            .sessionFont(15)
-                            .foregroundStyle(Theme.faint)
-                            .frame(width: 30, height: 30)
-                            .overlay { Circle().stroke(Theme.edge, lineWidth: 1) }
+                        HeaderIcon(systemImage: "bubble.left")
                     }
-                    .padding(.top, 10)
-                    .padding(.trailing, 4)
+                    .padding(.top, 5)
                     // A push (routed to `.profile`), not a sheet — Profile
-                    // is a full screen with its own back chevron, unlike
-                    // Program's sheet-presented ⚙ settings.
+                    // is a full screen with its own back chevron.
                     Button {
                         navigate(.profile)
                     } label: {
-                        Image(systemName: "person")
-                            .sessionFont(15)
-                            .foregroundStyle(Theme.faint)
-                            .frame(width: 30, height: 30)
-                            .overlay { Circle().stroke(Theme.edge, lineWidth: 1) }
+                        HeaderIcon(systemImage: "person")
                     }
-                    .padding(.top, 10)
-                    .padding(.trailing, 16)
+                    .accessibilityLabel("Settings")
+                    .accessibilityIdentifier("open-settings")
+                    .padding(.top, 5)
+                    .padding(.trailing, 11)
                 }
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
@@ -211,30 +107,9 @@ struct HomeView: View {
                         // kickoff.
                         if sessionVM.phase == .notStarted, waiting {
                             TrainingPendingCard()
-                        } else if sessionVM.phase == .notStarted, let reason = dayOffReasonToday(in: reading) {
-                            DayOffCard(reason: reason) { trainAnywayDay = today }
-                                .transition(.opacity.combined(with: .move(edge: .top)))
-                            CoachWorkoutChoiceButton(date: today, plan: nil)
                         } else if sessionVM.phase == .notStarted {
-                            TodayCard(
-                                plan: primaryPlan(in: reading),
-                                engine: sessionVM,
-                                selectedTab: $selectedTab,
-                                completedSessions: completedPrimarySessionsToday(in: reading),
-                                // One choice (a date override) is not a choice: no picker.
-                                visitPicker: reading.visitOffer
-                                    .flatMap { $0.choices.count > 1 ? visitPicker(for: $0) : nil }
-                            )
-                            .transition(.opacity.combined(with: .move(edge: .top)))
-                            ForEach(optionalPurposeSections(in: reading)) { section in
-                                OptionalPurposePlansSection(
-                                    purpose: section.purpose,
-                                    plans: section.plans,
-                                    engine: sessionVM,
-                                    selectedTab: $selectedTab
-                                )
+                            TodaySection(reading: reading, engine: sessionVM, selectedTab: $selectedTab)
                                 .transition(.opacity.combined(with: .move(edge: .top)))
-                            }
                         }
                         if !waiting, let breakPlan = ProgramLibrary.movementBreakPlan(
                             on: today,
@@ -264,7 +139,8 @@ struct HomeView: View {
                         RecentUpcomingWorkoutsCard(
                             sessions: sessions,
                             cardioLogs: cardioLogs,
-                            upcomingWorkouts: ProgramLibrary.upcomingScheduledWorkouts(store: programStore),
+                            upcomingWorkouts: upcomingWorkouts,
+                            today: today,
                             sessionVM: sessionVM
                         )
                     }

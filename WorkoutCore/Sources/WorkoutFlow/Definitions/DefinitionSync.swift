@@ -54,10 +54,10 @@ public struct DefinitionSyncResult: Equatable, Sendable {
 
     private var outcomeSummary: String {
         switch outcome {
-        case .off: "Off. Set your laptop's address under Publish to laptop."
+        case .off: "Not connected. Connect your computer to get programs from it."
         case .upToDate: "Up to date."
-        case .activated(let names): "Activated \(names.joined(separator: ", "))."
-        case .deferred: "A session is in progress; will check again afterwards."
+        case .activated(let names): "New: \(names.joined(separator: ", "))."
+        case .deferred: "You are training. It checks again afterwards."
         case .failed(let reason): "Not updated: \(reason)"
         }
     }
@@ -143,8 +143,8 @@ public final class DefinitionSync {
 
     /// Where the active definitions came from, for the Profile card.
     public var activeOriginDescription: String {
-        guard case .directory(_, _, let origin) = registry.snapshot.source else { return "Built in" }
-        return origin.hasPrefix(Self.originPrefix) ? "Laptop" : "GitHub"
+        guard case .directory(_, _, let origin) = registry.snapshot.source else { return "Comes with the app" }
+        return origin.hasPrefix(Self.originPrefix) ? "From your computer" : "From GitHub"
     }
 
     static let originPrefix = "laptop:"
@@ -239,7 +239,7 @@ public final class DefinitionSync {
         } catch let failure as Failure {
             return record(.init(.failed(failure.reason)))
         } catch {
-            return record(.init(.failed("could not reach the laptop (\(error.localizedDescription))")))
+            return record(.init(.failed("could not reach your computer (\(error.localizedDescription))")))
         }
     }
 
@@ -337,12 +337,12 @@ public final class DefinitionSync {
     /// does not know the route yet (404) simply has no plans.
     private func pullWeekPlans(from endpoint: ProgressEndpoint) async throws -> [String] {
         guard let request = endpoint.request(path: "/v1/week-plans") else {
-            throw Failure(reason: "the laptop address is not a valid URL")
+            throw Failure(reason: "the address of your computer is not valid")
         }
         let response = try await transport.send(request)
         if response.statusCode == 404 { return [] }
         guard response.statusCode == 200 else {
-            throw Failure(reason: "the laptop answered \(response.statusCode) to the week plans")
+            throw Failure(reason: "your computer answered \(response.statusCode) to the week plans")
         }
         guard let plans = try? JSONDecoder().decode([WeekPlan].self, from: response.body) else {
             throw Failure(reason: "the week plans are not readable")
@@ -398,7 +398,7 @@ public final class DefinitionSync {
               response.statusCode == 200 else { return unchanged }
         guard let body = try? JSONSerialization.jsonObject(with: response.body) as? [String: Any],
               let files = body["workouts"] as? [[String: Any]] else {
-            unchanged.refused = ["The laptop's workouts are not readable"]
+            unchanged.refused = ["The workouts on your computer are not readable"]
             return unchanged
         }
         // A session may have started while the request was in flight.
@@ -426,13 +426,13 @@ public final class DefinitionSync {
 
     private func fetchIndex(from endpoint: ProgressEndpoint) async throws -> [DefinitionOffer] {
         guard var request = endpoint.request(path: "/v1/definitions") else {
-            throw Failure(reason: "the laptop address is not a valid URL")
+            throw Failure(reason: "the address of your computer is not valid")
         }
         request.setValue(Self.contentLevel, forHTTPHeaderField: Self.contentHeader)
         let response = try await transport.send(request)
         guard response.statusCode == 200 else {
-            if response.statusCode == 401 { throw Failure(reason: "pair this phone again (the laptop answered 401)") }
-            throw Failure(reason: "the laptop answered \(response.statusCode) to the definitions index")
+            if response.statusCode == 401 { throw Failure(reason: "connect this phone again (your computer answered 401)") }
+            throw Failure(reason: "your computer answered \(response.statusCode) to the definitions index")
         }
         guard let offers = try? JSONDecoder().decode([DefinitionOffer].self, from: response.body) else {
             throw Failure(reason: "the definitions index is not readable")
@@ -443,11 +443,11 @@ public final class DefinitionSync {
     private func download(_ offer: DefinitionOffer, from endpoint: ProgressEndpoint) async throws -> Data {
         let id = offer.id.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(CharacterSet(charactersIn: "/"))) ?? offer.id
         guard let request = endpoint.request(path: "/v1/definitions/\(offer.kind)/\(id)") else {
-            throw Failure(reason: "the laptop address is not a valid URL")
+            throw Failure(reason: "the address of your computer is not valid")
         }
         let response = try await transport.send(request)
         guard response.statusCode == 200 else {
-            throw Failure(reason: "the laptop answered \(response.statusCode) for \(offer.kind)/\(offer.id)")
+            throw Failure(reason: "your computer answered \(response.statusCode) for \(offer.kind)/\(offer.id)")
         }
         guard ContentHash.hex(response.body) == offer.sha256.lowercased() else {
             throw Failure(reason: "\(offer.kind)/\(offer.id) does not match the hash the index promised")

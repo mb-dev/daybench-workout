@@ -152,6 +152,12 @@ public struct SessionState: Codable, Sendable, Equatable {
         set { heartRateSamplesStorage = newValue }
     }
     public var cardio: CardioLedger = CardioLedger()
+    /// Seconds the athlete added to (or took from) the running rest. Not in
+    /// states saved by older builds.
+    public var restAdjustmentSeconds: Int?
+    /// When this copy was written; set on stored copies only. Dates work a
+    /// killed app left unfinished.
+    public var savedAt: Date?
     /// The item whose duration-effort stopwatch is running, if any.
     public var stopwatchItemID: String?
     public var stopwatchStartedAt: Date?

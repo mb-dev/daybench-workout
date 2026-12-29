@@ -132,7 +132,7 @@ final class CoachWorkoutFlowTests: XCTestCase {
         context = CoachContext.current(engine: driver.engine, today: nil)
         let name = try XCTUnwrap(context.exercise)
         XCTAssertEqual(context.sets?.count, 1)
-        XCTAssertTrue(context.sets?.first?.hasPrefix("\(name): 135 lbs") == true, "\(context.sets ?? [])")
+        XCTAssertTrue(context.sets?.first?.hasPrefix("\(name): 135 lb") == true, "\(context.sets ?? [])")
         XCTAssertTrue(context.summary.contains("1 set logged"), context.summary)
         XCTAssertTrue(driver.discardSession())
         XCTAssertNil(CoachContext.current(engine: driver.engine, today: nil).exercise)

@@ -22,10 +22,12 @@ public extension SessionEngine {
             SessionStateStore.clear()
             return nil
         }
-        return ResumeOffer(workoutName: saved.plan.name)
+        return ResumeOffer(workoutName: saved.plan.dayName)
     }
 
-    /// The athlete declined the resume offer.
+    /// "End workout" on the question after a restart: what was logged stays
+    /// in history, the same as "Save and finish". Only a workout with
+    /// nothing in it disappears.
     @discardableResult
     func declineResumeOffer() -> SessionReapResult? {
         guard let saved = SessionStateStore.load() else { return nil }
@@ -57,6 +59,7 @@ public extension SessionEngine {
         isFinalized = false
         groups = StepGroups.groups(for: saved.plan)
         var restored = saved
+        restored.savedAt = nil
         restored.groupIndex = min(max(0, saved.groupIndex), max(0, groups.count - 1))
         // A tempo that was mid-run when the app died resumes paused —
         // the athlete taps ▶ to continue, never a timer running "behind"
@@ -107,6 +110,7 @@ public extension SessionEngine {
         }
 
         let servedCardioSeconds = saved.cardioSeconds(now: clock.now())
+        let ended = keepUnsavedWork(of: saved, in: session)
         let lastLoggedDate = session.loggedSets.map(\.date).max()
         let hasLoggedOutcomes = lastLoggedDate != nil || servedCardioSeconds > 0
 
@@ -123,10 +127,47 @@ public extension SessionEngine {
         let secondsFromLogged = lastLoggedDate.map { max(0, Int($0.timeIntervalSince(session.date))) } ?? 0
         let duration = max(secondsFromLogged, servedCardioSeconds)
         session.durationSeconds = duration
-        session.endedEarly = saved.endedEarly(loggedItemIDs: Set(session.loggedSets.compactMap(\.plannedItemID)))
+        session.endedEarly = ended.endedEarly(loggedItemIDs: Set(session.loggedSets.compactMap(\.plannedItemID)))
         session.isComplete = true
         recorder.persistHeartRate(samples: saved.heartRateSamples, session: session)
         _ = recorder.save(action: "Could not finalize partial in-flight session")
         return .finalizedPartial(durationSeconds: duration)
+    }
+
+    /// Writes what only the in-flight state knows: the confirmed sets of a
+    /// circuit round that was not complete yet, a drill whose timer ran, the
+    /// time served on a timed step and the cardio of the whole workout.
+    /// Returns the state after that; the engine itself is left as it was.
+    private func keepUnsavedWork(of saved: SessionState, in session: WorkoutSession) -> SessionState {
+        let live = (state: state, session: activeSession, groups: groups, finalized: isFinalized, win: liveWin)
+        defer {
+            state = live.state
+            activeSession = live.session
+            groups = live.groups
+            isFinalized = live.finalized
+            liveWin = live.win
+        }
+        state = saved
+        activeSession = session
+        groups = StepGroups.groups(for: saved.plan)
+        // Nothing here is a step of a running workout: no alerts, no Watch.
+        isFinalized = true
+        // When the work was done, not when the question was answered.
+        let date = saved.savedAt ?? saved.groupStartedAt ?? saved.startedAt
+
+        if case .stations = currentGroup, hasPersistableRoundWork {
+            _ = persistCurrentRound(requireAll: false, at: date)
+        }
+        if let item = currentItem, hasTempoProgress(item) {
+            _ = persistTempo(item: item, fullCreditIfIdle: false, at: date)
+        }
+        // A hold that was still running is not work on its own.
+        if let item = currentItem, item.prescription == .timed,
+           saved.plan.timedCountsAsCardio(item) || !session.loggedSets.isEmpty {
+            finalizeCurrentTimedExercise(at: date)
+        }
+        let ended = state ?? saved
+        recorder.persistCardioLog(ledger: ended.cardio, session: session)
+        return ended
     }
 }

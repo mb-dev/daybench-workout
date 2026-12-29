@@ -90,11 +90,22 @@ public class WorkoutSession {
         set { planData = newValue.flatMap { try? JSONEncoder().encode($0) } }
     }
 
+    /// The workout's name as screens show it.
+    public var displayName: String { SessionPlan.displayName(ofStored: workoutName) }
+
     public var loggedSets: [LoggedSet] {
         rounds.flatMap(\.sets)
     }
 
     public var totalSets: Int { loggedSets.count }
+
+    /// Rounds the athlete went round: only a workout done in rounds has
+    /// them. Sets of one exercise after another are sets, not rounds.
+    public var countedRounds: Int {
+        guard plan?.ordering != .slotMajor else { return 0 }
+        let count = Set(rounds.map(\.roundNumber)).count
+        return count > 1 ? count : 0
+    }
 
     public var hardSetCount: Int {
         loggedSets.filter(\.contributesToHardSetVolume).count

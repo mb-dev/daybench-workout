@@ -9,11 +9,11 @@ final class ExerciseGoalTests: XCTestCase {
 
     func testLoadGoalReportsTheBestSetAtTheGoalRepsAndWhatIsLeft() {
         let goal = ExerciseGoal(exerciseID: "barbell-back-squat", kind: .load, load: 225, unit: .lbs, effort: 5)
-        XCTAssertEqual(goal.targetText(effortLabel: "reps"), "225 lbs × 5 reps")
+        XCTAssertEqual(goal.targetText(effortLabel: "reps"), "225 lb × 5 reps")
 
         let status = goal.status(attempts: [attempt(135, 8), attempt(185, 5), attempt(205, 3)], effortLabel: "reps")
         XCTAssertFalse(status.isReached)
-        XCTAssertEqual(status.detail, "Best for 5+ reps: 185 lbs · 40 lbs to go")
+        XCTAssertEqual(status.detail, "Best for 5+ reps: 185 lb · 40 lb to go")
         XCTAssertEqual(status.fraction ?? 0, 185.0 / 225.0, accuracy: 0.001)
     }
 
@@ -21,7 +21,7 @@ final class ExerciseGoalTests: XCTestCase {
         let goal = ExerciseGoal(exerciseID: "barbell-back-squat", kind: .load, load: 225, unit: .lbs, effort: 5)
         let status = goal.status(attempts: [attempt(225, 3)], effortLabel: "reps")
         XCTAssertFalse(status.isReached)
-        XCTAssertEqual(status.detail, "No set of 5+ reps yet · best 225 lbs × 3")
+        XCTAssertEqual(status.detail, "No set of 5+ reps yet · best 225 lb × 3")
     }
 
     func testGoalIsReachedOnTheFirstDayItWasMet() {
@@ -39,14 +39,14 @@ final class ExerciseGoalTests: XCTestCase {
         XCTAssertEqual(goal.targetText(effortLabel: "reps"), "bodyweight × 5 reps")
         let assisted = goal.status(attempts: [attempt(-70, 6), attempt(-50, 5)], effortLabel: "reps")
         XCTAssertFalse(assisted.isReached)
-        XCTAssertEqual(assisted.detail, "Best for 5+ reps: assist 50 lbs · 50 lbs to go")
+        XCTAssertEqual(assisted.detail, "Best for 5+ reps: assist 50 lb · 50 lb to go")
         XCTAssertNil(assisted.fraction, "a ratio across zero would mislead")
         XCTAssertTrue(goal.status(attempts: [attempt(0, 5)], effortLabel: "reps").isReached)
 
         let weighted = ExerciseGoal(exerciseID: "dip", kind: .bodyweight, load: 25, unit: .lbs, effort: 5)
-        XCTAssertEqual(weighted.targetText(effortLabel: "reps"), "+25 lbs × 5 reps")
+        XCTAssertEqual(weighted.targetText(effortLabel: "reps"), "+25 lb × 5 reps")
         let easier = ExerciseGoal(exerciseID: "dip", kind: .bodyweight, load: -30, unit: .lbs, effort: 6)
-        XCTAssertEqual(easier.targetText(effortLabel: "reps"), "assist 30 lbs × 6 reps")
+        XCTAssertEqual(easier.targetText(effortLabel: "reps"), "assist 30 lb × 6 reps")
     }
 
     func testEffortGoalForATimedHold() {

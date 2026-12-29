@@ -227,3 +227,16 @@ public struct Exercise: Identifiable, Sendable, Equatable {
         howTo.map { WeightUnit.localizedAuthoredText($0, displayUnit: displayUnit) }
     }
 }
+
+public extension Exercise {
+    /// Whether the logged weight is one of the two dumbbells held, so the
+    /// number says "each". The catalog lists dumbbells without a count; a
+    /// move done with one says so in its name, or can also take a kettlebell.
+    var logsOneOfTwoDumbbells: Bool {
+        guard equipment.contains(.dumbbell), !equipment.contains(.kettlebell) else { return false }
+        let oneWeight = ["single", "one-arm", "one arm", "1-arm", "goblet", "pullover", "overhead dumbbell triceps",
+                         "elbow-on-knee", "supported dumbbell split"]
+        let name = name.lowercased()
+        return !oneWeight.contains { name.contains($0) } || name.contains("single-leg")
+    }
+}

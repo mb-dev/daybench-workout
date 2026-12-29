@@ -88,10 +88,11 @@ public final class SessionRecorder {
         storageRound: Int,
         startedAt: Date,
         session: WorkoutSession,
-        sets: [(item: PlannedItem, exercise: Exercise?, entry: EntryState, fields: [ExerciseLoadInput])]
+        sets: [(item: PlannedItem, exercise: Exercise?, entry: EntryState, fields: [ExerciseLoadInput])],
+        at date: Date? = nil
     ) -> Bool {
         guard let modelContext, !sets.isEmpty else { return true }
-        let completedAt = clock.now()
+        let completedAt = date ?? clock.now()
         let round = WorkoutRound(roundNumber: storageRound, startedAt: startedAt)
         round.finish(at: completedAt)
         round.session = session
@@ -161,8 +162,10 @@ public final class SessionRecorder {
         measuredTempo: TempoState?,
         storageRound: Int,
         roundStartedAt: Date,
-        session: WorkoutSession
+        session: WorkoutSession,
+        at date: Date? = nil
     ) -> Bool {
+        let date = date ?? clock.now()
         let sets = tempoSets(
             item: item,
             exercise: exercise,
@@ -171,10 +174,11 @@ public final class SessionRecorder {
             totalPasses: totalPasses,
             recordedDurations: recordedDurations,
             measuredTempo: measuredTempo,
-            date: clock.now()
+            date: date
         )
         return insert(
             sets,
+            at: date,
             storageRound: storageRound,
             roundStartedAt: roundStartedAt,
             session: session,
@@ -194,11 +198,13 @@ public final class SessionRecorder {
         completed: Bool,
         storageRound: Int,
         roundStartedAt: Date,
-        session: WorkoutSession
+        session: WorkoutSession,
+        at date: Date? = nil
     ) -> Bool {
         guard servedSeconds > 0 else { return true }
+        let date = date ?? clock.now()
         let set = makeLoggedSet(
-            date: clock.now(),
+            date: date,
             item: item,
             exercise: exercise,
             fields: [.number(id: LoggedSetField.repsID, label: "reps", value: completed ? 1 : 0)],
@@ -207,6 +213,7 @@ public final class SessionRecorder {
         )
         return insert(
             [set],
+            at: date,
             storageRound: storageRound,
             roundStartedAt: roundStartedAt,
             session: session,
@@ -216,6 +223,7 @@ public final class SessionRecorder {
 
     private func insert(
         _ sets: [LoggedSet],
+        at date: Date,
         storageRound: Int,
         roundStartedAt: Date,
         session: WorkoutSession,
@@ -223,7 +231,7 @@ public final class SessionRecorder {
     ) -> Bool {
         guard let modelContext, !sets.isEmpty else { return true }
         let round = findOrCreateRound(number: storageRound, in: session, startedAt: roundStartedAt)
-        round.finish(at: clock.now())
+        round.finish(at: date)
         for set in sets {
             set.round = round
             round.sets.append(set)
@@ -504,7 +512,7 @@ public final class SessionRecorder {
     ) -> Bool {
         for set in sets {
             set.applyEdit(
-                fieldDrafts: correction.fieldDrafts,
+                fieldDrafts: correction.fieldDrafts(for: set.side),
                 displayUnit: correction.displayUnit,
                 note: correction.note
             )

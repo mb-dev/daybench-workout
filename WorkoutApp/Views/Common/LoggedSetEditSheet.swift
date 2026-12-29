@@ -7,6 +7,9 @@ struct LoggedSetEditSheet: View {
     let set: LoggedSet
     let linkedSets: [LoggedSet]
     var onSubmit: ((LoggedSetCorrection) -> Bool)? = nil
+    /// Told that the set should go. The caller removes it once the sheet is
+    /// closed, because the sheet reads the set until then.
+    let onRemove: () -> Void
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -24,18 +27,23 @@ struct LoggedSetEditSheet: View {
     @State private var saveError: String?
 
     private let unit = WeightUnit.current
+    private let group: LoggedSetEditGroup?
 
     init(
         set: LoggedSet,
         linkedSets: [LoggedSet] = [],
-        onSubmit: ((LoggedSetCorrection) -> Bool)? = nil
+        onSubmit: ((LoggedSetCorrection) -> Bool)? = nil,
+        onRemove: @escaping () -> Void
     ) {
+        self.onRemove = onRemove
         self.set = set
         self.linkedSets = linkedSets
         self.onSubmit = onSubmit
         let unit = WeightUnit.current
-        let drafts = set.editorDrafts(displayUnit: unit)
-        let fields = set.editorFields(drafts: drafts, displayUnit: unit)
+        let group = LoggedSetEditGroup(sets: [set] + linkedSets, displayUnit: unit)
+        self.group = group
+        let drafts = group?.editorDrafts(displayUnit: unit) ?? [:]
+        let fields = group?.editorFields(drafts: drafts, displayUnit: unit) ?? []
         _selectedFieldID = State(initialValue: fields.first?.id ?? LoggedSetEditFieldID.field(LoggedSetField.repsID))
         _fieldDrafts = State(initialValue: drafts)
         _noteText = State(initialValue: set.note ?? "")
@@ -44,34 +52,40 @@ struct LoggedSetEditSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Button {
-                showingExercisePicker = true
-            } label: {
-                Label("Change exercise", systemImage: "arrow.triangle.2.circlepath")
-                    .sessionFont(12, weight: .semibold)
-                    .foregroundStyle(Theme.matched)
-            }
-            .padding(.top, 8)
-
             ExerciseEntryEditorView(
                 title: selectedExercise?.name ?? set.exerciseName,
-                subtitles: ["Edit logged set"] + measurementPrompt,
+                subtitles: ["Correct this set"] + measurementPrompt,
                 fields: editorFields,
+                validationMessage: problem,
                 selectedFieldID: $selectedFieldID,
                 draft: $typingDraft,
                 noteText: $noteText,
+                isConfirmEnabled: problem == nil,
                 onFieldChanged: applyDraft(fieldID:draft:),
                 onConfirm: save,
                 onDismiss: { dismiss() }
             )
+            AdaptiveRow(stackedSpacing: 0) {
+                Button("Change exercise") { showingExercisePicker = true }
+                    .buttonStyle(.app(.quiet))
+                Button("Remove set", role: .destructive) {
+                    onRemove()
+                    dismiss()
+                }
+                .buttonStyle(.app(.destructive))
+                .accessibilityIdentifier("remove-set")
+            }
+            .padding(.horizontal)
+            .padding(.bottom, 4)
         }
+        .background(Theme.bg)
         .sheet(isPresented: $showingExercisePicker) {
             ExercisePickerView(
                 selectedExerciseID: $selectedExerciseID,
                 policy: .compatibleCorrections(sourceExerciseID: set.exerciseID)
             )
         }
-        .alert("Could Not Save Correction", isPresented: Binding(
+        .alert("Not saved", isPresented: Binding(
             get: { saveError != nil },
             set: { if !$0 { saveError = nil } }
         )) {
@@ -82,12 +96,16 @@ struct LoggedSetEditSheet: View {
     }
 
     private var editorFields: [ExerciseEntryEditorField] {
-        return set.editorFields(drafts: fieldDrafts, displayUnit: unit)
+        group?.editorFields(drafts: fieldDrafts, displayUnit: unit) ?? []
+    }
+
+    private var problem: String? {
+        group?.problem(drafts: fieldDrafts, displayUnit: unit)
     }
 
     /// What the measurement's number means, shown when the set has one.
     private var measurementPrompt: [String] {
-        guard editorFields.contains(where: { $0.id == LoggedSetEditFieldID.measurement }),
+        guard editorFields.contains(where: { $0.id.hasSuffix(LoggedSetEditFieldID.measurement) }),
               let prompt = Catalog.exercise(id: set.exerciseID)?.measurement?.prompt else { return [] }
         return [prompt]
     }
@@ -109,7 +127,7 @@ struct LoggedSetEditSheet: View {
         )
         if let onSubmit {
             guard onSubmit(correction) else {
-                saveError = "The workout correction could not be saved."
+                saveError = "The correction could not be saved. Try again."
                 return
             }
         } else {
@@ -155,7 +173,7 @@ struct ExercisePickerView: View {
                             Text(exercise.name)
                             Text(exercise.pattern)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.dim)
                         }
                         Spacer()
                         if exercise.id == selectedExerciseID {
@@ -163,7 +181,7 @@ struct ExercisePickerView: View {
                         }
                     }
                 }
-                .foregroundStyle(.primary)
+                .foregroundStyle(Theme.ink)
             }
             .searchable(text: $searchText, prompt: "Exercise name")
             .navigationTitle("Change Exercise")

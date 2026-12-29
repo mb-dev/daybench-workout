@@ -6,7 +6,7 @@ import WorkoutFlow
 /// Pairing before there is a program, and what the computer turned out to
 /// have. The first screen goes away by itself once a program is chosen.
 struct ConnectComputerView: View {
-    private static let setupURL = URL(string: "https://github.com/mb-dev/daybench-workout#add-your-computer-and-a-coach")!
+    private static let setupURL = URL(string: "https://github.com/mb-dev/daybench-workout/blob/main/docs/connect-your-computer.md")!
 
     @Binding var openedLink: URL?
     let onPicked: (String) -> Void
@@ -79,7 +79,7 @@ struct ConnectComputerView: View {
                 .sessionFont(14)
                 .foregroundStyle(Theme.ink)
             ForEach(FirstRun.addedPrograms()) { program in
-                CTAButton(title: program.name, isProminent: false) { onPicked(program.id) }
+                CTAButton(title: program.name, rank: .second) { onPicked(program.id) }
             }
         }
     }
@@ -88,11 +88,11 @@ struct ConnectComputerView: View {
 
     private var introduction: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Your computer runs a small free program that keeps your training plan and log. The phone and the computer both need Tailscale, a free private network, signed in to the same account. When it is set up, the computer shows a pairing code and a link.")
+            Text("Your Mac keeps your program and your log. Set it up once, which takes some typing; then it shows a code for this phone to scan.")
                 .sessionFont(14)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Link("How to set up the computer", destination: Self.setupURL)
+            Link("Set up your Mac, step by step", destination: Self.setupURL)
                 .sessionFont(14, weight: .semibold)
                 .underline()
                 .foregroundStyle(Theme.ink)
@@ -119,7 +119,7 @@ struct ConnectComputerView: View {
                 .foregroundStyle(Theme.missed)
                 .fixedSize(horizontal: false, vertical: true)
             if let retry {
-                Text("Check that:\n• the computer is on, awake and running the program\n• Tailscale is on, on both, with the same account")
+                Text("Check that:\n• the computer is on and awake\n• Tailscale is on, on both, with the same account")
                     .sessionFont(13)
                     .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
@@ -139,7 +139,7 @@ struct ConnectComputerView: View {
                 .foregroundStyle(Theme.dim)
             CTAButton(title: "Start the ready-made program", action: onReadyMade)
                 .accessibilityIdentifier("connect-ready-made")
-            CTAButton(title: "Check again", isProminent: false, action: load)
+            CTAButton(title: "Check again", rank: .second, action: load)
         }
         .fixedSize(horizontal: false, vertical: true)
     }
@@ -147,7 +147,7 @@ struct ConnectComputerView: View {
     private func pair(with text: String) {
         guard let link = PairLink(text) else {
             step = .pairing
-            return pairing.reject("That is not a pairing link.")
+            return pairing.reject("That link does not connect a computer. Make a new one on your computer.")
         }
         pair(link)
     }

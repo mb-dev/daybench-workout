@@ -9,6 +9,7 @@ import importlib.util
 import io
 import json
 import os
+import shutil
 import stat
 import sys
 import tempfile
@@ -174,6 +175,64 @@ class TokenTests(ServerTestCase):
 
     def test_healthz_needs_no_token(self):
         self.assertEqual(self.request("GET", "/healthz")[0], 200)
+
+
+class RemovalTests(ServerTestCase):
+    def setUp(self):
+        super().setUp()
+        self.paired = {"Authorization": "Bearer " + self.httpd.pairing.redeem(self.httpd.pairing.make_code(), "Test phone")}
+
+    def remove(self, path, headers=None):
+        return self.request("DELETE", f"/v1/documents/{path}", headers=headers)
+
+    def test_a_removed_document_is_kept_aside_and_leaves_the_index_and_summary(self):
+        body = encode({"id": "w1", "date": "2026-11-06T08:00:00Z", "weight": {"value": 181.5, "unit": "lbs"}})
+        self.post("bodyweight", "w1", body)
+        self.post("sessions", "s1", encode(session_doc()))
+        status, data = self.remove("bodyweight/w1", self.paired)
+        self.assertEqual((status, json.loads(data)), (200, {"id": "w1", "removed": True}))
+        _, index = self.request("GET", "/v1/index")
+        self.assertEqual([entry["id"] for entry in json.loads(index)], ["s1"])
+        self.assertNotIn("181.5", (self.data_dir / "SUMMARY.md").read_text())
+        self.assertNotIn("w1", (self.data_dir / "index.json").read_text())
+        kept = list((self.data_dir / "removed" / "bodyweight").iterdir())
+        self.assertEqual([path.read_bytes() for path in kept], [body])
+        self.assertEqual(self.request("GET", "/v1/documents/bodyweight/w1")[0], 404)
+        self.assertEqual(server.Store(self.data_dir).index(), json.loads(index), "it stays away after a restart")
+
+    def test_removing_twice_or_something_unknown_changes_nothing(self):
+        self.post("sessions", "s1", encode(session_doc()))
+        self.remove("sessions/s1", self.paired)
+        for path in ("sessions/s1", "cardio/never"):
+            status, data = self.remove(path, self.paired)
+            self.assertEqual((status, json.loads(data)["removed"]), (200, False))
+
+    def test_the_same_document_removed_twice_keeps_both_copies(self):
+        for _ in range(2):
+            self.post("sessions", "s1", encode(session_doc()))
+            self.remove("sessions/s1", self.paired)
+        self.assertEqual(len(list((self.data_dir / "removed" / "sessions").iterdir())), 2)
+
+    def test_only_a_paired_phone_may_remove(self):
+        self.post("sessions", "s1", encode(session_doc()))
+        for headers in (None, {"Authorization": "Bearer wrong"}):
+            self.assertEqual(self.remove("sessions/s1", headers)[0], 401)
+        self.assertTrue((self.data_dir / "sessions" / "s1.json").exists())
+
+    def test_nothing_but_a_document_can_be_removed(self):
+        for path in ("programs/x", "sessions/..", "sessions/.x"):
+            self.assertEqual(self.remove(path, self.paired)[0], 400, path)
+        self.assertEqual(self.request("DELETE", "/v1/athlete", headers=self.paired)[0], 404)
+
+
+class EmptiedFolderTests(ServerTestCase):
+    def test_files_gone_from_the_disk_leave_the_index_and_can_be_sent_again(self):
+        body = encode(session_doc())
+        self.post("sessions", "s1", body)
+        shutil.rmtree(self.data_dir)
+        self.assertEqual(json.loads(self.request("GET", "/v1/index")[1]), [])
+        self.assertEqual(self.post("sessions", "s1", body)[0], 201)
+        self.assertEqual((self.data_dir / "sessions" / "s1.json").read_bytes(), body)
 
 
 class IndexAndSummaryTests(ServerTestCase):

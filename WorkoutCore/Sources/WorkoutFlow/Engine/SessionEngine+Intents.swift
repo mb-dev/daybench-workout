@@ -321,7 +321,7 @@ public extension SessionEngine {
         advance()
     }
 
-    internal func persistCurrentRound(requireAll: Bool) -> Bool {
+    internal func persistCurrentRound(requireAll: Bool, at date: Date? = nil) -> Bool {
         guard let state, case .stations(let round, let indices) = currentGroup else { return true }
         guard let activeSession else { return true }
         let records = indices.compactMap { index -> (PlannedItem, Exercise?, EntryState, [ExerciseLoadInput])? in
@@ -344,7 +344,8 @@ public extension SessionEngine {
             storageRound: StorageRounds.storageRound(forPlanRound: round),
             startedAt: state.groupStartedAt ?? clock.now(),
             session: activeSession,
-            sets: records.map { (item: $0.0, exercise: $0.1, entry: $0.2, fields: $0.3) }
+            sets: records.map { (item: $0.0, exercise: $0.1, entry: $0.2, fields: $0.3) },
+            at: date
         )
         if persisted { publishLiveWin(for: records.map(\.0)) }
         return persisted
@@ -755,17 +756,19 @@ public extension SessionEngine {
 
     /// Every persisted set behind one finished occurrence. Guided
     /// per-side exercises have two linked rows that must be edited as one.
+    /// A sets-by-sets day stores one round per confirmed set, so several
+    /// rounds carry the same number: look in all of them.
     func loggedSets(for item: PlannedItem) -> [LoggedSet] {
         guard let activeSession, item.role != .rest else { return [] }
         let storageRound = StorageRounds.storageRound(forPlanRound: item.round)
         return activeSession.rounds
-            .first { $0.roundNumber == storageRound }?
-            .sets
+            .filter { $0.roundNumber == storageRound }
+            .flatMap(\.sets)
             .filter { $0.plannedItemID == item.id }
             .sorted { lhs, rhs in
                 if lhs.side == rhs.side { return lhs.date < rhs.date }
                 return lhs.side == .left
-            } ?? []
+            }
     }
 
     /// The persisted strength set behind a finished station row. Tempo
@@ -787,6 +790,47 @@ public extension SessionEngine {
         guard let set = loggedSet(for: item) else { return }
         recorder.editLoggedSet(set, loadValue: loadValue, reps: reps, note: note, clearNote: clearNote)
         republish()
+    }
+
+    /// Takes a finished set out of the workout. Its row then reads as not
+    /// done, and the walk stays where it is.
+    @discardableResult
+    func removeLoggedSets(for item: PlannedItem) -> Bool {
+        let sets = loggedSets(for: item)
+        guard !sets.isEmpty, let state, !isFinalized, let modelContext else { return false }
+        let entry = state[entry: item.id]
+        do {
+            let removed = try LoggedSetCorrectionService(modelContext: modelContext).remove(sets)
+            removalUndo = RemovalUndo(removed: removed, itemID: item.id, entry: entry, groupIndex: state.groupIndex)
+        } catch {
+            recorder.persistenceError = "Could not remove the set. Try again."
+            return false
+        }
+        skipUndo = nil
+        mutateState { $0[entry: item.id].status = .skipped }
+        republish()
+        return true
+    }
+
+    /// Until the next set is logged or skipped, like "Undo skip".
+    var canUndoRemoval: Bool {
+        guard let removalUndo, let state, !isFinalized else { return false }
+        return state.groupIndex == removalUndo.groupIndex
+    }
+
+    @discardableResult
+    func undoRemoval() -> Bool {
+        guard canUndoRemoval, let undo = removalUndo, let modelContext else { return false }
+        do {
+            try LoggedSetCorrectionService(modelContext: modelContext).restore(undo.removed)
+        } catch {
+            recorder.persistenceError = "Could not bring the set back. Try again."
+            return false
+        }
+        removalUndo = nil
+        mutateState { $0[entry: undo.itemID] = undo.entry }
+        republish()
+        return true
     }
 
     /// Tri-state judgment of one persisted round's set against the prior

@@ -62,6 +62,9 @@ public class CardioSessionLog {
         self.events = events
     }
 
+    /// The workout's name as screens show it.
+    public var displayName: String { SessionPlan.displayName(ofStored: workoutName) }
+
     public var source: CardioLogSource {
         get { CardioLogSource(rawValue: sourceRawValue) ?? .iphone }
         set { sourceRawValue = newValue.rawValue }

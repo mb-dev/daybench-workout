@@ -12,33 +12,30 @@ enum WatchConnectionState: Equatable {
     case connected
     case pausedWaitingForPhone
     case failed(String)
+}
 
-    var label: String? {
-        switch self {
-        case .idle: "Watch not connected"
-        case .starting: "Starting Watch…"
-        case .needsPermissions: "Watch needs permissions"
-        case .connected: "Watch connected"
-        case .pausedWaitingForPhone: "Watch paused — reconnecting"
-        case .failed: "Watch unavailable"
-        }
-    }
+/// The line about the Watch at the top of a running workout.
+struct WatchWorkoutStatus: Equatable {
+    var text: String
+    /// Tapping it connects again, or asks for what is missing.
+    var canConnect: Bool
 
-    var canRetry: Bool {
-        switch self {
-        case .idle, .needsPermissions, .pausedWaitingForPhone, .failed: true
-        case .starting, .connected: false
-        }
-    }
-
-    var systemImage: String {
-        switch self {
-        case .idle: "applewatch"
-        case .starting: "applewatch.radiowaves.left.and.right"
-        case .needsPermissions: "heart.slash"
-        case .connected: "applewatch.radiowaves.left.and.right"
-        case .pausedWaitingForPhone: "wifi.slash"
-        case .failed: "exclamationmark.triangle"
+    /// Nothing to say without a paired Watch, and nothing while heart rate
+    /// arrives: the number next to the clock says it.
+    init?(isPaired: Bool, state: WatchConnectionState, freshness: HeartRateFreshness) {
+        guard isPaired else { return nil }
+        switch state {
+        case .needsPermissions: (text, canConnect) = ("Add heart rate", true)
+        case .idle, .pausedWaitingForPhone, .failed: (text, canConnect) = ("Watch not connected", true)
+        case .starting: (text, canConnect) = ("Connecting Watch…", false)
+        case .connected:
+            canConnect = false
+            switch freshness {
+            case .recent: return nil
+            case .acquiring: text = "Reading heart rate…"
+            case .delayed: text = "Heart rate delayed"
+            case .unavailable: text = "No heart rate"
+            }
         }
     }
 }
@@ -52,6 +49,11 @@ enum WatchConnectionState: Equatable {
 final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
     static let shared = HeartRateMirroringCoordinator()
 
+    var workoutStatus: WatchWorkoutStatus? {
+        WatchWorkoutStatus(isPaired: isWatchPaired, state: connectionState, freshness: heartRateFreshness)
+    }
+
+    private(set) var isWatchPaired = false
     var isMirroring = false
     var statusText = "Not connected"
     var errorMessage: String?
@@ -102,16 +104,7 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
         super.init()
     }
 
-    /// Call once at app launch — arms the mirroring handoff and requests
-    /// the HealthKit authorization it needs, best-effort (a failure here
-    /// just means mirroring won't attach later; there's no user-facing
-    /// action to retry from the phone side since the watch always
-    /// initiates).
-    func prepareForMirroring() {
-        configureMirroringHandler()
-        Task { try? await requestAuthorizationIfNeeded() }
-    }
-
+    /// Call once at app launch. Asks for nothing.
     func configureMirroringHandler() {
         healthStore.workoutSessionMirroringStartHandler = { [weak self] mirroredSession in
             Task { @MainActor in
@@ -135,7 +128,39 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
         connectionLog = sessionID.flatMap(connectionLogStore.log(for:)) ?? WatchConnectionLog(startedAt: .now)
         automaticRetriesLeft = Self.automaticRetryBudget
         startCompanionHeartbeat()
-        attemptWatchLaunch(for: plan)
+        launchWatchUnlessItWouldAsk()
+    }
+
+    /// Someone without a Watch, or who has not turned heart rate on, sees no
+    /// question when a workout starts: "Add heart rate" asks.
+    private func launchWatchUnlessItWouldAsk() {
+        guard isWatchPaired else { return }
+        Task { @MainActor in
+            let mustAsk = await mustAskForHeartRate()
+            guard heartbeatTask != nil else { return }
+            if mustAsk {
+                connectionState = .needsPermissions
+            } else {
+                attemptWatchLaunch(for: activePlan)
+            }
+        }
+    }
+
+    private func mustAskForHeartRate() async -> Bool {
+        guard !hasRequestedAuthorization, HKHealthStore.isHealthDataAvailable() else { return false }
+        let status = try? await healthStore.statusForAuthorizationRequest(
+            toShare: Self.typesToShare, read: Self.typesToRead
+        )
+        return status == .shouldRequest
+    }
+
+    private func updateWatchPairing() {
+        let session = WCSession.default
+        let isPaired = session.activationState == .activated && session.isPaired
+        guard isPaired != isWatchPaired else { return }
+        isWatchPaired = isPaired
+        // The workout began before the phone knew about its Watch.
+        if isPaired, heartbeatTask != nil, connectionState == .idle { launchWatchUnlessItWouldAsk() }
     }
 
     /// Repeats the Watch launch handshake without replacing the phone-owned
@@ -493,19 +518,16 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
         connectionState = .connected
     }
 
+    private static let typesToShare: Set<HKSampleType> = [HKObjectType.workoutType()]
+    private static let typesToRead: Set<HKObjectType> = [HKObjectType.workoutType(), HKQuantityType(.heartRate)]
+
     private func requestAuthorizationIfNeeded() async throws {
         guard !hasRequestedAuthorization else { return }
         guard HKHealthStore.isHealthDataAvailable() else {
             throw HeartRateMirroringError.healthDataUnavailable
         }
 
-        let heartRateType = HKQuantityType.quantityType(forIdentifier: .heartRate)!
-        let typesToShare: Set<HKSampleType> = [HKObjectType.workoutType()]
-        let typesToRead: Set<HKObjectType> = [
-            HKObjectType.workoutType(),
-            heartRateType,
-        ]
-        try await healthStore.requestAuthorization(toShare: typesToShare, read: typesToRead)
+        try await healthStore.requestAuthorization(toShare: Self.typesToShare, read: Self.typesToRead)
         hasRequestedAuthorization = true
     }
 
@@ -722,11 +744,18 @@ extension HeartRateMirroringCoordinator: WCSessionDelegate {
         let message = (session.receivedApplicationContext["watchCompanionMessage"] as? Data)
             .flatMap(WatchCompanionMessageCodec.decode)
         Task { @MainActor in
+            self.updateWatchPairing()
             if let message { self.receiveCompanionMessage(message) }
             self.flushPendingHapticSchedule()
             self.flushPendingWatchSessionCard()
         }
     }
+
+    #if !targetEnvironment(macCatalyst)
+    nonisolated func sessionWatchStateDidChange(_ session: WCSession) {
+        Task { @MainActor in self.updateWatchPairing() }
+    }
+    #endif
 
     nonisolated func sessionDidBecomeInactive(_ session: WCSession) {}
 

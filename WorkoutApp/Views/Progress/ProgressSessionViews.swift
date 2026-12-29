@@ -34,6 +34,9 @@ struct WorkoutSessionDetailView: View {
     @State private var deleteError: String?
     @State private var editingSetTarget: CompletedSetEditTarget?
     @State private var isEditingRows = false
+    @State private var removingSetIDs: [String] = []
+    @State private var removedSets: RemovedLoggedSets?
+    @State private var removeError: String?
     private let unit = WeightUnit.current
 
     private var sortedTimings: [WorkoutActivityTiming] {
@@ -41,7 +44,8 @@ struct WorkoutSessionDetailView: View {
     }
 
     private var completedLoggedSets: [LoggedSet] {
-        knownLoggedSets.filter { $0.round?.session?.id == session.id }
+        // A removed set is gone from the store before the list above notices.
+        knownLoggedSets.filter { $0.modelContext != nil && $0.round?.session?.id == session.id }
     }
 
     private var completedRows: [SessionRow] {
@@ -49,6 +53,15 @@ struct WorkoutSessionDetailView: View {
     }
 
     private var completedSetRows: [SessionRow] {
+        // One exercise after another: its sets stand together under its name.
+        if session.plan?.ordering == .slotMajor {
+            let sets = completedLoggedSets.sorted { $0.date < $1.date }
+            let grouped = Dictionary(grouping: sets, by: \.exerciseID)
+            var seen = Set<String>()
+            return sets.map(\.exerciseID).filter { seen.insert($0).inserted }.flatMap { exerciseID in
+                completedRows(exerciseID: exerciseID, sets: grouped[exerciseID] ?? [])
+            }
+        }
         let grouped = Dictionary(grouping: completedLoggedSets) { set in
             set.round?.roundNumber ?? Int.max
         }
@@ -57,12 +70,25 @@ struct WorkoutSessionDetailView: View {
         }
     }
 
+    private func completedRows(exerciseID: String, sets: [LoggedSet]) -> [SessionRow] {
+        let groups = completedDisplayGroups(from: sets)
+        let header = SessionRow.header(HeaderRowModel(
+            id: "completed-header-\(session.id)-\(exerciseID)",
+            title: sets.first?.exerciseName ?? exerciseID,
+            detail: "\(groups.count) set\(groups.count == 1 ? "" : "s")",
+            placement: .done
+        ))
+        return [header] + groups.enumerated().map { index, group in
+            .exercise(completedExerciseRow(for: group, title: "Set \(index + 1)"))
+        }
+    }
+
     private var completedTimedRows: [SessionRow] {
         let timings = sortedTimings.filter { $0.kind == .timed }
         guard !timings.isEmpty else { return [] }
         let header = SessionRow.header(HeaderRowModel(
             id: "completed-header-timed-\(session.id)",
-            title: "Timed Blocks",
+            title: "Timed",
             detail: timings.reduce(0) { $0 + $1.durationSeconds }.durationText,
             placement: .done
         ))
@@ -111,16 +137,15 @@ struct WorkoutSessionDetailView: View {
             VStack(alignment: .leading, spacing: 20) {
                 if session.isComplete {
                     WorkoutCompletionHero(
-                        eyebrow: session.workoutName.uppercased(),
-                        title: "Complete",
+                        title: session.displayName,
                         durationSeconds: session.durationSeconds,
-                        roundCount: session.rounds.count,
+                        roundCount: session.countedRounds,
                         setCount: completedLoggedSets.count,
                         exerciseCount: completedExerciseCount,
                         date: session.date
                     )
                 } else {
-                    ScreenHeader(title: session.workoutName)
+                    ScreenHeader(title: session.displayName)
                 }
                 if session.isComplete, let workoutWins, !workoutWins.isEmpty {
                     WorkoutWinsCard(wins: workoutWins)
@@ -141,9 +166,7 @@ struct WorkoutSessionDetailView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar(session.displayName)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button(isEditingRows ? "Done" : "Edit") {
@@ -157,12 +180,12 @@ struct WorkoutSessionDetailView: View {
                     Button {
                         showingMetadataEditor = true
                     } label: {
-                        Label("Edit Details", systemImage: "pencil")
+                        Label("Edit details", systemImage: "pencil")
                     }
                     Button(role: .destructive) {
                         showingDeleteConfirm = true
                     } label: {
-                        Label("Delete Workout", systemImage: "trash")
+                        Label("Delete workout", systemImage: "trash")
                     }
                 } label: {
                     Label("Actions", systemImage: "ellipsis.circle")
@@ -173,12 +196,21 @@ struct WorkoutSessionDetailView: View {
             RecordMetadataEditor(session: session)
                 .presentationDragIndicator(.visible)
         }
-        .sheet(item: $editingSetTarget) { target in
+        .safeAreaInset(edge: .bottom) {
+            if removedSets != nil {
+                UndoBar(text: "Set removed", button: "Undo remove", id: "undo-remove", action: undoRemoval)
+            }
+        }
+        .sheet(item: $editingSetTarget, onDismiss: removeRequestedSets) { target in
             let sets = target.setIDs.compactMap { setID in
                 completedLoggedSets.first { $0.id == setID }
             }
             if let set = sets.first {
-                LoggedSetEditSheet(set: set, linkedSets: Array(sets.dropFirst()))
+                LoggedSetEditSheet(
+                    set: set,
+                    linkedSets: Array(sets.dropFirst()),
+                    onRemove: { removingSetIDs = target.setIDs }
+                )
                     .presentationDetents([.large])
                     .presentationDragIndicator(.visible)
             }
@@ -188,13 +220,21 @@ struct WorkoutSessionDetailView: View {
             isPresented: $showingDeleteConfirm,
             titleVisibility: .visible
         ) {
-            Button("Delete Workout", role: .destructive, action: deleteWorkout)
+            Button("Delete workout", role: .destructive, action: deleteWorkout)
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("This permanently deletes the workout, timing, sets, mobility entries, and linked cardio logs.")
         }
+        .alert("Not saved", isPresented: Binding(
+            get: { removeError != nil },
+            set: { if !$0 { removeError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(removeError ?? "")
+        }
         .alert(
-            "Could Not Delete Workout",
+            "Not deleted",
             isPresented: Binding(
                 get: { deleteError != nil },
                 set: { if !$0 { deleteError = nil } }
@@ -203,6 +243,27 @@ struct WorkoutSessionDetailView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(deleteError ?? "")
+        }
+    }
+
+    private func removeRequestedSets() {
+        let sets = completedLoggedSets.filter { removingSetIDs.contains($0.id) }
+        removingSetIDs = []
+        guard !sets.isEmpty else { return }
+        do {
+            removedSets = try LoggedSetCorrectionService(modelContext: modelContext).remove(sets)
+        } catch {
+            removeError = "The set could not be removed. Try again."
+        }
+    }
+
+    private func undoRemoval() {
+        guard let removedSets else { return }
+        do {
+            try LoggedSetCorrectionService(modelContext: modelContext).restore(removedSets)
+            self.removedSets = nil
+        } catch {
+            removeError = "The set could not be brought back. Try again."
         }
     }
 
@@ -274,7 +335,7 @@ struct WorkoutSessionDetailView: View {
 
     private func completedRoundTitle(_ roundNumber: Int) -> String {
         switch roundNumber {
-        case Int.max: "Logged Work"
+        case Int.max: "Logged"
         default: "Round \(roundNumber)"
         }
     }
@@ -308,14 +369,14 @@ struct WorkoutSessionDetailView: View {
             && completedTechniqueSubtitle(for: set) == completedTechniqueSubtitle(for: first)
     }
 
-    private func completedExerciseRow(for sets: [LoggedSet]) -> ExerciseRowModel {
+    private func completedExerciseRow(for sets: [LoggedSet], title: String? = nil) -> ExerciseRowModel {
         let set = sets[0]
         let setIDs = sets.map(\.id)
         return ExerciseRowModel(
             id: "completed-set-\(setIDs.joined(separator: "-"))",
             itemID: setIDs.joined(separator: "|"),
             exerciseID: set.exerciseID,
-            title: set.exerciseName,
+            title: title ?? set.exerciseName,
             variation: set.isTempoEntry ? completedTechniqueVariation(for: sets) : nil,
             subtitle: set.isTempoEntry ? completedTechniqueSubtitle(for: set) : nil,
             cue: nil,
@@ -353,7 +414,7 @@ struct WorkoutSessionDetailView: View {
             id: "completed-timed-\(timing.id)",
             itemID: timing.id,
             exerciseID: reading?.phaseID ?? exerciseID(forCompletedTiming: timing),
-            title: reading?.phaseName ?? timing.label,
+            title: reading?.phaseName ?? timing.displayLabel,
             variation: nil,
             subtitle: completedTimedSubtitle(for: timing),
             cue: nil,
@@ -466,7 +527,7 @@ struct WorkoutSessionDetailView: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
                 CardHeader(
-                    title: session.isComplete ? "Complete" : "In Progress",
+                    title: session.isComplete ? "Details" : "In progress",
                     subtitle: session.date.formatted(date: .abbreviated, time: .shortened)
                 )
                 let hardSetCount = completedLoggedSets.filter(\.contributesToHardSetVolume).count
@@ -475,27 +536,26 @@ struct WorkoutSessionDetailView: View {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
                     MetricCell(label: "Duration", value: session.durationSeconds.durationText)
                     if hardSetCount > 0 {
-                        MetricCell(label: "Work Sets", value: "\(hardSetCount)")
+                        MetricCell(label: "Sets", value: "\(hardSetCount)")
                     }
                     if mobilityExerciseCount > 0 {
                         MetricCell(label: "Mobility", value: "\(mobilityExerciseCount)")
                     }
                     if hardSetCount == 0, mobilityExerciseCount == 0, totalSets > 0 {
-                        MetricCell(label: "Logged Sets", value: "\(totalSets)")
+                        MetricCell(label: "Sets", value: "\(totalSets)")
                     }
-                    MetricCell(label: "Steps", value: "\(sortedTimings.count)")
                     if let averageHeartRate = session.averageHeartRate {
-                        MetricCell(label: "Avg HR", value: "\(averageHeartRate.formatted(.number.precision(.fractionLength(0...1)))) bpm")
+                        MetricCell(label: "Average heart rate", value: "\(averageHeartRate.formatted(.number.precision(.fractionLength(0...1)))) bpm")
                     }
                     if let peakHeartRate = session.peakHeartRate {
-                        MetricCell(label: "Peak HR", value: "\(peakHeartRate.formatted(.number.precision(.fractionLength(0...0)))) bpm")
+                        MetricCell(label: "Highest heart rate", value: "\(peakHeartRate.formatted(.number.precision(.fractionLength(0...0)))) bpm")
                     }
                 }
                 if let sessionNote {
                     Divider()
                     Text(sessionNote)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -506,7 +566,7 @@ struct WorkoutSessionDetailView: View {
         let samples = session.heartRateSamples.sorted { $0.elapsedSeconds < $1.elapsedSeconds }
         return Card(.tile) {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Heart Rate", subtitle: "Whole workout")
+                CardHeader(title: "Heart rate", subtitle: "Whole workout")
                 Chart(Array(samples.enumerated()), id: \.offset) { indexedSample in
                     let sample = indexedSample.element
                     LineMark(
@@ -524,9 +584,11 @@ struct WorkoutSessionDetailView: View {
     }
 
     private func deleteWorkout() {
+        let id = session.id
         modelContext.delete(session)
         do {
             try modelContext.save()
+            PhonePairing.deleted(.sessions, id: id, context: modelContext)
             dismiss()
         } catch {
             modelContext.rollback()

@@ -23,6 +23,16 @@ struct ExerciseListSection: View {
         var lastDate: Date?
     }
 
+    @State private var searchText = ""
+
+    private var shown: [ExerciseSummary] {
+        let query = searchText.trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else { return exercises }
+        return exercises.filter {
+            $0.name.localizedCaseInsensitiveContains(query) || $0.pattern.localizedCaseInsensitiveContains(query)
+        }
+    }
+
     private var exercises: [ExerciseSummary] {
         var byExerciseID: [String: ExerciseSummary] = [:]
         for entry in Catalog.exercises {
@@ -61,9 +71,27 @@ struct ExerciseListSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Exercises").font(.headline)
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(Theme.dim)
+                    .accessibilityHidden(true)
+                TextField("Search exercises", text: $searchText)
+                    .foregroundStyle(Theme.ink)
+                    .tint(Theme.ink)
+                    .autocorrectionDisabled()
+                    .submitLabel(.search)
+                    .accessibilityIdentifier("exercise-search")
+            }
+            .padding(.horizontal, 12)
+            .frame(minHeight: 44)
+            .background(Theme.cardHi, in: RoundedRectangle(cornerRadius: 12))
+            if shown.isEmpty {
+                Text("No exercise with that name.")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.dim)
+            }
 
-            ForEach(exercises) { ex in
+            ForEach(shown) { ex in
                 ExerciseDetailLink(
                     exerciseID: ex.exerciseID,
                     exerciseName: ex.name,
@@ -71,22 +99,23 @@ struct ExerciseListSection: View {
                     usesLoggedSets: ex.logsAsSet
                 ) {
                     HStack {
-                        Chip(text: ex.category.rawValue, color: Theme.categoryColor(ex.category))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(ex.name).font(.subheadline).fontWeight(.semibold).foregroundStyle(.primary)
-                            Text(ex.lastDate == nil ? "\(ex.pattern) - Not logged yet" : ex.pattern)
+                            Text(ex.name).font(.subheadline).fontWeight(.semibold)
+                                .foregroundStyle(Theme.ink)
+                                .multilineTextAlignment(.leading)
+                            Text(ex.lastDate.map { "\(ex.pattern) · \(TodayOffer.dayWord($0, from: .now))" } ?? ex.pattern)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.dim)
                         }
                         Spacer()
-                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                        Chip(text: ex.category.rawValue, color: Theme.categoryColor(ex.category))
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.faint)
                     }
                     .padding(.vertical, 8)
                     .padding(.horizontal, 12)
                     .background(Theme.card)
                     .overlay { RoundedRectangle(cornerRadius: 10).stroke(Theme.edge, lineWidth: 1) }
                     .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .opacity(ex.lastDate == nil ? 0.6 : 1)
                 }
                 .buttonStyle(.plain)
             }
@@ -116,14 +145,7 @@ struct ExerciseHistoryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                // One left-aligned title for this pushed screen (the
-                // centered `navigationTitle` below stays empty so the
-                // back chevron survives) and the name
-                // `ExerciseInfoCard`'s own header used to repeat.
-                Text(exercise.name)
-                    .font(.title2)
-                    .fontWeight(.bold)
-                    .foregroundStyle(Theme.ink)
+                ScreenHeader(title: exercise.name)
                 ExerciseInfoCard(exercise: exercise)
                 if exercise.category == .strength, exercise.logsAsSet {
                     ExerciseGoalCard(exercise: exercise, loggedSets: loggedSets)
@@ -158,10 +180,7 @@ struct ExerciseHistoryView: View {
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenBar(exercise.name)
     }
 
     private var sortedSets: [LoggedSet] { loggedSets.sorted { $0.date < $1.date } }
@@ -197,7 +216,7 @@ struct ExerciseHistoryView: View {
 
     private var weightChart: some View {
         E1RMChart(
-            title: "Estimated 1RM",
+            title: "Estimated max",
             subtitle: exercise.pattern,
             samples: progressSamples,
             emptyText: emptyStrengthProgressText,
@@ -205,13 +224,13 @@ struct ExerciseHistoryView: View {
         )
     }
 
-    /// "% of a bodyweight single" milestone — shown once this exercise's
+    /// "% of the way to one rep at your body weight" milestone — shown once this exercise's
     /// most recent sample is on the bodyweight-relative continuum at all
     /// (the milestone means nothing for a plain loaded lift).
     private var milestoneText: String? {
         guard let latest = progressSamples.last, let percent = latest.percentOfBodyweightSingle else { return nil }
         if percent >= 1.0 {
-            return "at or past a bodyweight single (\(Int((percent * 100).rounded()))%)"
+            return "Your estimated max is at least one rep at your body weight."
         }
         return "\(Int((percent * 100).rounded()))% of a bodyweight single"
     }
@@ -221,15 +240,15 @@ struct ExerciseHistoryView: View {
             return "No sets logged yet."
         }
         if sortedSets.contains(where: \.requiresBodyWeightForStrengthProgress) {
-            return "No e1RM points yet. Add body weight for chin-ups or dips."
+            return "Add your body weight to see an estimated max for chin-ups and dips."
         }
-        return "No e1RM points yet. Add external load or use the history below for this movement."
+        return "Log a set with weight to see an estimated max."
     }
 
     private var loadedDurationChart: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 8) {
-                CardHeader(title: "Load Duration", subtitle: "\(exercise.pattern) — \(unit.label)-sec")
+                CardHeader(title: "Weight and time", subtitle: "Weight × seconds")
                 Chart(loadedDurationSets, id: \.id) { set in
                     LineMark(
                         x: .value("Date", set.date),
@@ -250,7 +269,7 @@ struct ExerciseHistoryView: View {
     private var holdDurationChart: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 8) {
-                CardHeader(title: "Hold Duration", subtitle: "\(exercise.pattern) — seconds")
+                CardHeader(title: "Hold time", subtitle: "Seconds")
                 Chart(durationSets, id: \.id) { set in
                     LineMark(
                         x: .value("Date", set.date),
@@ -284,9 +303,9 @@ struct ExerciseHistoryView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("History").font(.headline)
             if sortedSets.isEmpty {
-                Text("No history logged yet.")
+                Text("Nothing logged yet.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .frame(maxWidth: .infinity, minHeight: 64, alignment: .center)
             } else {
                 ForEach(groupedSetHistory.groups) { group in
@@ -303,9 +322,9 @@ struct ExerciseHistoryView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("History").font(.headline)
             if sortedEntries.isEmpty {
-                Text("No mobility entries logged yet.")
+                Text("Nothing logged yet.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .frame(maxWidth: .infinity, minHeight: 64, alignment: .center)
             } else {
                 ForEach(groupedEntryHistory.groups) { group in
@@ -322,24 +341,24 @@ struct ExerciseHistoryView: View {
         HStack {
             Text(set.date.formatted(date: .abbreviated, time: .omitted))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.dim)
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
                 Text(set.displayResultText(unit: unit, decimals: 0))
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Theme.ink)
                     .monospacedDigit()
                 if let split = set.splitLoadDisplay() {
                     Text(split)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
             }
             if showsDisclosure {
                 Image(systemName: "chevron.right")
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Theme.faint)
             }
         }
         .padding(.vertical, 8)
@@ -356,7 +375,7 @@ struct ExerciseHistoryView: View {
                     HStack(spacing: 6) {
                         Text(entry.date.formatted(date: .abbreviated, time: .omitted))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                         if let sideChip = entry.techniqueSideChip {
                             Chip(text: sideChip, color: Theme.mobility)
                         }
@@ -365,21 +384,21 @@ struct ExerciseHistoryView: View {
                     Text(entry.displayResultText(unit: unit, decimals: 0))
                         .font(.subheadline)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Theme.ink)
                         .monospacedDigit()
                 }
                 TechniquePassDetails(pass: entry)
                 if let note = entry.note, !note.isEmpty {
                     Text("“\(note)”")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .italic()
                 }
             }
             if showsDisclosure {
                 Image(systemName: "chevron.right")
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Theme.faint)
                     .padding(.top, 4)
             }
         }
@@ -397,7 +416,7 @@ struct ExerciseHistoryView: View {
            let unit = first.measurementUnit {
             Card(.tile) {
                 VStack(alignment: .leading, spacing: 8) {
-                    CardHeader(title: label, subtitle: "\(exercise.pattern) — \(unit)")
+                    CardHeader(title: label, subtitle: unit)
                     Chart(mobilityMeasurementEntries, id: \.id) { entry in
                         if let value = entry.measurementValue {
                             LineMark(
@@ -425,7 +444,7 @@ struct ExerciseHistoryView: View {
         if !mobilityDurationEntries.isEmpty {
             Card(.tile) {
                 VStack(alignment: .leading, spacing: 8) {
-                    CardHeader(title: "Recorded Holds", subtitle: "\(exercise.pattern) — average adjustable phase seconds")
+                    CardHeader(title: "Hold time", subtitle: "Average seconds")
                     Chart(mobilityDurationEntries, id: \.id) { entry in
                         if let duration = entry.averageRecordedDuration {
                             LineMark(
@@ -451,11 +470,11 @@ struct ExerciseHistoryView: View {
     private var mobilityRepsChart: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 8) {
-                CardHeader(title: "Reps Completed", subtitle: exercise.pattern)
+                CardHeader(title: "Reps")
                 if sortedEntries.isEmpty {
                     Text("No sets logged yet.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 } else {
                     Chart(sortedEntries, id: \.id) { entry in
                         BarMark(

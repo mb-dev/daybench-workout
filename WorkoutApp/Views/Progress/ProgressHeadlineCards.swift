@@ -58,20 +58,35 @@ struct StrengthHeadlineCard: View {
             navigate(.strengthDetail)
         } label: {
             Card(.tile) {
-                SectionLabel(text: "Strength · getting stronger?", color: Theme.strength)
+                SectionLabel(text: "Strength", color: Theme.strength)
                 if let squatSummary, let estimate = squatSummary.e1rm {
                     HeadlineRow(
                         value: unit.fromKg(estimate).formatted(.number.precision(.fractionLength(0...0))),
-                        unit: "\(unit.label) squat e1RM",
+                        unit: "\(unit.label) squat, estimated max",
                         delta: squatSummary.trend.map(unit.fromKg),
-                        deltaSuffix: "vs prior best"
+                        deltaSuffix: "from your best"
                     )
                     Sparkline(values: squatPoints.suffix(9).map(\.estimated1RM), tint: Theme.strength)
+                    if !minis.isEmpty {
+                        StatTileRow(minis: minis.map { ($0.label, "\($0.valueText) \(unit.label)", $0.trend) })
+                        Text("Estimated max, from the sets you logged.")
+                            .sessionFont(12)
+                            .foregroundStyle(Theme.dim)
+                    }
+                } else if minis.isEmpty {
+                    emptyState("Log a lift with weight and its estimated max shows up here.")
                 } else {
-                    emptyState("Log a loaded lift, or add body weight for chin-up/dip scoring.")
-                }
-                if !minis.isEmpty {
-                    StatTileRow(minis: minis.map { ($0.label, $0.valueText, $0.trend) })
+                    ForEach(minis) { mini in
+                        AdaptiveRow {
+                            Text("\(mini.label): estimated max")
+                                .sessionFont(14)
+                                .foregroundStyle(Theme.dim)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            Text("\(mini.valueText) \(unit.label)")
+                                .sessionMono(16, weight: .bold)
+                                .foregroundStyle(Theme.ink)
+                        }
+                    }
                 }
             }
         }
@@ -182,33 +197,33 @@ struct AerobicHeadlineCard: View {
             navigate(.cardioDetail)
         } label: {
             Card(.tile) {
-                SectionLabel(text: "Aerobic base · engine growing?", color: Theme.cardio)
+                SectionLabel(text: "Easy cardio", color: Theme.cardio)
                 if let latest = weeklyRunMiles.last {
                     let previous = weeklyRunMiles.count > 1 ? weeklyRunMiles[weeklyRunMiles.count - 2].value : nil
                     HeadlineRow(
                         value: latest.value.formatted(.number.precision(.fractionLength(1...2))),
                         unit: "run miles this week",
                         delta: previous.map { latest.value - $0 },
-                        deltaSuffix: "vs prior week"
+                        deltaSuffix: "from the week before"
                     )
                     Sparkline(values: weeklyRunMiles.suffix(9).map(\.value), tint: Theme.cardio)
                 } else if let latest = weeklyEfficiency.last {
                     let previous = weeklyEfficiency.count > 1 ? weeklyEfficiency[weeklyEfficiency.count - 2].value : nil
                     HeadlineRow(
                         value: latest.value.formatted(.number.precision(.fractionLength(0...0))),
-                        unit: "watts @ 130 bpm",
+                        unit: "watts at 130 bpm",
                         delta: previous.map { latest.value - $0 },
-                        deltaSuffix: "vs last Sunday"
+                        deltaSuffix: "from the week before"
                     )
                     Sparkline(values: weeklyEfficiency.suffix(9).map(\.value), tint: Theme.cardio)
                 } else {
-                    Text("Complete cardio to track minutes, run distance, heart rate, and pace.")
+                    Text("Do some cardio and your minutes, distance and heart rate show up here.")
                         .font(.caption)
                         .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
                 }
                 StatTileRow(minis: [
-                    ("Z2 this wk", "\(z2MinutesThisWeek) min", nil),
+                    ("Easy, this week", "\(z2MinutesThisWeek) min", nil),
                     ("Run miles", runMilesThisWeek > 0 ? runMilesThisWeek.formatted(.number.precision(.fractionLength(1...2))) : "—", nil),
                     ("Sessions", "\(sessionsThisWeek)", nil),
                 ])
@@ -240,14 +255,18 @@ struct MobilityHeadlineCard: View {
     }
 
     private var nextTestWeekDate: Date? {
+        // Only a program that has test weeks can name the next one.
+        let structure = ProgramLibrary.periodization()
+        guard ProgramLibrary.activeProgram()?.hasCycle == true, !structure.testWeeks.isEmpty else { return nil }
         let position = ProgramLibrary.clock().position(on: .now)
-        let weeksAway = ProgramLibrary.periodization().weeksPerCycle - position.weekInCycle
+        let weeksAway = (structure.testWeeks.filter { $0 >= position.weekInCycle }.min()
+            ?? (structure.testWeeks.min() ?? 0) + structure.weeksPerCycle) - position.weekInCycle
         return Calendar.mondayFirst.date(byAdding: .weekOfYear, value: weeksAway, to: Date.now.mondayWeekStart())
     }
 
     var body: some View {
         Card(.tile) {
-            SectionLabel(text: "Mobility · ranges opening?", color: Theme.mobility)
+            SectionLabel(text: "Mobility", color: Theme.mobility)
             HStack(spacing: 6) {
                 ForEach(Catalog.benchmarks, id: \.exercise.id) { benchmark in
                     if let value = value(for: benchmark.exercise.id) {
@@ -273,12 +292,12 @@ struct MobilityHeadlineCard: View {
                 Button {
                     selectedTab = .program
                 } label: {
-                    Text("Next official measure: test week · \(nextTestWeekDate.formatted(.dateTime.month(.abbreviated).day()))")
-                        .font(.caption2)
-                        .foregroundStyle(Theme.dim)
+                    Text("Next test week: \(nextTestWeekDate.formatted(.dateTime.month(.abbreviated).day()))")
+                        .sessionFont(13)
+                        .foregroundStyle(Theme.ink)
+                        .frame(minHeight: 44)
                 }
                 .buttonStyle(.plain)
-                .padding(.top, 4)
             }
         }
     }
@@ -300,14 +319,14 @@ struct ShowingUpCard: View {
         }.filter { $0.plannedThisWeek > 0 }
     }
     private var skippedActivityCount: Int {
-        days.reduce(0) { $0 + $1.sessionsThatDay.reduce(0) { count, session in count + session.activityTimings.filter(\.skipped).count } }
+        days.reduce(0) { $0 + $1.sessionsThatDay.reduce(0) { $0 + $1.skippedExerciseNames.count } }
     }
 
     @Environment(\.navigate) private var navigate
 
     var body: some View {
         Card(.tile) {
-            SectionLabel(text: "Training rhythm", color: Theme.dim)
+            SectionLabel(text: "This week", color: Theme.dim)
             Button {
                 navigate(.showingUpDetail)
             } label: {
@@ -318,11 +337,11 @@ struct ShowingUpCard: View {
                                 .sessionFont(11, weight: .semibold)
                                 .foregroundStyle(Theme.ink)
                             Spacer()
-                            Text("\(rhythm.completedThisWeek)/\(rhythm.plannedThisWeek)")
+                            Text("\(rhythm.completedThisWeek) of \(rhythm.plannedThisWeek)")
                                 .sessionMono(12, weight: .bold)
                                 .foregroundStyle(rhythm.completedPlannedWeek ? Theme.beat : Theme.dim)
                             if rhythm.successfulWeekStreak > 0 {
-                                Text("· \(rhythm.successfulWeekStreak) wk")
+                                Text("· \(rhythm.successfulWeekStreak) week\(rhythm.successfulWeekStreak == 1 ? "" : "s") in a row")
                                     .sessionFont(10)
                                     .foregroundStyle(Theme.faint)
                             }
@@ -377,7 +396,7 @@ private struct WeekDotView: View {
         case .done: "checkmark"
         case .skipped: "arrow.triangle.2.circlepath"
         case .missed: "xmark"
-        case .today, .upcoming, .beforeStart: "circle.fill"
+        case .today, .upcoming, .beforeStart, .rest: "circle.fill"
         }
     }
 
@@ -394,7 +413,7 @@ private struct WeekDotView: View {
                     .strokeBorder(color, lineWidth: 1.5)
                     .background(Circle().fill(isFilled ? color : Color.clear))
                     .frame(width: 26, height: 26)
-                if day.state == .today || day.state == .upcoming || day.state == .beforeStart {
+                if [.today, .upcoming, .beforeStart, .rest].contains(day.state) {
                     Circle().fill(color.opacity(day.state == .today ? 1 : 0)).frame(width: 4, height: 4)
                 } else {
                     Image(systemName: symbol)
@@ -403,7 +422,7 @@ private struct WeekDotView: View {
                 }
             }
             Text(day.date.formatted(.dateTime.weekday(.narrow)))
-                .sessionFont(9)
+                .sessionFont(11)
                 .foregroundStyle(Theme.faint)
                 .textCase(.uppercase)
         }
@@ -421,11 +440,11 @@ struct ProgressAdminRow: View {
     @Environment(\.navigate) private var navigate
 
     var body: some View {
-        HStack(spacing: 8) {
+        WrapRow(spacing: 8, lineSpacing: 0) {
             Button {
                 navigate(.profile)
             } label: {
-                adminPill(bodyWeightEntries.last.map { "Body weight \($0.weight.display(in: .current, decimals: 0))" } ?? "Body weight")
+                adminPill(Self.weightText(bodyWeightEntries, now: .now))
             }
             Button {
                 navigate(.timingDetail)
@@ -436,7 +455,7 @@ struct ProgressAdminRow: View {
                 Button {
                     navigate(.exportDetail)
                 } label: {
-                    adminPill("Export")
+                    adminPill("Computer and coach")
                 }
             }
             Button {
@@ -448,13 +467,20 @@ struct ProgressAdminRow: View {
         .buttonStyle(.plain)
     }
 
+    /// "152 lb · today": the newest entry, however the list is sorted.
+    static func weightText(_ entries: [BodyWeightEntry], now: Date) -> String {
+        guard let newest = entries.max(by: { $0.date < $1.date }) else { return "Add body weight" }
+        return "\(newest.weight.display(in: .current)) · \(TodayOffer.dayWord(newest.date, from: now))"
+    }
+
     private func adminPill(_ text: String) -> some View {
         Text(text)
-            .sessionFont(11)
-            .foregroundStyle(Theme.faint)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .overlay { Capsule().stroke(Theme.edge, lineWidth: 1) }
-            .fixedSize()
+            .sessionFont(13, weight: .semibold)
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .overlay { Capsule().stroke(Theme.outline, lineWidth: 1) }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
     }
 }

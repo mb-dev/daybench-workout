@@ -18,40 +18,43 @@ struct HeartRateBroadcastView: View {
                 if let card = viewModel.sessionCard, viewModel.isBroadcasting {
                     summaryLine
                     WatchSessionCardView(card: card)
-                } else {
-                    Text("Heart Rate")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-
+                } else if viewModel.isBroadcasting {
                     Text(heartRateText)
                         .font(.system(size: 40, weight: .semibold, design: .rounded))
                         .monospacedDigit()
-                        .foregroundStyle(.red)
 
-                    if viewModel.isBroadcasting {
-                        Label(heartRateStatusText, systemImage: heartRateStatusImage)
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(heartRateStatusColor)
+                    Label(heartRateStatusText, systemImage: heartRateStatusImage)
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(heartRateStatusColor)
 
-                        Label(viewModel.elapsedSeconds.mmss, systemImage: "timer")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .monospacedDigit()
-                    }
+                    Label(viewModel.elapsedSeconds.mmss, systemImage: "timer")
+                        .font(.caption2)
+                        .foregroundStyle(Theme.dim)
+                        .monospacedDigit()
+                } else {
+                    Image(systemName: "iphone")
+                        .font(.title2)
+                        .foregroundStyle(Theme.dim)
+                        .accessibilityHidden(true)
+                    Text("Start a workout on your iPhone. Your sets and heart rate show here.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.ink)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 if viewModel.isBroadcasting {
                     if viewModel.state == .pausedWaitingForPhone {
                         Label("Waiting for iPhone", systemImage: "wifi.slash")
                             .font(.caption2)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Theme.matched)
                         reconnectButton
                     }
-                    Button("Stop") {
+                    Button("Stop", role: .destructive) {
                         viewModel.stop()
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.red)
+                    .tint(Theme.missed)
+                    .accessibilityHint("Ends the heart rate on the Watch")
                 } else if viewModel.state == .preparing {
                     ProgressView("Starting…")
                         .font(.caption)
@@ -62,7 +65,7 @@ struct HeartRateBroadcastView: View {
                 if let errorMessage = viewModel.errorMessage {
                     Text(errorMessage)
                         .font(.caption2)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(Theme.missed)
                         .multilineTextAlignment(.center)
                 }
             }
@@ -74,11 +77,11 @@ struct HeartRateBroadcastView: View {
     private var summaryLine: some View {
         HStack {
             Label(heartRateText, systemImage: heartRateStatusImage)
-                .foregroundStyle(.red)
+                .foregroundStyle(Theme.missed)
                 .monospacedDigit()
             Spacer()
             Text(viewModel.elapsedSeconds.mmss)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.dim)
                 .monospacedDigit()
         }
         .font(.footnote.weight(.semibold))
@@ -89,7 +92,7 @@ struct HeartRateBroadcastView: View {
             viewModel.requestReconnect()
         } label: {
             if viewModel.isReconnectRequested {
-                Label("Requesting…", systemImage: "iphone.radiowaves.left.and.right")
+                Label("Connecting…", systemImage: "iphone.radiowaves.left.and.right")
             } else {
                 Label("Reconnect", systemImage: "arrow.clockwise")
             }
@@ -105,11 +108,11 @@ struct HeartRateBroadcastView: View {
 
     private var heartRateStatusText: String {
         switch viewModel.heartRateFreshness {
-        case .acquiring: "Acquiring heart rate…"
+        case .acquiring: "Looking for your heart rate"
         case .recent:
-            viewModel.heartRateSampleAgeSeconds.map { "Live • \($0)s ago" } ?? "Live"
+            viewModel.heartRateSampleAgeSeconds.map { "\($0) s ago" } ?? "Live"
         case .delayed:
-            viewModel.heartRateSampleAgeSeconds.map { "Delayed • \($0)s ago" } ?? "Delayed"
+            viewModel.heartRateSampleAgeSeconds.map { "Late, \($0) s ago" } ?? "Delayed"
         case .unavailable: "No current reading"
         }
     }
@@ -125,10 +128,10 @@ struct HeartRateBroadcastView: View {
 
     private var heartRateStatusColor: Color {
         switch viewModel.heartRateFreshness {
-        case .acquiring: .secondary
-        case .recent: .green
-        case .delayed: .orange
-        case .unavailable: .red
+        case .acquiring: Theme.dim
+        case .recent: Theme.beat
+        case .delayed: Theme.matched
+        case .unavailable: Theme.missed
         }
     }
 
@@ -148,7 +151,7 @@ struct WatchSessionCardView: View {
                 Text(timerInterval: Date.now...endsAt, countsDown: true)
                     .font(.system(.title3, design: .rounded).weight(.semibold))
                     .monospacedDigit()
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.matched)
             }
             ForEach(card.lines) { line in
                 lineView(line)
@@ -162,7 +165,7 @@ struct WatchSessionCardView: View {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 if line.isDone {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
+                        .foregroundStyle(Theme.beat)
                 }
                 Text(line.variation.map { "\(line.name) (\($0))" } ?? line.name)
                     .font(.footnote.weight(.semibold))
@@ -180,7 +183,7 @@ struct WatchSessionCardView: View {
             ForEach([line.scheme, line.plates, line.last].compactMap { $0 }, id: \.self) { detail in
                 Text(detail)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
         }
         .opacity(line.isDone ? 0.5 : 1)
@@ -198,10 +201,10 @@ struct WatchSessionCardView: View {
         WatchSessionCardView(card: WatchSessionCard(
             heading: "Round 2 of 3",
             lines: [
-                .init(id: "squat", name: "Barbell Back Squat", target: "125 lbs × 8",
-                      scheme: "3 × 8–10 reps", plates: "35 + 5 per side", last: "Last: 125 lbs × 8", isDone: true),
-                .init(id: "press", name: "Dumbbell Bench Press", target: "40 lbs × 9",
-                      scheme: "3 × 8–12 reps", last: "Last: 40 lbs × 9"),
+                .init(id: "squat", name: "Barbell Back Squat", target: "125 lb × 8",
+                      scheme: "3 × 8–10 reps", plates: "35 + 5 per side", last: "Last: 125 lb × 8", isDone: true),
+                .init(id: "press", name: "Dumbbell Bench Press", target: "40 lb each × 9",
+                      scheme: "3 × 8–12 reps", last: "Last: 40 lb each × 9"),
             ]
         ))
         .padding()

@@ -17,15 +17,13 @@ struct ProgressView: View {
     @Query(sort: \WorkoutSession.date, order: .reverse) private var workoutSessions: [WorkoutSession]
     @Query(sort: \BodyWeightEntry.date, order: .reverse) private var bodyWeightEntries: [BodyWeightEntry]
 
-    private var position: ProgramClock.Position { ProgramLibrary.clock().position(on: .now) }
-
     /// Without the program there is no week to name and no lifts it tracks.
     private var isWaiting: Bool { ProgramLibrary.isWaitingForTraining() }
 
     var body: some View {
         RoutedTabStack(tab: .progress) {
             VStack(spacing: 0) {
-                TabHeader(title: "Progress", subtitle: isWaiting ? "" : position.headerSubtitle)
+                TabHeader(title: "Progress", subtitle: isWaiting ? "" : ProgramLibrary.weekText())
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
                         if !isWaiting {

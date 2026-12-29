@@ -199,6 +199,8 @@ targets:
     # stack to build; `Watch/` is the whole app.
     sources:
       - path: Watch
+      # The same color tokens as the phone, from the same file.
+      - path: DesignSystem/Theme.swift
       - path: SupportingFiles/PrivacyInfo.xcprivacy
         buildPhase: resources
     settings:

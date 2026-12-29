@@ -122,7 +122,7 @@ public enum CompletedWorkoutProgressEngine {
         history: HistoryService,
         unit: WeightUnit
     ) -> (text: String, outcome: WorkoutProgressOutcome) {
-        guard let previous else { return ("First recorded exposure", .firstExposure) }
+        guard let previous else { return ("First time", .firstExposure) }
         let currentAssistance = current.assistanceLoad(in: unit)
         let priorAssistance = previous.assistanceLoad(in: unit)
         if currentAssistance > 0 || priorAssistance > 0 {
@@ -142,7 +142,7 @@ public enum CompletedWorkoutProgressEngine {
         }
         let currentScore = score(current, history: history)
         let priorScore = score(previous, history: history)
-        guard priorScore > 0 else { return ("First comparable exposure", .firstExposure) }
+        guard priorScore > 0 else { return ("First time", .firstExposure) }
         let percent = ((currentScore / priorScore) - 1) * 100
         if percent > 0.5 { return ("Estimated performance +\(Int(percent.rounded()))%", .improved) }
         if percent < -0.5 { return ("Estimated performance \(Int(percent.rounded()))%", .declined) }
@@ -151,17 +151,19 @@ public enum CompletedWorkoutProgressEngine {
 
     private static func targetText(_ snapshot: SessionTargetSnapshot) -> String {
         var parts: [String] = []
+        let loadUnit = (WeightUnit(rawValue: snapshot.loadUnitRawValue) ?? .current)
+            .label(for: Catalog.exercise(id: snapshot.exerciseID))
         if let load = snapshot.loadValue {
             if snapshot.loadFieldID == SessionTargetSnapshot.relativeExternalLoadFieldID {
                 if load < 0 {
-                    parts.append("assist \(Format.compact(abs(load))) \(snapshot.loadUnitLabel)")
+                    parts.append("assist \(Format.compact(abs(load))) \(loadUnit)")
                 } else if load > 0 {
-                    parts.append("added \(Format.compact(load)) \(snapshot.loadUnitLabel)")
+                    parts.append("added \(Format.compact(load)) \(loadUnit)")
                 } else {
                     parts.append("bodyweight")
                 }
             } else {
-                parts.append("\(Format.compact(load)) \(snapshot.loadUnitLabel)")
+                parts.append("\(Format.compact(load)) \(loadUnit)")
             }
         }
         if let effort = snapshot.effortValue {

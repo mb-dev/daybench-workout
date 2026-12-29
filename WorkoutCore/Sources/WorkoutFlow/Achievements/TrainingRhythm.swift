@@ -7,6 +7,15 @@ public struct TrainingRhythmSummary: Equatable, Sendable {
     public var plannedThisWeek: Int
     public var rollingFourWeekCompletionRate: Double
     public var successfulWeekStreak: Int
+    /// Finished weeks since the first program began, this one not counted.
+    public var fullWeeks: Int
+
+    /// The share of the last four weeks as a percentage. A new athlete has
+    /// no four weeks to take a share of, so there is none before that.
+    public var fourWeekPercent: Int? {
+        guard fullWeeks >= 4 else { return nil }
+        return Int((rollingFourWeekCompletionRate * 100).rounded())
+    }
 
     public var completedPlannedWeek: Bool {
         plannedThisWeek > 0 && completedThisWeek >= plannedThisWeek
@@ -25,8 +34,10 @@ public struct TrainingRhythmSummary: Equatable, Sendable {
         completedThisWeek: Int,
         plannedThisWeek: Int,
         rollingFourWeekCompletionRate: Double,
-        successfulWeekStreak: Int
+        successfulWeekStreak: Int,
+        fullWeeks: Int = 0
     ) {
+        self.fullWeeks = fullWeeks
         self.category = category
         self.completedThisWeek = completedThisWeek
         self.plannedThisWeek = plannedThisWeek
@@ -77,7 +88,8 @@ public enum TrainingRhythmEngine {
             completedThisWeek: min(current.completed, current.planned),
             plannedThisWeek: current.planned,
             rollingFourWeekCompletionRate: rate,
-            successfulWeekStreak: streak
+            successfulWeekStreak: streak,
+            fullWeeks: ordered.filter { !$0.isCurrentWeek }.count
         )
     }
 

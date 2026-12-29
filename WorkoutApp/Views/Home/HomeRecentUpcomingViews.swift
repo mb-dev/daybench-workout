@@ -6,6 +6,8 @@ struct RecentUpcomingWorkoutsCard: View {
     let sessions: [WorkoutSession]
     let cardioLogs: [CardioSessionLog]
     let upcomingWorkouts: [ScheduledWorkoutOccurrence]
+    /// The engine clock's now, so "Tomorrow" means the same everywhere.
+    var today: Date
     var sessionVM: SessionEngine
     var overrideStore: WorkoutOccurrenceOverrideStore = .shared
 
@@ -45,13 +47,13 @@ struct RecentUpcomingWorkoutsCard: View {
     var body: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
-                CardHeader(title: "Recent & Upcoming", subtitle: "Latest sessions and scheduled program")
+                CardHeader(title: "Recent and next")
 
                 VStack(spacing: 8) {
                     if recentItems.isEmpty {
                         Text("No workouts logged yet.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else {
                         ForEach(recentItems) { item in
@@ -64,10 +66,9 @@ struct RecentUpcomingWorkoutsCard: View {
                     Divider()
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Upcoming Workouts")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .textCase(.uppercase)
+                        Text("Next")
+                            .sessionFont(13, weight: .semibold)
+                            .foregroundStyle(Theme.dim)
                         ForEach(Array(upcomingWorkouts.enumerated()), id: \.element.id) { index, occurrence in
                             Button {
                                 navigate(.upcomingWorkoutDay(date: occurrence.date))
@@ -106,31 +107,30 @@ struct RecentUpcomingWorkoutsCard: View {
         let isActive = sessionVM.isActiveSessionRow(session)
         return HStack(spacing: 10) {
             Image(systemName: session.isComplete ? "checkmark.circle.fill" : (isActive ? "play.circle.fill" : "circle"))
-                .foregroundStyle(session.isComplete ? .green : (isActive ? .blue : .orange))
+                .foregroundStyle(session.isComplete ? Theme.beat : Theme.dim)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 2) {
-                Text(session.workoutName)
+                Text(session.displayName)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .lineLimit(1)
                 Text(session.date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
-                Text(session.isComplete ? "Complete" : "In Progress")
+                Text(session.isComplete ? "Done" : "In progress")
                     .font(.caption)
                     .fontWeight(.semibold)
-                    .foregroundStyle(session.isComplete ? .green : (isActive ? .blue : .orange))
+                    .foregroundStyle(session.isComplete ? Theme.beat : Theme.dim)
                 Text(HomeSessionDisplay.compactDetail(for: session))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .monospacedDigit()
             }
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 4)
     }
@@ -138,31 +138,30 @@ struct RecentUpcomingWorkoutsCard: View {
     private func recentCardioRow(_ log: CardioSessionLog) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "heart.circle.fill")
-                .foregroundStyle(.orange)
+                .foregroundStyle(Theme.dim)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 2) {
-                Text(log.workoutName)
+                Text(log.displayName)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .lineLimit(1)
                 Text(log.date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
-                Text("Complete")
+                Text("Done")
                     .font(.caption)
                     .fontWeight(.semibold)
-                    .foregroundStyle(.green)
+                    .foregroundStyle(Theme.beat)
                 Text(HomeSessionDisplay.cardioLogDetail(for: log))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .monospacedDigit()
             }
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 4)
     }
@@ -174,18 +173,18 @@ struct RecentUpcomingWorkoutsCard: View {
             Image(systemName: dayOff == nil ? plan.category.programIconName : "moon.zzz.fill")
                 .font(.caption)
                 .fontWeight(.bold)
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.frame)
                 .frame(width: 24, height: 24)
-                .background(index == 0 && dayOff == nil ? Theme.categoryColor(plan.category) : Color.secondary.opacity(0.55))
+                .background(index == 0 && dayOff == nil ? Theme.categoryColor(plan.category) : Theme.dim.opacity(0.55))
                 .clipShape(Circle())
             VStack(alignment: .leading, spacing: 2) {
-                Text(dayOff == nil ? plan.name : "No workout")
+                Text(dayOff == nil ? plan.dayName : "No workout")
                     .font(.subheadline)
                     .fontWeight(index == 0 ? .semibold : .regular)
                 HStack(spacing: 4) {
-                    Text("\(dateLabel(for: occurrence.date)) - \(dayOff ?? workoutDetailText(for: plan))")
+                    Text("\(dateLabel(for: occurrence.date)) · \(dayOff ?? workoutDetailText(for: plan))")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .lineLimit(1)
                     if dayOff == nil, overrideStore.occurrence(for: occurrence.date) != nil {
                         Image(systemName: "slider.horizontal.3")
@@ -197,7 +196,7 @@ struct RecentUpcomingWorkoutsCard: View {
             Spacer()
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 6)
         .padding(.horizontal, 10)
@@ -206,15 +205,8 @@ struct RecentUpcomingWorkoutsCard: View {
     }
 
     private func dateLabel(for date: Date) -> String {
-        let calendar = Calendar.mondayFirst
-        if calendar.isDateInToday(date) {
-            return "Today"
-        }
-        if let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: .now)),
-           calendar.isDate(date, inSameDayAs: tomorrow) {
-            return "Tomorrow"
-        }
-        return date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+        let word = TodayOffer.dayWord(date, from: today)
+        return word.prefix(1).uppercased() + word.dropFirst()
     }
 
     private func workoutDetailText(for plan: SessionPlan) -> String {
@@ -222,7 +214,7 @@ struct RecentUpcomingWorkoutsCard: View {
         if !stations.isEmpty {
             return stations
                 .compactMap { $0.exerciseID.flatMap { Catalog.exercise(id: $0)?.pattern } }
-                .joined(separator: " - ")
+                .joined(separator: " · ")
         }
         let timedExerciseIDs = plan.timedExerciseIDs
         if !timedExerciseIDs.isEmpty, plan.category == .cardio {
@@ -231,6 +223,6 @@ struct RecentUpcomingWorkoutsCard: View {
             }
             return [totalSeconds.durationText, plan.cardioNoun].compactMap { $0 }.joined(separator: " ")
         }
-        return plan.lineupNames.prefix(2).joined(separator: " - ")
+        return plan.lineupNames.prefix(2).joined(separator: " · ")
     }
 }

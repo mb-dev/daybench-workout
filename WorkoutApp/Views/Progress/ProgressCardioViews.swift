@@ -29,7 +29,7 @@ struct RunningDistanceCard: View {
     var body: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
-                CardHeader(title: "Running", subtitle: "Actual distance and average pace")
+                CardHeader(title: "Running", subtitle: "Distance and average pace")
                 HStack(spacing: 10) {
                     MetricCell(
                         label: "Latest week",
@@ -40,7 +40,7 @@ struct RunningDistanceCard: View {
                 if weeklyMiles.isEmpty {
                     Text("Complete a run or import one from Apple Health to start a distance trend.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 110, alignment: .center)
                 } else {
                     Chart(weeklyMiles) { point in
@@ -48,7 +48,7 @@ struct RunningDistanceCard: View {
                             x: .value("Week", point.weekStart, unit: .weekOfYear),
                             y: .value("Miles", point.value)
                         )
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Theme.dim)
                     }
                     .chartYAxis { AxisMarks(position: .leading) }
                     .frame(height: 150)
@@ -61,10 +61,10 @@ struct RunningDistanceCard: View {
                             Text(run.date.formatted(date: .abbreviated, time: .omitted))
                             Spacer()
                             Text(run.distanceMiles.map { "\($0.formatted(.number.precision(.fractionLength(1...2)))) mi" } ?? "Add miles")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.dim)
                             Image(systemName: "chevron.right")
                                 .font(.caption2)
-                                .foregroundStyle(.tertiary)
+                                .foregroundStyle(Theme.faint)
                         }
                         .font(.caption)
                     }
@@ -145,8 +145,8 @@ struct ConditioningMinutesCard: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
                 CardHeader(
-                    title: "Conditioning Minutes",
-                    subtitle: "Weekly cardio time from iPhone and Apple Watch sessions"
+                    title: "Cardio minutes",
+                    subtitle: "Each week, from iPhone and Apple Watch"
                 )
 
                 HStack(alignment: .bottom, spacing: 8) {
@@ -158,7 +158,7 @@ struct ConditioningMinutesCard: View {
                         .monospacedDigit()
                     Text("this week")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .padding(.bottom, 6)
                     Spacer()
                 }
@@ -169,14 +169,14 @@ struct ConditioningMinutesCard: View {
                             x: .value("Week", point.weekStart, unit: .weekOfYear),
                             y: .value("Minutes", point.value / 60)
                         )
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Theme.dim)
                     }
                     .chartYAxis { AxisMarks(position: .leading) }
                     .frame(height: 150)
                 } else {
-                    Text("No conditioning minutes logged yet.")
+                    Text("No cardio logged yet.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 120, alignment: .center)
                 }
 
@@ -186,7 +186,7 @@ struct ConditioningMinutesCard: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(row.source)
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Theme.dim)
                                 Text(row.seconds.minutesText)
                                     .font(.subheadline)
                                     .fontWeight(.semibold)
@@ -217,13 +217,13 @@ struct ConditioningMinutesCard: View {
     private func recentLogRow(_ log: CardioSessionLog) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(log.workoutName)
+                Text(log.displayName)
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .lineLimit(1)
                 Text("\(log.source.rawValue) · \(log.date.formatted(date: .abbreviated, time: .shortened))")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Spacer()
             Text(log.conditioningDurationSeconds.minutesText)
@@ -232,7 +232,7 @@ struct ConditioningMinutesCard: View {
                 .monospacedDigit()
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 4)
         .contentShape(Rectangle())
@@ -267,26 +267,26 @@ struct CardioAerobicBaseChart: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
                 CardHeader(
-                    title: "Aerobic Base",
-                    subtitle: "Watts at 130 bpm and Zone 2 time from ride telemetry"
+                    title: "Easy cardio",
+                    subtitle: "Minutes at an easy heart rate, and watts at 130 bpm"
                 )
 
                 HStack(spacing: 12) {
-                    MetricCell(label: "W @ 130", value: latestEfficiency.map { $0.formatted(.number.precision(.fractionLength(0...0))) } ?? "-")
-                    MetricCell(label: "Zone 2", value: latestZoneTwoSeconds.minutesText)
+                    MetricCell(label: "Watts at 130 bpm", value: latestEfficiency.map { $0.formatted(.number.precision(.fractionLength(0...0))) } ?? "-")
+                    MetricCell(label: "Easy minutes", value: latestZoneTwoSeconds.minutesText)
                 }
 
                 if efficiencyPoints.isEmpty && zoneTwoPoints.isEmpty {
-                    Text("Complete cardio with watch heart-rate samples and ride wattage to track aerobic-base efficiency.")
+                    Text("Ride with your Watch on and enter the watts, and this fills in.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 140, alignment: .center)
                 } else {
                     if !efficiencyPoints.isEmpty {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Watts at 130 bpm")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.dim)
                             Chart(efficiencyPoints) { point in
                                 LineMark(
                                     x: .value("Week", point.weekStart, unit: .weekOfYear),
@@ -306,15 +306,15 @@ struct CardioAerobicBaseChart: View {
 
                     if !zoneTwoPoints.isEmpty {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Zone 2 minutes")
+                            Text("Easy minutes")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.dim)
                             Chart(zoneTwoPoints) { point in
                                 BarMark(
                                     x: .value("Week", point.weekStart, unit: .weekOfYear),
                                     y: .value("Minutes", point.value / 60)
                                 )
-                                .foregroundStyle(.green)
+                                .foregroundStyle(Theme.beat)
                             }
                             .chartYAxis { AxisMarks(position: .leading) }
                             .frame(height: 140)
@@ -385,14 +385,14 @@ struct CardioRideChart: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 8) {
                 CardHeader(
-                    title: "Ride Output",
-                    subtitle: "Weekly average bike resistance and wattage"
+                    title: "Rides",
+                    subtitle: "Average resistance and watts, each week"
                 )
 
                 if points.isEmpty {
-                    Text("Complete a cardio ride with resistance or wattage readings to start tracking ride output.")
+                    Text("Enter resistance or watts on a ride, and this fills in.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity, minHeight: 160, alignment: .center)
                 } else {
                     Chart(points) { point in
@@ -417,9 +417,9 @@ struct CardioRideChart: View {
                     if !recentOutputLogs.isEmpty {
                         Divider()
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Source Rides")
+                            Text("All rides")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.dim)
                             ForEach(recentOutputLogs, id: \.id) { log in
                                 Button {
                                     navigate(.cardioSessionLogDetail(logID: log.id))
@@ -438,16 +438,16 @@ struct CardioRideChart: View {
     private func rideOutputRow(_ log: CardioSessionLog) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "bolt.heart.fill")
-                .foregroundStyle(.orange)
+                .foregroundStyle(Theme.dim)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 2) {
-                Text(log.workoutName)
+                Text(log.displayName)
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .lineLimit(1)
                 Text(log.date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
@@ -458,15 +458,15 @@ struct CardioRideChart: View {
                         .monospacedDigit()
                 }
                 if let averageResistance = log.averageResistance {
-                    Text("res \(averageResistance.formatted(.number.precision(.fractionLength(0...0))))")
+                    Text("resistance \(averageResistance.formatted(.number.precision(.fractionLength(0...0))))")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                         .monospacedDigit()
                 }
             }
             Image(systemName: "chevron.right")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 4)
         .contentShape(Rectangle())

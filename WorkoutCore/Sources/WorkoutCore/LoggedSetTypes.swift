@@ -63,6 +63,11 @@ public struct LoggedWeight: Codable, Equatable, Hashable, Sendable {
         "\(Format.compact(value, decimals: decimals)) \(unit.label)"
     }
 
+    /// As it was lifted in `exercise`: "30 lb each" for a pair of dumbbells.
+    public func display(for exercise: Exercise?, decimals: Int = 1) -> String {
+        "\(Format.compact(value, decimals: decimals)) \(unit.label(for: exercise))"
+    }
+
     public func display(in targetUnit: WeightUnit, decimals: Int = 1) -> String {
         LoggedWeight(value: value(in: targetUnit), unit: targetUnit).display(decimals: decimals)
     }

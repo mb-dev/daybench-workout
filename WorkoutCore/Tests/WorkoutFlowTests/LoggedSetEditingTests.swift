@@ -130,7 +130,7 @@ final class LoggedSetEditingTests: XCTestCase {
         XCTAssertEqual(set.measurementUnit, "1-5")
 
         set.applyEdit(fieldDrafts: [LoggedSetEditFieldID.measurement: ""], displayUnit: .lbs)
-        XCTAssertEqual(set.measurementValue, 5, "an empty field leaves the saved value alone")
+        XCTAssertNil(set.measurementValue, "an emptied result is taken away, not kept behind an empty field")
     }
 
     @MainActor
@@ -154,7 +154,7 @@ final class LoggedSetEditingTests: XCTestCase {
             LoggedSetEditFieldID.field(LoggedSetField.totalLoadID),
             LoggedSetEditFieldID.field(LoggedSetField.repsID),
         ])
-        XCTAssertEqual(fields.first?.label, "load (lbs)")
+        XCTAssertEqual(fields.first?.label, "load (lb)")
         XCTAssertEqual(fields.first?.valueText, "-")
         XCTAssertEqual(drafts[LoggedSetEditFieldID.field(LoggedSetField.totalLoadID)], "")
 

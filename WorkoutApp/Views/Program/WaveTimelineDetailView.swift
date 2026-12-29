@@ -23,8 +23,8 @@ struct WaveTimelineDetailView: View {
     private enum WeekBadge { case done, you, deload, test, rotation, none }
 
     private struct WeekRow: Identifiable {
-        var id: Int
-        var weekInCycle: Int
+        var id: In
+        var weekInCycle: In
         var startDate: Date
         var endDate: Date
         var note: String?
@@ -34,10 +34,9 @@ struct WaveTimelineDetailView: View {
     }
 
     private struct WaveGroup: Identifiable {
-        var id: Int
-        var wave: Int
+        var id: In
+        var wave: In
         var status: String
-        var lineupVerb: String
         var lineup: String
         var weeks: [WeekRow]
     }
@@ -56,25 +55,20 @@ struct WaveTimelineDetailView: View {
             }
 
             let status: String
-            let lineupVerb: String
             if wave < position.wave {
                 status = "done"
-                lineupVerb = "lifted"
             } else if wave == position.wave {
                 status = "now"
-                lineupVerb = "lifting"
             } else if wave == position.wave + 1 {
                 status = "next"
-                lineupVerb = "will lift"
             } else {
                 status = "next"
-                lineupVerb = "back to"
             }
 
             let weeks = (1...structure.weeksPerWave).map { weekInWave -> WeekRow in
                 let weekInCycle = (wave - 1) * structure.weeksPerWave + weekInWave
                 let weekStart = Calendar.mondayFirst.date(byAdding: .day, value: (weekInCycle - 1) * 7, to: macrocycleStartDate) ?? macrocycleStartDate
-                let weekEnd = Calendar.mondayFirst.date(byAdding: .day, value: 6, to: weekStart) ?? weekStart
+                let weekEnd = Calendar.mondayFirst.date(byAdding: .day, value: 6, to: weekStart) ?? weekStar
                 let isTestWeek = structure.testWeeks.contains(weekInCycle)
                 let isDeloadWeek = structure.deloadWeeks.contains(weekInCycle) && !isTestWeek
                 let isRotationWeek = weekInWave == 1 && wave > 1 && weekInCycle >= position.weekInCycle
@@ -87,14 +81,14 @@ struct WaveTimelineDetailView: View {
                     badge = .you
                     note = noteForCurrentWeek()
                 } else if isTestWeek {
-                    badge = .test
-                    note = "chin/dip singles · rep maxes · 5 benchmarks"
+                    badge = .tes
+                    note = "Measure your lifts this week."
                 } else if isDeloadWeek {
                     badge = .deload
-                    note = "mobility exercises drop to 2 rounds; everything else normal"
+                    note = "Mobility exercises drop to 2 rounds. Everything else stays."
                 } else if isRotationWeek {
                     badge = .rotation
-                    note = "new exercises start this Monday"
+                    note = "New exercises start this Monday."
                 } else if isPast {
                     badge = .done
                     note = nil
@@ -109,34 +103,33 @@ struct WaveTimelineDetailView: View {
                 )
             }
 
-            return WaveGroup(id: wave, wave: wave, status: status, lineupVerb: lineupVerb, lineup: mainLifts.joined(separator: " · "), weeks: weeks)
+            return WaveGroup(id: wave, wave: wave, status: status, lineup: mainLifts.joined(separator: " · "), weeks: weeks)
         }
     }
 
     private func noteForCurrentWeek() -> String {
         let doneCount = TrainingLog(sessions: workoutSessions).trainedDayCount(inWeekOf: .now)
-        return "\(doneCount) of 7 done so far this week"
+        return doneCount == 1 ? "1 day trained so far" : "\(doneCount) days trained so far"
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                ScreenHeader(title: "Macrocycle \(position.macrocycle)")
+                ScreenHeader(title: "Program calendar", subtitle: "Week \(position.weekInCycle) of \(structure.weeksPerCycle)")
                 ForEach(waveGroups) { group in
                     waveSection(group)
                 }
                 Card(.tile) {
-                    SectionLabel(text: "Macrocycle \(position.macrocycle + 1) · begins \(nextMacrocycleStart.formatted(.dateTime.month(.abbreviated).day().year()))")
-                    Text("Same wave grammar; variant pools continue rotating — preview resolves once this macrocycle's test results are in.")
+                    SectionLabel(text: "After week \(structure.weeksPerCycle) · \(nextMacrocycleStart.formatted(.dateTime.month(.abbreviated).day().year()))")
+                    Text(structure.testWeeks.isEmpty
+                        ? "The weeks start again from week 1." : "The weeks start again from week 1, with your test week behind you.")
                         .sessionFont(12)
                         .foregroundStyle(Theme.dim)
                 }
             }
             .padding()
         }
-        .background(Theme.bg)
-        .preferredColorScheme(.dark)
-        .navigationTitle("")
+        .screenBar("Program calendar")
     }
 
     private var nextMacrocycleStart: Date {
@@ -148,7 +141,7 @@ struct WaveTimelineDetailView: View {
     /// concatenation, rather than a raw ✓ character — same single-`Text`
     /// tracking/tinting as the rest of this label.
     private func waveTitle(_ group: WaveGroup) -> Text {
-        let base = Text("Wave \(group.wave)")
+        let base = Text("Weeks \(group.weeks.first?.weekInCycle ?? 0) to \(group.weeks.last?.weekInCycle ?? 0)")
         switch group.status {
         case "done": return base + Text(" ") + Text(Image(systemName: "checkmark"))
         case "now": return base + Text(" · now")
@@ -158,14 +151,14 @@ struct WaveTimelineDetailView: View {
 
     private func waveSection(_ group: WaveGroup) -> some View {
         VStack(alignment: .leading, spacing: 5) {
-            HStack(alignment: .firstTextBaseline) {
+            AdaptiveRow(alignment: .firstTextBaseline) {
                 waveTitle(group)
                     .sessionFont(11, weight: .heavy)
                     .tracking(0.5)
                     .foregroundStyle(group.status == "done" ? Theme.beat : (group.status == "now" ? Theme.ink : Theme.dim))
                 Spacer()
                 if !group.lineup.isEmpty {
-                    Text("\(group.lineupVerb): \(group.lineup)")
+                    Text(group.lineup)
                         .sessionFont(10)
                         .foregroundStyle(Theme.faint)
                         .lineLimit(1)
@@ -179,17 +172,17 @@ struct WaveTimelineDetailView: View {
     }
 
     private func weekRow(_ week: WeekRow) -> some View {
-        HStack(spacing: 10) {
-            Text("wk \(week.weekInCycle)")
+        AdaptiveRow(spacing: 10) {
+            Text("\(week.weekInCycle)")
                 .sessionMono(11)
                 .foregroundStyle(week.isNow ? Theme.ink : Theme.faint)
-                .frame(width: 42, alignment: .leading)
+                .frame(minWidth: 28, alignment: .leading)
             VStack(alignment: .leading, spacing: 1) {
                 Text("\(week.startDate.formatted(.dateTime.month(.abbreviated).day())) – \(week.endDate.formatted(.dateTime.month(.abbreviated).day()))")
                     .sessionFont(13)
                     .foregroundStyle(Theme.ink)
                 if let note = week.note {
-                    Text(note).sessionFont(10).foregroundStyle(Theme.faint)
+                    Text(note).sessionFont(12).foregroundStyle(Theme.dim)
                 }
             }
             Spacer()
@@ -200,7 +193,7 @@ struct WaveTimelineDetailView: View {
         .background(week.isNow ? Theme.cardHi : Theme.card)
         .overlay { RoundedRectangle(cornerRadius: 10).stroke(week.isNow ? Theme.ink : Theme.edge, lineWidth: 1) }
         .clipShape(RoundedRectangle(cornerRadius: 10))
-        .opacity(week.isPast ? 0.5 : 1)
+
     }
 
     @ViewBuilder
@@ -208,9 +201,9 @@ struct WaveTimelineDetailView: View {
         switch badge {
         case .done: Chip(text: "done", color: Theme.beat)
         case .you: Chip(text: "you are here", color: Theme.ink)
-        case .deload: Chip(text: "deload", color: Theme.mobility)
-        case .test: Chip(text: "test week", color: Theme.matched)
-        case .rotation: Chip(text: "rotation", color: Theme.strength)
+        case .deload: Chip(text: "easier week", color: Theme.dim)
+        case .test: Chip(text: "test week", color: Theme.dim)
+        case .rotation: Chip(text: "new exercises", color: Theme.dim)
         case .none: EmptyView()
         }
     }

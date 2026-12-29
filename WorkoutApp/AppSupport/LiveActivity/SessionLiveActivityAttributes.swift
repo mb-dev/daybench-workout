@@ -76,9 +76,11 @@ struct LockScreenLiveActivityView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                 Spacer()
-                Text("Step \(state.stepNumber)/\(state.totalSteps)")
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                if let position = state.positionText {
+                    Text(position)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
 
             HStack(alignment: .firstTextBaseline) {

@@ -22,19 +22,19 @@ struct WorkoutWinsCard: View {
         if wins.targets.prescribed > 0 {
             result.append(WinRow(
                 icon: wins.targets.completedEveryTarget ? "scope" : "target",
-                title: "\(wins.targets.achieved) of \(wins.targets.prescribed) targets achieved",
-                detail: wins.targets.completedEveryTarget ? "Every prescribed target" : "Prescribed when this workout started"
+                title: "\(wins.targets.achieved) of \(wins.targets.prescribed) targets reached",
+                detail: wins.targets.completedEveryTarget ? "All of them" : "Set when this workout started"
             ))
         }
         result.append(contentsOf: wins.highlights.map {
             WinRow(icon: icon(for: $0.kind), title: $0.title, detail: $0.detail)
         })
         if let rhythm = wins.rhythm, rhythm.plannedThisWeek > 0 {
-            let percent = Int((rhythm.rollingFourWeekCompletionRate * 100).rounded())
             result.append(WinRow(
                 icon: "waveform.path.ecg",
-                title: rhythm.rhythmText ?? "Training rhythm",
-                detail: "\(rhythm.headline) · \(percent)% over 4 weeks"
+                title: rhythm.rhythmText ?? "This week",
+                detail: [rhythm.headline, rhythm.fourWeekPercent.map { "\($0)% over 4 weeks" }]
+                    .compactMap(\.self).joined(separator: " · ")
             ))
         }
         return result
@@ -44,11 +44,10 @@ struct WorkoutWinsCard: View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("WORKOUT WINS")
+                    Text("What went well")
                         .accessibilityIdentifier("workout-wins-title")
-                        .sessionFont(10, weight: .semibold)
-                        .tracking(1.2)
-                        .foregroundStyle(Theme.faint)
+                        .sessionFont(13, weight: .semibold)
+                        .foregroundStyle(Theme.dim)
                     Spacer()
                     AchievementFlourish(
                         symbol: "trophy.fill",
@@ -75,8 +74,8 @@ struct WorkoutWinsCard: View {
                                     .sessionFont(13, weight: .semibold)
                                     .foregroundStyle(Theme.ink)
                                 Text(row.detail)
-                                    .sessionFont(10)
-                                    .foregroundStyle(Theme.faint)
+                                    .sessionFont(12)
+                                    .foregroundStyle(Theme.dim)
                             }
                         }
                     }

@@ -179,6 +179,11 @@ public enum RangeText {
     public static func text(_ range: ClosedRange<Int>) -> String {
         range.lowerBound == range.upperBound ? "\(range.lowerBound)" : "\(range.lowerBound)-\(range.upperBound)"
     }
+
+    /// The same range as screens print it ("8–12"); `text` is the file form.
+    public static func display(_ range: ClosedRange<Int>) -> String {
+        text(range).replacingOccurrences(of: "-", with: "–")
+    }
 }
 
 // MARK: - DTO ⇄ runtime mapping

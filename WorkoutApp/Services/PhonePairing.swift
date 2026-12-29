@@ -32,8 +32,11 @@ extension CoachChat {
 /// computer, with its own token, and syncs at once.
 @MainActor
 enum PhonePairing {
+    /// The pairing outlives a deleted app and its settings do not, so a
+    /// reinstalled app takes the address from the pairing and goes on.
     static func connect() {
         ProgressPublisher.shared.pairedToken = { LaptopPairing.shared.token(for: $0) }
+        ProgressPublisher.shared.adoptAddress(of: .shared)
     }
 
     /// Stops everything that goes to the paired computer: training, Apple
@@ -54,8 +57,22 @@ enum PhonePairing {
             await CoachChat.shared.refresh()
             // Publishing looks for newer plans when it is done.
             await ProgressPublisher.shared.publishPending(context: context)
-            await HealthDailyPublisher.shared.run(mayAsk: false)
+            await HealthDailyPublisher.shared.run(mayAsk: false, resendAll: true)
         }
         return true
+    }
+
+    /// Sends what changed: the log first, Apple Health after it. A computer
+    /// that lost the log gets all of Health again too.
+    static func send(context: ModelContext, mayAsk: Bool = false, resendAll: Bool = false) async {
+        let log = await ProgressPublisher.shared.publishPending(context: context)
+        guard !log.isUnreachable else { return }
+        await HealthDailyPublisher.shared.run(mayAsk: mayAsk, resendAll: resendAll || log.startedOver)
+    }
+
+    /// The person deleted this entry; the computer is told at once.
+    static func deleted(_ kind: ExportKind, id: String, context: ModelContext) {
+        ProgressPublisher.shared.deleted(kind, id: id)
+        Task { await send(context: context) }
     }
 }

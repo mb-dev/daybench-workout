@@ -172,7 +172,7 @@ public final class CoachWorkoutStore: @unchecked Sendable {
 
         struct Header: Decodable { var id: String }
         var offeredIDs = Set(skipped)
-        result.refused = skipped.sorted().map { "Workout \($0) is unreadable on the laptop" }
+        result.refused = skipped.sorted().map { "Workout \($0) on your computer is not readable" }
         var accepted: [CoachWorkout] = []
         for data in offered {
             let id = (try? JSONDecoder().decode(Header.self, from: data))?.id

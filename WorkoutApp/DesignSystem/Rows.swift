@@ -110,7 +110,7 @@ struct RowBadge: View {
                     .sessionFont(11, weight: .bold)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Theme.frame)
         .frame(width: 26, height: 26)
         .background(color)
         .clipShape(Circle())

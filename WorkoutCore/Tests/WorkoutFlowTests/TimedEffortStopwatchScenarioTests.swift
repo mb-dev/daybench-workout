@@ -143,7 +143,7 @@ final class TimedEffortStopwatchScenarioTests: XCTestCase {
         XCTAssertEqual(exercise.effortUnit, .seconds)
         let plan = try XCTUnwrap(driver.engine.plan)
         let target = try XCTUnwrap(plan.targetText(for: carryItem, unit: exercise.effortUnit))
-        XCTAssertTrue(target.hasSuffix("20-35 sec"), "the slot target (\(target)) must read in seconds")
+        XCTAssertTrue(target.hasSuffix("20–35 sec"), "the slot target (\(target)) must read in seconds")
     }
 
     // MARK: - the per-side stopwatch case (Copenhagen Plank)

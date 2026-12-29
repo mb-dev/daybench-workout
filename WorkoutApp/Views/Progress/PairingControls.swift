@@ -13,25 +13,31 @@ struct PairingControls: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if pairing.needsPairing {
-                Label("Pair this phone again", systemImage: "exclamationmark.triangle.fill")
+                Label("Connect this phone again", systemImage: "exclamationmark.triangle.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.matched)
                 Text("\(pairing.computer ?? "Your computer") no longer accepts it. Nothing on this phone is lost. Make a new link there and open it here.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                 disconnectButton
             } else if let computer = pairing.computer {
                 HStack {
-                    Label("Paired with \(computer)", systemImage: "checkmark.circle.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.beat)
+                    if ProgressPublisher.shared.lastResult?.isUnreachable == true {
+                        Label("Could not reach \(computer)", systemImage: "exclamationmark.triangle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.matched)
+                    } else {
+                        Label("Connected to \(computer)", systemImage: "checkmark.circle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.beat)
+                    }
                     Spacer()
                     disconnectButton
                 }
             } else {
-                Text("Not paired. On your computer, run pair.py, then scan or paste its link.")
+                Text("Not connected. Your computer shows a code and a link when it is set up.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
 
             PairingLinkButtons(onText: pair(with:))
@@ -40,9 +46,9 @@ struct PairingControls: View {
             case .idle:
                 EmptyView()
             case .pairing:
-                Label("Pairing…", systemImage: "arrow.triangle.2.circlepath")
+                Label("Connecting…", systemImage: "arrow.triangle.2.circlepath")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             case .failed(let reason):
                 Text(reason)
                     .font(.caption)
@@ -54,14 +60,13 @@ struct PairingControls: View {
 
     private var disconnectButton: some View {
         Button("Disconnect") { PhonePairing.disconnect() }
-            .font(.caption)
-            .foregroundStyle(Theme.dim)
+            .buttonStyle(.app(.destructive, fillsWidth: false))
             .accessibilityIdentifier("pairing-disconnect")
     }
 
     private func pair(with text: String) {
         guard let link = PairLink(text) else {
-            pairing.reject("That is not a pairing link.")
+            pairing.reject("That link does not connect a computer. Make a new one on your computer.")
             return
         }
         Task { await PhonePairing.pair(link, context: modelContext) }
@@ -74,11 +79,12 @@ struct PairingLinkButtons: View {
     @State private var isScanning = false
 
     var body: some View {
-        HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 6) {
             #if !targetEnvironment(macCatalyst)
             if DataScannerViewController.isSupported {
-                Button("Scan pairing code", systemImage: "qrcode.viewfinder") { isScanning = true }
-                    .buttonStyle(.bordered)
+                Button("Scan the code", systemImage: "qrcode.viewfinder") { isScanning = true }
+                    .buttonStyle(.app(.main))
+                    .accessibilityIdentifier("pairing-scan")
             }
             #endif
             // The system's button reads the clipboard without asking.
@@ -86,14 +92,20 @@ struct PairingLinkButtons: View {
                 let text = strings.first ?? ""
                 Task { @MainActor in onText(text) }
             }
+            .labelStyle(.iconOnly)
             .tint(Theme.cardHi)
-            .accessibilityLabel("Paste link")
-            Text("Paste link")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
+            .accessibilityLabel("Paste a link instead")
+            .overlay(alignment: .leading) {
+                Text("Paste a link instead")
+                    .sessionFont(15, weight: .semibold)
+                    .foregroundStyle(Theme.ink)
+                    .fixedSize()
+                    .offset(x: 56)
+                    .accessibilityHidden(true)
+                    .allowsHitTesting(false)
+            }
+            .frame(minHeight: 44)
         }
-        .font(.subheadline)
         #if !targetEnvironment(macCatalyst)
         .sheet(isPresented: $isScanning) {
             CodeScanner { text in
