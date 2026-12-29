@@ -8,7 +8,6 @@ import WorkoutFlow
 /// inside the app. The pairing page's button is the third.
 struct PairingControls: View {
     @Environment(\.modelContext) private var modelContext
-    @State private var isScanning = false
     private let pairing = LaptopPairing.shared
 
     var body: some View {
@@ -35,26 +34,7 @@ struct PairingControls: View {
                     .foregroundStyle(.secondary)
             }
 
-            HStack(spacing: 10) {
-                #if !targetEnvironment(macCatalyst)
-                if DataScannerViewController.isSupported {
-                    Button("Scan pairing code", systemImage: "qrcode.viewfinder") { isScanning = true }
-                        .buttonStyle(.bordered)
-                }
-                #endif
-                // The system's button reads the clipboard without asking.
-                PasteButton(payloadType: String.self) { strings in
-                    let text = strings.first ?? ""
-                    Task { @MainActor in pair(with: text) }
-                }
-                .tint(Theme.cardHi)
-                .accessibilityLabel("Paste link")
-                Text("Paste link")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-            }
-            .font(.subheadline)
+            PairingLinkButtons(onText: pair(with:))
 
             switch pairing.progress {
             case .idle:
@@ -69,15 +49,6 @@ struct PairingControls: View {
                     .foregroundStyle(Theme.missed)
             }
         }
-        #if !targetEnvironment(macCatalyst)
-        .sheet(isPresented: $isScanning) {
-            CodeScanner { text in
-                isScanning = false
-                pair(with: text)
-            }
-            .ignoresSafeArea()
-        }
-        #endif
         .onDisappear { pairing.dismissFailure() }
     }
 
@@ -94,6 +65,44 @@ struct PairingControls: View {
             return
         }
         Task { await PhonePairing.pair(link, context: modelContext) }
+    }
+}
+
+/// Scan the code the computer shows, or paste its link.
+struct PairingLinkButtons: View {
+    let onText: (String) -> Void
+    @State private var isScanning = false
+
+    var body: some View {
+        HStack(spacing: 10) {
+            #if !targetEnvironment(macCatalyst)
+            if DataScannerViewController.isSupported {
+                Button("Scan pairing code", systemImage: "qrcode.viewfinder") { isScanning = true }
+                    .buttonStyle(.bordered)
+            }
+            #endif
+            // The system's button reads the clipboard without asking.
+            PasteButton(payloadType: String.self) { strings in
+                let text = strings.first ?? ""
+                Task { @MainActor in onText(text) }
+            }
+            .tint(Theme.cardHi)
+            .accessibilityLabel("Paste link")
+            Text("Paste link")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+        }
+        .font(.subheadline)
+        #if !targetEnvironment(macCatalyst)
+        .sheet(isPresented: $isScanning) {
+            CodeScanner { text in
+                isScanning = false
+                onText(text)
+            }
+            .ignoresSafeArea()
+        }
+        #endif
     }
 }
 

@@ -3,22 +3,12 @@ import WorkoutCore
 
 struct ExerciseInfoCard: View {
     let exercise: Exercise
-    @State private var isVideoExpanded = false
-
-    private var demoURL: URL? {
-        exercise.demoURL.flatMap(URL.init(string:))
-    }
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         Card(.tile) {
             VStack(alignment: .leading, spacing: 12) {
                 header
-
-                if isVideoExpanded, let demoURL {
-                    YouTubeInlinePreview(url: demoURL)
-                        .frame(height: YouTubeInlinePreview.minimumPlayerHeight)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                }
 
                 if let preferenceNote = exercise.localizedAuthorNote() {
                     Text(preferenceNote)
@@ -82,15 +72,16 @@ struct ExerciseInfoCard: View {
 
             Spacer()
 
-            if demoURL != nil {
+            if let video = exercise.videoURL {
                 Button {
-                    isVideoExpanded.toggle()
+                    openURL(video)
                 } label: {
-                    Image(systemName: isVideoExpanded ? "play.rectangle.fill" : "play.rectangle")
+                    Image(systemName: "play.rectangle")
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.small)
-                .accessibilityLabel(isVideoExpanded ? "Hide demo video" : "Show demo video")
+                .accessibilityLabel("Open demo video")
+                .accessibilityIdentifier("open-video")
             }
         }
     }

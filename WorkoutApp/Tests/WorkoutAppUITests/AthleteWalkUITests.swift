@@ -18,7 +18,7 @@ final class AthleteWalkUITests: XCTestCase {
     }
 
     func testWalkTodaysWorkoutToFinish() throws {
-        let app = XCUIApplication()
+        let app = XCUIApplication.onPracticeProgram()
         // Rest/timed countdowns clamp to seconds instead of minutes —
         // the walk exercises the auto-run transition itself, not the
         // athlete's actual recovery time.
@@ -41,6 +41,10 @@ final class AthleteWalkUITests: XCTestCase {
         // Session begins: the End control is the session screen's anchor.
         XCTAssertTrue(app.buttons["end-session"].waitForExistence(timeout: 10),
                       "Start did not land on a live session")
+
+        // The first workout on a phone asks for Apple Health access, over
+        // the session. The walk declines it: training works without.
+        answerHealthRequest(in: app)
 
         // Walk: confirm whatever station the session offers, let rest
         // auto-run (clamped), repeat until the session completes
@@ -111,5 +115,15 @@ final class AthleteWalkUITests: XCTestCase {
 
         XCTAssertTrue(summary.exists,
                       "Session never reached its summary after \(steps) interactions — wedged round boundary, missing control, or crash")
+    }
+
+    private func answerHealthRequest(in app: XCUIApplication) {
+        guard app.navigationBars["Health Access"].waitForExistence(timeout: 5) else { return }
+        // Below the fold, and not in the tree until it is scrolled to.
+        let decline = app.buttons["UIA.Health.DoNotAllow.Button"].firstMatch
+        for _ in 0..<4 where !(decline.exists && decline.isHittable) { app.swipeUp() }
+        decline.tap()
+        let ok = app.alerts.buttons["OK"].firstMatch
+        if ok.waitForExistence(timeout: 3) { ok.tap() }
     }
 }

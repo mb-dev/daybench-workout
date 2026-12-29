@@ -14,6 +14,8 @@ A faithful inventory of the app's UI as it exists today, grounded in `WorkoutApp
 
 Root: a 4-tab `TabView` (`Views/RootView.swift`) — **Home**, **Session**, **Progress**, **Program**, always visible, state preserved per tab (SwiftUI keeps each tab's view alive across switches).
 
+With no program chosen yet, the first screen (`WelcomeView`) covers the tabs: start a ready-made program, connect a computer (`ConnectComputerView`), or look around with sample data. The sample runs on an in-memory store with its own settings (`SampleData`, `SampleTraining`), with `SampleDataBar` above every tab until the person leaves it.
+
 Transitions (tab-switch vs. push vs. modal noted per row). Where a `ScenarioDriver` (task #11, `WorkoutCore/Sources/WorkoutFlow/ScenarioDriver.swift`) method exercises the same transition headlessly, it's noted as **driver:** — one contract, two renderings (the SwiftUI screen and the driver method reach the same `SessionViewModel`/`ProgramProgressStore` calls):
 
 - `Home [tap a row in "Recent & Upcoming" → completed session]` → **push** → Session History Detail (`WorkoutSessionDetailView`) — **driver:** `home()` (`recentCompletedSessionIDs`)
@@ -26,7 +28,7 @@ Transitions (tab-switch vs. push vs. modal noted per row). Where a `ScenarioDriv
 - `Session (active, strength) [tap "Complete Round"]` → in-place, advances to the next step — **driver:** `completeRound()`
 - `Session (active, strength) [tap swap icon on a slot]` → **in-place menu** (no navigation) → `SessionViewModel.swapSlot` — **driver:** `swapExercise(slot:to:)`
 - `Session (active) [tap info icon on a slot]` → **push** → `ExerciseHistoryView`
-- `Session (active) [tap "Show Video"/play icon]` → **in-place expand** → inline `YouTubeInlinePreview` (WebKit), no navigation
+- `Exercise page or option row [tap the play icon]` → **opens outside the app**, in YouTube or the browser; the session goes on
 - `Session (active, mobility/tempo) [finish an exercise's countdown]` → in-place, advances to the next step — **driver:** `completeExercise(measurement:leftMeasurement:rightMeasurement:weight:note:reps:)`
 - `Session (active, cardio) [a `.steady` block's countdown reaches zero, or "Skip"]` → in-place, advances to the next step — **driver:** `completeSteady(heartRateBPM:)` (auto-completes with a synthetic sample) / `skipRest()`-equivalent via `advanceExercise()`/`skipRest()` calling `SessionViewModel.skipCurrentActivity()`
 - `Session (active) [tap "Skip" on an exercise, rest, or steady step]` → in-place, advances to the next step — **driver:** `advanceExercise()` / `skipRest()` (both call the same `SessionViewModel.skipCurrentActivity()`)

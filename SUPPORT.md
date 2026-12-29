@@ -16,11 +16,16 @@ Please say:
 
 ## Common questions
 
-**Do I need a computer or an AI?** No. Pick the push, pull, legs starter program
-on the first screen and train.
+**Do I need a computer or an AI?** No. Tap **Start a ready-made program**
+on the first screen and train. To see the app with history in it first, tap
+**Look around with sample data**; **Leave** at the top removes all of it.
 
 **How do I log a set?** Start today's workout from Home. Tap the check mark to
 log the target as shown, or tap the weight or reps to change them first.
+
+**Where do exercise videos open?** In the YouTube app if you have it, else in
+your browser. Your workout and rest timer go on; come back to the app to
+continue.
 
 **The Watch shows no heart rate.** Start the workout on the iPhone; the Watch app
 opens by itself. Allow the Health request on both. If it still shows nothing, tap
@@ -30,7 +35,9 @@ opens by itself. Allow the Health request on both. If it still shows nothing, ta
 disconnected, the app pauses the sound until you resume it.
 
 **How do I connect my computer or a coach?** See
-[Add your computer and a coach](README.md#add-your-computer-and-a-coach). To
+[Add your computer and a coach](README.md#add-your-computer-and-a-coach). If the
+app cannot reach the computer, check that the computer is on, awake and running
+the program, and that Tailscale is on, on both, with the same account. To
 undo it: Progress, Export, **Disconnect**.
 
 **How do I delete my data?** See the

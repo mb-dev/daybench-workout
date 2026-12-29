@@ -123,7 +123,6 @@ struct SessionCompleteView: View {
         Card {
             VStack(alignment: .leading, spacing: 10) {
                 Text("THE LOGBOOK SAYS")
-                    .accessibilityIdentifier("session-summary-title")
                     .sessionFont(10, weight: .semibold)
                     .tracking(1.2)
                     .foregroundStyle(Theme.faint)
@@ -267,6 +266,7 @@ struct WorkoutCompletionHero: View {
                 .tracking(1.1)
                 .foregroundStyle(Theme.dim)
             Text(title)
+                .accessibilityIdentifier("session-summary-title")
                 .sessionFont(24, weight: .heavy)
                 .foregroundStyle(Theme.ink)
             if let date {
@@ -305,7 +305,6 @@ struct WorkoutProgressCard: View {
         Card {
             VStack(alignment: .leading, spacing: 12) {
                 Text("PROGRESS")
-                    .accessibilityIdentifier("session-summary-title")
                     .sessionFont(10, weight: .semibold)
                     .tracking(1.2)
                     .foregroundStyle(Theme.faint)

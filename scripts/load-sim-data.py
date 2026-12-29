@@ -151,7 +151,7 @@ def print_usage_note(args: argparse.Namespace) -> None:
     if args.no_launch:
         print("\nLoaded phone data into the simulator. Final launch skipped because --no-launch was used.")
     else:
-        print("\nLoaded phone data into the simulator and launched Workout.")
+        print("\nLoaded phone data into the simulator and launched Daybench.")
     print("\nUse idb directly:")
     print(f"  {args.idb} launch --udid {args.sim} {BUNDLE_ID}")
     print(f"  {args.idb} ui describe-all --udid {args.sim}")

@@ -168,8 +168,8 @@ def pair_page(host: str, code: str) -> bytes:
     name = urlsplit("//" + host).hostname or ""
     address = ("http://" if name in LOOPBACK else "https://") + host
     app = f"workout://pair?url={quote(address, safe='')}&amp;code={code}"
-    return page("Pair Workout", f"""<div class="phone"><p>This pairs the Workout app with your computer. Tailscale needs to be on.</p>
-<a href="{app}">Open Workout</a></div>
+    return page("Pair Daybench", f"""<div class="phone"><p>This pairs the Daybench app with your computer. Tailscale needs to be on.</p>
+<a href="{app}">Open Daybench</a></div>
 <div class="computer"><p>Point your iPhone's camera at this code, or scan it in the app under Progress, Export. It works once, for ten minutes.</p>{qr.svg(f"{address}/pair/{code}")}</div>""")
 
 

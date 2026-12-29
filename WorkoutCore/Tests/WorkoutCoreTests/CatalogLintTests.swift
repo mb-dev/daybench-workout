@@ -332,8 +332,10 @@ final class CatalogLintTests: XCTestCase {
         XCTAssertFalse(mobility.isEmpty, "sanity check — this test is meaningless if no mobility exercises exist")
 
         for spec in mobility {
-            XCTAssertEqual(spec.evidence.sourceRefs, ["made up"], "\(spec.id) should cite its exercise source, not generic background sources")
-            XCTAssertEqual(spec.evidence.sourceText, "made up")
+            // The one drill that ships with the app; the rest are the fixture's.
+            let source = spec.id == "tempo-slow-squat" ? "A plain slow squat, not taken from a published drill" : "made up"
+            XCTAssertEqual(spec.evidence.sourceRefs, [source], "\(spec.id) should cite its exercise source, not generic background sources")
+            XCTAssertEqual(spec.evidence.sourceText, source)
         }
     }
 

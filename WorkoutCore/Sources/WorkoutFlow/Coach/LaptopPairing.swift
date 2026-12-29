@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import WorkoutCore
 
 /// Where the paired computer's address and this phone's token are kept. The
 /// app keeps them in the Keychain.
@@ -50,16 +51,23 @@ public final class LaptopPairing {
         base == paired?.server ? paired?.token : nil
     }
 
-    /// Where coach requests go, once paired.
+    /// Where coach requests go, once paired. Not while the app shows sample
+    /// data.
     public var endpoint: ProgressEndpoint? {
-        paired.map { ProgressEndpoint(baseURL: $0.server, token: $0.token) }
+        guard !SampleData.isActive else { return nil }
+        return paired.map { ProgressEndpoint(baseURL: $0.server, token: $0.token) }
     }
+
+    /// The link to use again after a computer that did not answer: its code is
+    /// still good. A refused link needs a new one from the computer.
+    public private(set) var linkToRetry: PairLink?
 
     /// Exchanges the link's code for this phone's token. A failure changes
     /// nothing that was there before.
     public func pair(_ link: PairLink, device: String) async -> Bool {
         guard progress != .pairing else { return false }
         progress = .pairing
+        linkToRetry = nil
         guard var request = ProgressEndpoint(baseURL: link.server).request(path: "/v1/pair", method: "POST") else {
             return fail("That link's address is not valid.")
         }
@@ -70,13 +78,14 @@ public final class LaptopPairing {
         do {
             response = try await transport.send(request)
         } catch {
+            linkToRetry = link
             return fail("Could not reach the computer. Check that Tailscale is on.")
         }
         switch response.statusCode {
         case 200:
             guard let reply = try? JSONDecoder().decode([String: String].self, from: response.body),
                   let token = reply["token"], !token.isEmpty else {
-                return fail("That address is not a Workout server.")
+                return fail("That address is not a Daybench server.")
             }
             let new = Paired(server: link.server, token: token)
             if let data = try? JSONEncoder().encode(new) { secrets.save(data) }
@@ -87,9 +96,10 @@ public final class LaptopPairing {
         case 403:
             return fail("That pairing link was already used or has expired. Make a new one on your computer.")
         case 500...:
+            linkToRetry = link
             return fail("The computer answered \(response.statusCode). Try again.")
         default:
-            return fail("That address is not a Workout server.")
+            return fail("That address is not a Daybench server.")
         }
     }
 
@@ -102,6 +112,7 @@ public final class LaptopPairing {
     }
 
     public func reject(_ reason: String) {
+        linkToRetry = nil
         progress = .failed(reason)
     }
 

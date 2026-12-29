@@ -131,7 +131,7 @@ answered when the server stops is asked again when it starts.
 
 **The command** gets one message as JSON on standard input, `{"id", "text",
 "context", "prompt", "dataDir"}`, and prints the reply. `prompt` marks the
-message as coming from the Workout app and sets the context apart from the
+message as coming from the Daybench app and sets the context apart from the
 owner's words; it is the same on every attempt. A reply that is only
 `NO_REPLY` is no text. A non-zero exit fails the message with the last line of
 standard error, as does running longer than `--coach-timeout` (900 s).

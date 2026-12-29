@@ -432,10 +432,12 @@ struct ProgressAdminRow: View {
             } label: {
                 adminPill("Timing")
             }
-            Button {
-                navigate(.exportDetail)
-            } label: {
-                adminPill("Export")
+            if !SampleData.isActive {
+                Button {
+                    navigate(.exportDetail)
+                } label: {
+                    adminPill("Export")
+                }
             }
             Button {
                 navigate(.allExercisesDetail)

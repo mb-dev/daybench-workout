@@ -21,12 +21,14 @@ struct ProfileLinksCard: View {
                 linkRow(title: "Program settings", subtitle: "start date · progression rules")
             }
             .buttonStyle(.plain)
-            Button {
-                navigate(.exportDetail)
-            } label: {
-                linkRow(title: "Export", subtitle: "to your own computer")
+            if !SampleData.isActive {
+                Button {
+                    navigate(.exportDetail)
+                } label: {
+                    linkRow(title: "Export", subtitle: "to your own computer")
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
             Link(destination: PrivacyPolicyLink.url) {
                 linkRow(title: "Privacy policy", subtitle: "what is kept, what is sent, how to stop", icon: "arrow.up.right")
             }

@@ -28,10 +28,11 @@ public final class UserDefaultsAthleteBacking: AthleteBacking, @unchecked Sendab
     static let key = "athlete.v1"
     /// Read by `WeightUnit.current`.
     static let unitsKey = "athleteUnits.v1"
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
 
-    public init(defaults: UserDefaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard) {
-        self.defaults = defaults
+    public init(defaults: UserDefaults? = nil) {
+        fixedDefaults = defaults
     }
 
     public func load() -> AthleteState {
@@ -60,7 +61,7 @@ public final class AthleteStore: @unchecked Sendable {
 
     private let backing: AthleteBacking
     private var revision = 0
-    private var held: AthleteState?
+    private var held: (generation: Int, state: AthleteState)?
 
     public init(backing: AthleteBacking = InMemoryAthleteBacking()) {
         self.backing = backing
@@ -68,9 +69,10 @@ public final class AthleteStore: @unchecked Sendable {
 
     public var state: AthleteState {
         _ = revision
-        if let held { return held }
+        let generation = SampleData.generation
+        if let held, held.generation == generation { return held.state }
         let state = backing.load()
-        held = state
+        held = (generation, state)
         return state
     }
 
@@ -80,7 +82,7 @@ public final class AthleteStore: @unchecked Sendable {
         change(&state)
         guard state != before else { return }
         backing.save(state)
-        held = state
+        held = (SampleData.generation, state)
         revision += 1
     }
 

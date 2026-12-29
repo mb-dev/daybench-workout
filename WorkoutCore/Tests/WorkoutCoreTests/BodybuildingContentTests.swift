@@ -60,6 +60,24 @@ final class BodybuildingContentTests: XCTestCase {
         XCTAssertNotNil(snapshot.exercisesByID["practice-rest-chest"], "owner catalog survives the merge")
     }
 
+    func testTheStarterOffersATempoDrillOutsideTheWeek() throws {
+        let program = try XCTUnwrap(BundledContent.snapshot().program(id: "bodybuilding-starter"))
+        let drill = try XCTUnwrap(program.days.first { $0.id == "bb-tempo" })
+        XCTAssertNotEqual(drill.purpose, DayPlan.primaryPurpose, "optional, so no scheduled day changes")
+        let exercise = try XCTUnwrap(BundledContent.snapshot().exercisesByID["tempo-slow-squat"])
+        let tempo = try XCTUnwrap(exercise.tempo)
+        XCTAssertEqual(tempo.repetitions, 8)
+        XCTAssertEqual(tempo.steps.map(\.timing), [.fixed(seconds: 3), .fixed(seconds: 2), .fixed(seconds: 2)])
+    }
+
+    func testARestDayWalkIsNotCalledARide() throws {
+        let store = ProgramProgressStore(backing: InMemoryProgramProgressBacking())
+        store.activePlanID = "bodybuilding-starter"
+        let calendar = Calendar.mondayFirst
+        let tuesday = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 7, day: 7)))
+        XCTAssertEqual(ProgramLibrary.plan(on: tuesday, calendar: calendar, store: store).cardioNoun, "walk")
+    }
+
     func testAFiveDayProgramPutsTheStairsBeforeStrength() throws {
         let store = ProgramProgressStore(backing: InMemoryProgramProgressBacking())
         store.activePlanID = "practice-waves"

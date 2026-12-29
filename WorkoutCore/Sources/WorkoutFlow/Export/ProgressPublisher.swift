@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftData
+import WorkoutCore
 
 /// What one `publishPending` call did.
 public struct ProgressPublishResult: Equatable, Sendable {
@@ -246,6 +247,8 @@ public final class ProgressPublisher {
     }
 
     private func resolvedBase() -> ResolvedBase {
+        // Everything that goes to the computer, both ways, asks here first.
+        guard !SampleData.isActive else { return .off }
         var text = baseURLString.trimmingCharacters(in: .whitespacesAndNewlines)
         while text.hasSuffix("/") { text.removeLast() }
         guard !text.isEmpty else { return .off }

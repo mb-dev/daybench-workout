@@ -35,7 +35,8 @@ public protocol ProgramProgressBacking: AnyObject, Sendable {
 }
 
 public final class UserDefaultsProgramProgressBacking: ProgramProgressBacking, @unchecked Sendable {
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
     private static let startDatesKey = "programStartDates"
     private static let statesByPlanKey = "programStateByPlan.v1"
     private static let activePlanKey = "activePlanID.v1"
@@ -50,8 +51,8 @@ public final class UserDefaultsProgramProgressBacking: ProgramProgressBacking, @
     /// before the App Groups entitlement is provisioned, it just can't
     /// reach the shared container until then, which reads as "empty," not
     /// "nil").
-    public init(defaults: UserDefaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard) {
-        self.defaults = defaults
+    public init(defaults: UserDefaults? = nil) {
+        fixedDefaults = defaults
     }
 
     public func loadStartDates() -> [String: Date] {
@@ -129,13 +130,14 @@ public final class AthleteProfileStore: @unchecked Sendable {
     public static let shared = AthleteProfileStore()
 
     private static let githubLoginKey = "athleteProfile.githubLogin.v1"
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
     /// The GitHub account this install is signed in as, when known.
     public private(set) var githubLogin: String?
 
-    public init(defaults: UserDefaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard) {
-        self.defaults = defaults
-        self.githubLogin = defaults.string(forKey: Self.githubLoginKey)
+    public init(defaults: UserDefaults? = nil) {
+        fixedDefaults = defaults
+        self.githubLogin = (defaults ?? AppGroup.defaults).string(forKey: Self.githubLoginKey)
     }
 
     /// `nil` forgets the account (sign-out).

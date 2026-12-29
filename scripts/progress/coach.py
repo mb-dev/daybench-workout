@@ -49,7 +49,7 @@ def context_problem(context) -> str | None:
 
 
 def prompt(message_id: str, text: str, context: dict) -> str:
-    lines = [f"From the Workout app (message {message_id}).", "", "Context added by the app, not the owner's words:"]
+    lines = [f"From the Daybench app (message {message_id}).", "", "Context added by the app, not the owner's words:"]
     for key, label in CONTEXT_LABELS:
         if value := context.get(key):
             lines.append(f"- {label}: {'; '.join(value) if isinstance(value, list) else value}")

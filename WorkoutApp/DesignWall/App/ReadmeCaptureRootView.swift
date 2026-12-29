@@ -15,10 +15,11 @@ struct ReadmeCaptureRootView: View {
         case progress
         case gym
         case coach
+        case welcome
 
         var selectedTab: AppTab {
             switch self {
-            case .today, .gym, .coach: .home
+            case .today, .gym, .coach, .welcome: .home
             case .program: .program
             case .session, .complete: .session
             case .progress: .progress
@@ -61,6 +62,8 @@ struct ReadmeCaptureRootView: View {
                 NavigationStack {
                     GymDetailView(gymID: "sample-gym")
                 }
+            } else if scene == .welcome {
+                WelcomeView(openedLink: .constant(nil), onPicked: { _ in }, onLookAround: {})
             } else if scene == .coach {
                 CoachPanel(context: coachContext)
             } else {
@@ -103,7 +106,7 @@ struct ReadmeCaptureRootView: View {
         case .coach:
             // Written before the chat is first read.
             seedCoachChat()
-        case .gym:
+        case .gym, .welcome:
             break
         case .complete:
             completedEngine = DesignFixtures.makeCompletedSessionVM(modelContext: modelContext)

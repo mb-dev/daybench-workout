@@ -36,13 +36,14 @@ public final class ContentVersionStore: @unchecked Sendable {
     static let activeSourceKey = "activeContentSource.v1"
     static let activeOverlayKey = "activeContentOverlay.v1"
 
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
     private let lock = NSLock()
 
     public static let shared = ContentVersionStore()
 
     public init(defaults: UserDefaults? = nil) {
-        self.defaults = defaults ?? UserDefaults(suiteName: AppGroup.identifier) ?? .standard
+        fixedDefaults = defaults
     }
 
     public var records: [Record] {

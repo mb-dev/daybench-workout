@@ -33,7 +33,7 @@ final class BodyWeightHealthKitCoordinator: NSObject {
     /// anchor would be. Stored as the `HKQueryAnchor`'s
     /// `NSKeyedArchiver`-encoded `Data` under one fixed key.
     private static let anchorDefaultsKey = "bodyWeightHealthKitAnchor"
-    private var defaults: UserDefaults { UserDefaults(suiteName: AppGroup.identifier) ?? .standard }
+    private var defaults: UserDefaults { AppGroup.defaults }
 
     private var anchor: HKQueryAnchor? {
         get {
@@ -66,15 +66,15 @@ final class BodyWeightHealthKitCoordinator: NSObject {
     /// Health dialog.
     static var isSyncEnabled: Bool {
         get {
-            let defaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard
-            return defaults.bool(forKey: "bodyWeightHealthSync.enabled")
+            AppGroup.defaults.bool(forKey: "bodyWeightHealthSync.enabled")
         }
         set {
-            (UserDefaults(suiteName: AppGroup.identifier) ?? .standard).set(newValue, forKey: "bodyWeightHealthSync.enabled")
+            AppGroup.defaults.set(newValue, forKey: "bodyWeightHealthSync.enabled")
         }
     }
 
     func start(modelContext: ModelContext) {
+        guard !SampleData.isActive else { return }
         self.modelContext = modelContext
         guard HKHealthStore.isHealthDataAvailable() else { return }
         Task {
@@ -94,7 +94,7 @@ final class BodyWeightHealthKitCoordinator: NSObject {
     /// hadn't run yet (e.g. authorization was granted after those entries
     /// were created).
     func writeBackPendingEntries(entries: [BodyWeightEntry]) {
-        guard HKHealthStore.isHealthDataAvailable(), let modelContext else { return }
+        guard !SampleData.isActive, HKHealthStore.isHealthDataAvailable(), let modelContext else { return }
         let pending = BodyWeightHealthSyncEngine.entriesPendingWriteBack(entries)
         guard !pending.isEmpty else { return }
         Task {
@@ -189,19 +189,17 @@ final class HealthKitCardioImporter {
 
     static var isSyncEnabled: Bool {
         get {
-            let defaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard
-            return defaults.bool(forKey: "cardioHealthKitSync.enabled")
+            AppGroup.defaults.bool(forKey: "cardioHealthKitSync.enabled")
         }
         set {
-            (UserDefaults(suiteName: AppGroup.identifier) ?? .standard)
-                .set(newValue, forKey: "cardioHealthKitSync.enabled")
+            AppGroup.defaults.set(newValue, forKey: "cardioHealthKitSync.enabled")
         }
     }
 
     private init() {}
 
     func sync(modelContext: ModelContext) async {
-        guard Self.isSyncEnabled, !isSyncing, HKHealthStore.isHealthDataAvailable() else { return }
+        guard !SampleData.isActive, Self.isSyncEnabled, !isSyncing, HKHealthStore.isHealthDataAvailable() else { return }
         isSyncing = true
         defer { isSyncing = false }
 

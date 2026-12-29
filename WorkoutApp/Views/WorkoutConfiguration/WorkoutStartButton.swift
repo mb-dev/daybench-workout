@@ -51,7 +51,8 @@ struct WorkoutStartButton: View {
     }
 
     private var defaultTitle: String {
-        plan.category == .cardio ? "Start Ride" : "Start"
+        guard plan.category == .cardio, let noun = plan.cardioNoun else { return "Start" }
+        return "Start \(noun.capitalized)"
     }
 
     private func startWorkout() {

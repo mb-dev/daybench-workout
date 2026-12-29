@@ -126,6 +126,8 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
     /// configuration to `WatchAppDelegate.handle(_:)`, the Watch app's only
     /// workout-start path. A failure is reflected on the active workout screen.
     func launchWatchApp(for plan: SessionPlan?, sessionID: String?) {
+        // The Watch would save the made-up workout to Apple Health.
+        guard !SampleData.isActive else { return }
         phoneSessionID = UUID().uuidString
         activePlan = plan
         // A resumed workout carries on with the log it already has.

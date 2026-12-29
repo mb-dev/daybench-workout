@@ -32,12 +32,12 @@ yourself.
   </tr>
   <tr>
     <td width="33%"><img src="docs/screenshots/readme/coach.png" alt="Coach chat with a short exchange about shortening today's session"></td>
-    <td></td>
+    <td width="33%"><img src="docs/screenshots/readme/welcome.png" alt="First screen with three choices: a ready-made program, your computer, or sample data"></td>
     <td></td>
   </tr>
   <tr>
     <td align="center"><em>Coach chat</em></td>
-    <td></td>
+    <td align="center"><em>The first screen</em></td>
     <td></td>
   </tr>
 </table>
@@ -65,9 +65,10 @@ xcrun simctl install booted /tmp/workout-build/Build/Products/Debug-iphonesimula
 xcrun simctl launch booted com.moshechen.workoutapp.WorkoutApp
 ```
 
-The first screen asks for a program: pick the push, pull, legs starter. It comes
-with a sample gym and a general exercise library. On the Home Screen the app is
-labelled "Workout".
+The first screen has three choices: **Start a ready-made program** (push, pull,
+legs, with a sample gym and a general exercise library), **Connect my computer**,
+and **Look around with sample data**, which fills every tab with made-up history
+until you tap **Leave**. On the Home Screen the app is labelled "Daybench".
 
 ### Add your computer and a coach
 
@@ -89,7 +90,8 @@ python3 scripts/progress/pair.py --state-dir /tmp/workout-demo-state --url http:
 xcrun simctl openurl booted '<the link it printed>'
 ```
 
-Tap **Open Workout** on the page, then **Open**. Sessions you finish now appear as files in
+Tap **Open Daybench** on the page, then **Open**; or paste the link on the first
+screen under **Connect my computer**. Sessions you finish now appear as files in
 `/tmp/workout-demo`, and with a coach a speech bubble appears on Home.
 
 ## Have your AI write your program

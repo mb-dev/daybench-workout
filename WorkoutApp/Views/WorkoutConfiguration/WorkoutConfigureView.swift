@@ -11,7 +11,6 @@ struct WorkoutConfigureView: View {
     var sessionVM: SessionEngine
     @Binding var selectedTab: AppTab
     @State private var configuration: WorkoutOccurrenceConfigurationModel
-    @State private var expandedVideoOptionID: String?
     @Environment(\.dismiss) private var dismiss
 
     /// `baseline` is the rotation's own resolution for `date`,
@@ -74,7 +73,6 @@ struct WorkoutConfigureView: View {
                         get: { configuration.plan },
                         set: { configuration.updatePlan($0) }
                     ),
-                    expandedVideoOptionID: $expandedVideoOptionID,
                     onSelect: { exerciseID, slotID in
                         configuration.selectExercise(exerciseID, forSlot: slotID)
                     },

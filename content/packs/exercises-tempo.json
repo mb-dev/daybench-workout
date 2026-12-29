@@ -1,0 +1,35 @@
+{
+  "exercises": [
+    {
+      "category": "mobility",
+      "cue": "Down for three, hold for two, up for two. Breathe out on the way up.",
+      "equipment": ["bodyweight"],
+      "howTo": "Stand with the feet about shoulder width apart. Sit down slowly between the hips as low as is comfortable, pause without relaxing, and stand up with the heels on the floor. Follow the clicks: they keep the count, also with the phone locked or in a pocket. Hold on to something steady if you need to.",
+      "id": "tempo-slow-squat",
+      "name": "Slow Squat",
+      "pattern": "Slow Squat",
+      "setRange": "1",
+      "tempo": {
+        "repetitions": 8,
+        "steps": [
+          { "label": "Down", "seconds": 3 },
+          { "label": "Hold", "seconds": 2 },
+          { "label": "Up", "seconds": 2 }
+        ]
+      },
+      "evidence": {
+        "usefulness": 3,
+        "functionalArea": "Supplemental",
+        "programRole": "Accessory / Rotation",
+        "station": "open-floor",
+        "sources": [
+          "A plain slow squat, not taken from a published drill"
+        ],
+        "trackingRule": "Done or not done; there is no load to compare."
+      }
+    }
+  ],
+  "id": "exercises-tempo",
+  "kind": "exercise-pack",
+  "schema_version": 2
+}

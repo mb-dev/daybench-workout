@@ -450,10 +450,11 @@ public protocol WeekPlanBacking: AnyObject, Sendable {
 
 public final class UserDefaultsWeekPlanBacking: WeekPlanBacking, @unchecked Sendable {
     static let key = "weekPlans.v1"
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
 
-    public init(defaults: UserDefaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard) {
-        self.defaults = defaults
+    public init(defaults: UserDefaults? = nil) {
+        fixedDefaults = defaults
     }
 
     public func load() -> [WeekPlan] {

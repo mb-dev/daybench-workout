@@ -344,6 +344,8 @@ struct OptionalPurposePlansSection: View {
                             title: "Start",
                             isProminent: false
                         )
+                        // The name needs the room more than the button does.
+                        .frame(width: 104)
                     }
                     .padding(.vertical, 4)
                 }

@@ -23,10 +23,11 @@ public final class UserDefaultsGymBacking: GymBacking, @unchecked Sendable {
     static let key = "gyms.v1"
     /// Where the home-equipment switches were kept before gyms.
     static let homeEquipmentKey = "equipmentInventory.v1"
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
 
-    public init(defaults: UserDefaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard) {
-        self.defaults = defaults
+    public init(defaults: UserDefaults? = nil) {
+        fixedDefaults = defaults
     }
 
     public func load() -> GymState {
@@ -71,7 +72,7 @@ public final class GymStore: @unchecked Sendable {
     private let athlete: AthleteStore
     private var revision = 0
     /// The last state read: what a set can be loaded with is asked often.
-    private var held: GymState?
+    private var held: (generation: Int, state: GymState)?
 
     public init(
         backing: GymBacking = UserDefaultsGymBacking(),
@@ -85,9 +86,10 @@ public final class GymStore: @unchecked Sendable {
 
     private var state: GymState {
         _ = revision
-        if let held { return held }
+        let generation = SampleData.generation
+        if let held, held.generation == generation { return held.state }
         let state = backing.load()
-        held = state
+        held = (generation, state)
         return state
     }
 
@@ -97,7 +99,7 @@ public final class GymStore: @unchecked Sendable {
         change(&state)
         guard state != before else { return }
         backing.save(state)
-        held = state
+        held = (SampleData.generation, state)
         revision += 1
     }
 

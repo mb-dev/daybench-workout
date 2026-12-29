@@ -332,6 +332,19 @@
           "exerciseId": "bb-easy-walk"
         }
       ]
+    },
+    {
+      "category": "mobility",
+      "id": "bb-tempo",
+      "name": "Slow squats · 1 min",
+      "purpose": "tempo_drill",
+      "roundStyle": "circuit",
+      "items": [
+        {
+          "type": "exercise",
+          "exerciseId": "tempo-slow-squat"
+        }
+      ]
     }
   ],
   "id": "bodybuilding-starter",
@@ -373,7 +386,7 @@
       "wednesday": "bb-pull"
     }
   },
-  "version": "2",
+  "version": "3",
   "schema_version": 1,
   "subtitle": "Push, pull, legs — straight sets, three days a week, double progression.",
   "trackedRotations": []

@@ -5,6 +5,13 @@ import WorkoutCore
 import WorkoutFlow
 
 struct RootView: View {
+    /// Whether these screens show the sample. They keep it while they are
+    /// being replaced, when `SampleData` has already ended.
+    var isSample = false
+    /// A pairing link that arrived while the sample was showing.
+    @Binding var openedLink: URL?
+    let onLookAround: () -> Void
+    let onLeaveSample: () -> Void
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @State private var navigator = AppNavigator()
@@ -19,6 +26,8 @@ struct RootView: View {
     @State private var githubAuth = GitHubAuth()
     /// The result of opening a pairing link, said once.
     @State private var pairingNotice: String?
+    /// A link opened on the first screen, which shows how it went itself.
+    @State private var firstScreenLink: URL?
 
     /// What stands between launch and the app: which program to run.
     private enum LaunchGate: String, Identifiable {
@@ -42,8 +51,16 @@ struct RootView: View {
     }
 
     var body: some View {
+        VStack(spacing: 0) {
+            if isSample { SampleDataBar(onLeave: leaveSample) }
+            tabs
+        }
+        .background(Theme.bg)
+    }
+
+    private var tabs: some View {
         @Bindable var navigator = navigator
-        TabView(selection: $navigator.selectedTab) {
+        return TabView(selection: $navigator.selectedTab) {
             HomeView(sessionVM: sessionVM, selectedTab: $navigator.selectedTab)
                 .tabItem { Label("Home", systemImage: AppTab.home.rawValue) }
                 .tag(AppTab.home)
@@ -85,22 +102,31 @@ struct RootView: View {
         })
         .environment(githubAuth)
         .fullScreenCover(item: Binding(get: { launchGate }, set: { _ in })) { _ in
-            ProgramPickerView { pickedID in
+            WelcomeView(openedLink: $firstScreenLink, onPicked: { pickedID in
+                // The screens behind this one may have read a start date on
+                // an earlier day.
+                programStore.setStartDate(Calendar.current.startOfDay(for: sessionVM.clock.now()), for: pickedID)
                 programStore.activePlanID = pickedID
                 Task {
                     await refreshAthleteProgram()
                     await HealthKitCardioImporter.shared.sync(modelContext: modelContext)
                 }
-            }
+            }, onLookAround: onLookAround)
         }
         .task {
-            guard !isAutomationRun else { return }
+            guard !isAutomationRun, !isSample else { return }
             configureDefinitionSync()
             await refreshAthleteProgram()
             await DefinitionSync.shared.check()
         }
         .onAppear {
             sessionVM.modelContext = modelContext
+            guard !isSample else {
+                // A workout tried here stays on this screen: no Watch, no
+                // Live Activity, no alerts and nothing to publish.
+                sessionVM.heartRateProvider = SyntheticHeartRateProvider(currentHeartRate: 124)
+                return
+            }
             sessionVM.onSessionStateChanged = { [weak sessionVM, cardioMirroringCoordinator] in
                 guard let sessionVM else { return }
                 let snapshot = sessionVM.liveActivitySnapshot
@@ -204,7 +230,14 @@ struct RootView: View {
                 pendingResumeOffer = sessionVM.checkForResumeOffer()
             }
         }
-        .onOpenURL { url in openPairingLink(url) }
+        .onOpenURL { url in
+            if isSample { leaveSample(opening: url) } else { openPairingLink(url) }
+        }
+        .task(id: openedLink) {
+            guard !isSample, let url = openedLink else { return }
+            openedLink = nil
+            openPairingLink(url)
+        }
         .alert(
             "Pairing",
             isPresented: Binding(get: { pairingNotice != nil }, set: { if !$0 { pairingNotice = nil } })
@@ -224,6 +257,7 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, newPhase in
             switch newPhase {
             case .active:
+                PhoneWorkoutAudioCoordinator.shared.returnToForeground()
                 sessionVM.applicationDidBecomeActive()
                 applyScheduledProgram()
                 if !isAutomationRun { Task { await DefinitionSync.shared.check() } }
@@ -335,8 +369,21 @@ struct RootView: View {
         CoachChat.shared.afterReply = { await DefinitionSync.shared.check() }
     }
 
+    private func leaveSample() { leaveSample(opening: nil) }
+
+    private func leaveSample(opening url: URL?) {
+        // Stopped first: a running engine keeps saving where it is.
+        sessionVM.reset()
+        openedLink = url
+        onLeaveSample()
+    }
+
     private func openPairingLink(_ url: URL) {
         guard url.scheme == "workout" else { return }
+        guard launchGate == nil else {
+            firstScreenLink = url
+            return
+        }
         guard let link = PairLink(url) else {
             pairingNotice = "That is not a pairing link."
             return
@@ -394,6 +441,6 @@ private func ridePlan(for engine: SessionEngine) -> SessionPlan {
 }
 
 #Preview {
-    RootView()
+    RootView(openedLink: .constant(nil), onLookAround: {}, onLeaveSample: {})
         .modelContainer(makePreviewContainer())
 }

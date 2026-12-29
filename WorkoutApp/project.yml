@@ -170,7 +170,7 @@ targets:
     # widget (`Widgets/HomeWidget.swift`) is fully built against
     # `WorkoutFlow.makeSharedModelContainerIfAvailable()` and reads real
     # data the moment this entitlement comes back — until then it falls
-    # back to an "Open WorkoutApp" placeholder rather than crashing. THE
+    # back to an "Open Daybench" placeholder rather than crashing. THE
     # ONE-LINE RE-ENABLE, once the owner has done the one-time Xcode GUI
     # step (signed-in account, App Groups capability registered for this
     # target — a headless `xcodegen generate` + `xcodebuild` can't do
@@ -266,6 +266,7 @@ targets:
       - path: Views
         excludes:
           - "RootView.swift"
+          - "AppRootView.swift"
       - path: Services
       - path: AppSupport
       - path: Assets.xcassets

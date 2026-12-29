@@ -191,9 +191,15 @@ private let context = CoachContext(date: "2026-12-28", dayName: "Priority")
         #expect(setup.pairing.progress == .failed(
             "That pairing link was already used or has expired. Make a new one on your computer."
         ))
+        #expect(setup.pairing.linkToRetry == nil, "a refused link is of no more use")
         setup.computer.isReachable = false
         #expect(await setup.pairing.pair(link, device: "iPhone") == false)
         #expect(setup.pairing.computer == "workout.example.ts.net")
+        #expect(setup.pairing.linkToRetry == link, "the code was not used, so it can be tried again")
+        setup.computer.isReachable = true
+        setup.computer.pairStatus = 200
+        #expect(await setup.pairing.pair(link, device: "iPhone"))
+        #expect(setup.pairing.linkToRetry == nil)
     }
 }
 

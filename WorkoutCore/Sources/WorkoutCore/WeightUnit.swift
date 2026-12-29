@@ -5,7 +5,7 @@ public enum WeightUnit: String, Codable, CaseIterable, Sendable {
 
     public static var current: WeightUnit {
         // The athlete file's unit, where there is one.
-        if let chosen = UserDefaults(suiteName: AppGroup.identifier)?.string(forKey: UserDefaultsAthleteBacking.unitsKey),
+        if let chosen = AppGroup.defaults.string(forKey: UserDefaultsAthleteBacking.unitsKey),
            let unit = WeightUnit(rawValue: chosen) {
             return unit
         }

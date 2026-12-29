@@ -10,3 +10,19 @@ import Foundation
 public enum AppGroup {
     public static let identifier = "group.com.moshechen.workoutapp"
 }
+
+public extension AppGroup {
+    /// The saved settings the app and its widget share, or the sample's own
+    /// while sample data is showing.
+    static var defaults: UserDefaults {
+        SampleData.isActive ? SampleData.defaults : shared
+    }
+
+    // `UserDefaults` is documented as thread-safe.
+    nonisolated(unsafe) private static let shared = UserDefaults(suiteName: identifier) ?? .standard
+
+    /// The same for settings only the app itself reads.
+    static var appDefaults: UserDefaults {
+        SampleData.isActive ? SampleData.defaults : .standard
+    }
+}

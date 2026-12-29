@@ -2,7 +2,7 @@ import SwiftUI
 import WorkoutCore
 
 /// The one route into `WorkoutConfigureView` — the per-slot variant
-/// picker (with inline video previews) is the configuration experience
+/// picker (with video links) is the configuration experience
 /// for a dated day, whether that day is today (pre-start) or upcoming
 /// (saved as that date's override). Every surface that offers it (the
 /// Home and Session tabs' Today cards, `WorkoutDetailView`) reuses this

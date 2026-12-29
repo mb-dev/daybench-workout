@@ -30,7 +30,16 @@ struct ProfileView: View {
             )
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    athleteCard
+                    if SampleData.isActive {
+                        Card(.tile) {
+                            CardHeader(
+                                title: "Sample data",
+                                subtitle: "Apple Health, GitHub and your computer are off while you look around."
+                            )
+                        }
+                    } else {
+                        athleteCard
+                    }
                     if let next = AthleteStore.shared.upcoming(on: .now),
                        let program = ContentRegistry.shared.snapshot.program(id: next.program) {
                         Card(.tile) {
@@ -42,8 +51,10 @@ struct ProfileView: View {
                     }
                     ProfileBodyWeightCard(entries: bodyWeightEntries, programStartDate: startDate)
                     ProfileGymsCard()
-                    ProfileDefinitionsCard()
-                    GitHubConnectCard()
+                    if !SampleData.isActive {
+                        ProfileDefinitionsCard()
+                        GitHubConnectCard()
+                    }
                     ProfileLinksCard(programStore: programStore, position: position)
                     Text("For general fitness, not medical advice. Check with a doctor before you start, and stop if something hurts.")
                         .sessionFont(11)

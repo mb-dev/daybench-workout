@@ -30,6 +30,7 @@ struct WorkoutApp: App {
         DefinitionSync.shared.noteMissingTraining()
         // Before anything publishes: a paired phone sends its own token.
         PhonePairing.connect()
+        if case .success(let container) = store { FirstRun.keepProgram(context: container.mainContext) }
         if ProcessInfo.processInfo.environment["SYNTHETIC_HEART_RATE_BPM"] == nil,
            ProcessInfo.processInfo.environment["SCREENSHOT_LIVE_ACTIVITY"] == nil,
            ProcessInfo.processInfo.environment["UITEST_BACKGROUND_TEMPO"] == nil {
@@ -45,11 +46,7 @@ struct WorkoutApp: App {
         WindowGroup {
             switch store {
             case .success(let container):
-                RootView()
-                    // The token grammar's ink, not the system accent, is the
-                    // app's only tint.
-                    .tint(Theme.ink)
-                    .modelContainer(container)
+                AppRootView(container: container)
             case .failure(let error):
                 StoreUnavailableView(error: error)
             }

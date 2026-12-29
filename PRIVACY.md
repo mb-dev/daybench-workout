@@ -23,6 +23,10 @@ If you back up your iPhone, to iCloud or to a computer, the backup includes the
 app's data. Your backup settings control that. The app itself stores nothing in
 iCloud.
 
+"Look around with sample data" on the first screen shows made-up workouts. They
+are kept in memory only: they are not saved, not added to Apple Health and not
+sent anywhere, and they are gone when you leave.
+
 ## Apple Health
 
 iOS asks you before the app can read or write anything, and you choose each
@@ -83,10 +87,10 @@ Without a coach connected to your computer, nothing goes to an AI provider.
 - **GitHub**, if you sign in to load a program from a repository. The app asks
   GitHub for your account name and reads the files you point it at. It sends
   GitHub no training or health data.
-- **YouTube**, when you tap to show an exercise video. The video plays from
-  YouTube, which sees your IP address and which video you watch, and may use
-  cookies, under [Google's privacy policy](https://policies.google.com/privacy).
-  The app sends it nothing about your training.
+- **YouTube**, when you tap an exercise video. It opens outside this app, in the
+  YouTube app or your browser, under
+  [Google's privacy policy](https://policies.google.com/privacy). No video plays
+  inside this app, and it sends YouTube nothing about you or your training.
 - **Strength Level**, when you tap a link to its strength standards. It opens in
   your browser.
 - **Apple**, if you agree to share crash reports and usage with developers, or

@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import WorkoutCore
 
 /// What the app tells the coach along with a message.
 public struct CoachContext: Codable, Equatable, Sendable {
@@ -118,7 +119,7 @@ public final class CoachChat {
 
     public var messages: [CoachMessage] { saved.messages }
     /// Whether to offer the coach: paired, with a server that has one.
-    public var isAvailable: Bool { pairing.server != nil && saved.server == pairing.server && saved.available }
+    public var isAvailable: Bool { !SampleData.isActive && pairing.server != nil && saved.server == pairing.server && saved.available }
     public var isWorking: Bool { saved.messages.contains { $0.state == .queued || $0.state == .working } }
     private var hasPending: Bool { saved.messages.contains { $0.state.isPending } }
 
@@ -187,7 +188,7 @@ public final class CoachChat {
 
     /// Polls while the panel is open or an answer is owed.
     private func keepUp() {
-        guard loop == nil, isOpen || hasPending, pairing.server != nil else { return }
+        guard !SampleData.isActive, loop == nil, isOpen || hasPending, pairing.server != nil else { return }
         loopNumber += 1
         let number = loopNumber
         loop = Task { [weak self] in

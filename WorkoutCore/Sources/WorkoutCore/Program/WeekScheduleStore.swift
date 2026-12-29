@@ -11,14 +11,15 @@ public final class WeekScheduleStore: @unchecked Sendable {
     public static let shared = WeekScheduleStore()
     static let key = "weekSchedule.v1"
 
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
     /// Bumped on every change so `@Observable` sees writes to defaults.
     private var revision = 0
 
     /// The App Group suite, because the home-screen widget resolves the
     /// day's plan too.
-    public init(defaults: UserDefaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard) {
-        self.defaults = defaults
+    public init(defaults: UserDefaults? = nil) {
+        fixedDefaults = defaults
     }
 
     private func load() -> [String: String] {

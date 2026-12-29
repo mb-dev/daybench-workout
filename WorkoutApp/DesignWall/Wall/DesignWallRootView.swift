@@ -495,7 +495,7 @@ struct DesignWallRootView: View {
                 // it's the day with home-compatible slot options; the
                 // fixture date starts tomorrow so the cell always shows
                 // the save-for-date footer, not today's Start.
-                cell(id: "program-workout-configure", label: "Workout · configure", caption: "per-slot variant picker + inline video previews · \"Use Home Variants\" bulk action · saves an upcoming date's override", status: .proposed) {
+                cell(id: "program-workout-configure", label: "Workout · configure", caption: "per-slot variant picker + video links · \"Use Home Variants\" bulk action · saves an upcoming date's override", status: .proposed) {
                     NavigationStack {
                         WorkoutConfigureView(
                             date: configureFixtureFriday,
@@ -514,6 +514,19 @@ struct DesignWallRootView: View {
                             overrideStore: wallDayOverrides
                         )
                     }
+                }
+            },
+            wallSection(id: "first-screen-section", title: "First screen", subtitle: "nobody has chosen a program yet") {
+                cell(id: "first-screen", label: "First screen", caption: "ready-made program (main) · connect my computer · sample data", status: .proposed) {
+                    WelcomeView(openedLink: .constant(nil), onPicked: { _ in }, onLookAround: {})
+                }
+                cell(id: "first-screen-connect", label: "Connect my computer", caption: "what is needed, the setup link, scan or paste", status: .proposed) {
+                    NavigationStack {
+                        ConnectComputerView(openedLink: .constant(nil), onPicked: { _ in }, onReadyMade: {})
+                    }
+                }
+                cell(id: "sample-data-bar", label: "Sample data marker", caption: "above every tab while looking around; Leave removes all of it", status: .proposed) {
+                    SampleDataBar(onLeave: {})
                 }
             },
             wallSection(id: "profile-section", title: "Profile", subtitle: "body weight, equipment — one home for bodyweight logging") {

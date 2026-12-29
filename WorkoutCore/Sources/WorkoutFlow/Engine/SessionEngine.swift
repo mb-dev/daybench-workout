@@ -9,17 +9,17 @@ public enum SessionStateStore {
     public static let key = "activeSessionState.v4"
 
     public static func load() -> SessionState? {
-        guard let data = UserDefaults.standard.data(forKey: key) else { return nil }
+        guard let data = AppGroup.appDefaults.data(forKey: key) else { return nil }
         return try? JSONDecoder().decode(SessionState.self, from: data)
     }
 
     public static func save(_ state: SessionState) {
         guard let data = try? JSONEncoder().encode(state) else { return }
-        UserDefaults.standard.set(data, forKey: key)
+        AppGroup.appDefaults.set(data, forKey: key)
     }
 
     public static func clear() {
-        UserDefaults.standard.removeObject(forKey: key)
+        AppGroup.appDefaults.removeObject(forKey: key)
     }
 }
 

@@ -229,7 +229,7 @@ struct RecentUpcomingWorkoutsCard: View {
             let totalSeconds = timedExerciseIDs.reduce(0) { total, id in
                 total + (Catalog.exercise(id: id)?.durationSeconds ?? 0)
             }
-            return "\(totalSeconds.durationText) ride"
+            return [totalSeconds.durationText, plan.cardioNoun].compactMap { $0 }.joined(separator: " ")
         }
         return plan.lineupNames.prefix(2).joined(separator: " - ")
     }

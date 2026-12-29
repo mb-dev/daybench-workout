@@ -62,6 +62,7 @@ struct WeekActivity: View {
                             WeekDayCell(
                                 label: label,
                                 date: date,
+                                isToday: Calendar.current.isDate(date, inSameDayAs: today),
                                 workoutCount: daySessions.count + HomeSessionDisplay.standaloneCardioLogs(from: dayCardioLogs).count
                             )
                         }
@@ -88,11 +89,8 @@ struct WeekActivity: View {
 struct WeekDayCell: View {
     let label: String
     let date: Date
+    let isToday: Bool
     let workoutCount: Int
-
-    private var isToday: Bool {
-        Calendar.current.isDateInToday(date)
-    }
 
     var body: some View {
         VStack(spacing: 5) {

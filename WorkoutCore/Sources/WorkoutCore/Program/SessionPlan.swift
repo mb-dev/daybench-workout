@@ -525,6 +525,20 @@ public extension SessionPlan {
         return category == .cardio ? .other : .other
     }
 
+    /// What to call a cardio day in "Start Walk" and "20 min walk", or `nil`
+    /// where its exercises do not say.
+    var cardioNoun: String? {
+        switch cardioActivityKind {
+        case .running: "run"
+        case .stairClimbing: "climb"
+        case .cycling: "ride"
+        case .other:
+            timedExerciseIDs.lazy.compactMap { Catalog.exercise(id: $0)?.pattern }.compactMap {
+                ["Bike": "ride", "Walk": "walk"][$0]
+            }.first
+        }
+    }
+
     /// The day's slot lineup: one item per station slot, in first-
     /// appearance order. A day with several round blocks (a main circuit
     /// then an accessory circuit) contributes every block's slots, not

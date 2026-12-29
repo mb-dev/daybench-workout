@@ -231,7 +231,7 @@ class CoachTests(Paired):
         self.assertEqual(self.settled("b")["reply"], "")
         self.assertEqual([m["id"] for m in self.fetch()["messages"]], ["a", "b"])
         prompt = self.asked()[0]["prompt"]
-        self.assertTrue(prompt.startswith("From the Workout app (message a)."))
+        self.assertTrue(prompt.startswith("From the Daybench app (message a)."))
         self.assertIn("- Sets logged for it: 135 lbs x 8; 145 lbs x 8", prompt)
         self.assertLess(prompt.index("Current exercise: Back Squat"), prompt.index("The owner wrote:\nfirst"))
 
@@ -317,7 +317,7 @@ DONE = {"status": "done", "turn": "own", "outcome": "success"}
 HISTORY = {"entries": [
     {"kind": "message", "role": "user", "text": "Earlier mail"},
     {"kind": "message", "role": "assistant", "text": "Not this"},
-    {"kind": "message", "role": "user", "text": "From the Workout app (message m1).\nThe owner wrote:\nhi"},
+    {"kind": "message", "role": "user", "text": "From the Daybench app (message m1).\nThe owner wrote:\nhi"},
     {"kind": "message", "role": "assistant", "text": "Let me look."},
     {"kind": "tool", "name": "Read"},
     {"kind": "message", "role": "assistant", "text": "The reply."},
@@ -343,7 +343,7 @@ class OrcaTests(unittest.TestCase):
 
     def ask(self, seconds=100):
         sends = orca.Sends(self.folder / "data" / "coach" / "orca-sends.json")
-        message = {"id": "m1", "prompt": "From the Workout app (message m1).\n$(touch nope) `x`"}
+        message = {"id": "m1", "prompt": "From the Daybench app (message m1).\n$(touch nope) `x`"}
         return orca.answer(message, orca.Orca(str(self.binary)), "workout", "Coach", sends, seconds)
 
     def calls(self, verb=None):
@@ -355,7 +355,7 @@ class OrcaTests(unittest.TestCase):
         self.script()
         self.assertEqual(self.ask(), "The reply.")
         send = self.calls("agent send")[0]["args"]
-        self.assertEqual(send[2:], ["orca_session_id:abc", "--text", "From the Workout app (message m1).\n$(touch nope) `x`"])
+        self.assertEqual(send[2:], ["orca_session_id:abc", "--text", "From the Daybench app (message m1).\n$(touch nope) `x`"])
         self.assertTrue(all(c["caller"] is None for c in self.calls()))
 
     def test_a_slow_answer_is_waited_for_not_sent_again(self):

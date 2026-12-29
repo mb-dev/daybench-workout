@@ -83,7 +83,8 @@ public protocol WorkoutOccurrenceOverrideBacking: AnyObject, Sendable {
 }
 
 public final class UserDefaultsOccurrenceOverrideBacking: WorkoutOccurrenceOverrideBacking, @unchecked Sendable {
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
     private static let storageKey = "workoutOccurrenceOverrides.v2"
     private static let legacyStorageKey = "dayOverrides.v1"
 
@@ -96,8 +97,8 @@ public final class UserDefaultsOccurrenceOverrideBacking: WorkoutOccurrenceOverr
     /// resolves `ProgramLibrary.workout(on:)` too, and a per-target
     /// `.standard` would show the widget an unconfigured day the app
     /// knows is configured.
-    public init(defaults: UserDefaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard) {
-        self.defaults = defaults
+    public init(defaults: UserDefaults? = nil) {
+        fixedDefaults = defaults
         migrateLegacyDataIfNeeded()
     }
 

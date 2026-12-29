@@ -7,7 +7,6 @@ import WorkoutCore
 /// another gym moves the rows to what that gym can do.
 struct WorkoutSlotPickerSection: View {
     @Binding var configuredPlan: SessionPlan
-    @Binding var expandedVideoOptionID: String?
     var onSelect: (String, String) -> Void
     var onSelectGym: (Gym) -> Void
 
@@ -25,7 +24,6 @@ struct WorkoutSlotPickerSection: View {
                         configuredPlan: $configuredPlan,
                         item: item,
                         slotNumber: index + 1,
-                        expandedVideoOptionID: $expandedVideoOptionID,
                         onSelect: onSelect
                     )
                 }

@@ -146,10 +146,11 @@ public protocol ExerciseGoalBacking: AnyObject, Sendable {
 
 public final class UserDefaultsExerciseGoalBacking: ExerciseGoalBacking, @unchecked Sendable {
     static let key = "exerciseGoals.v1"
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
 
-    public init(defaults: UserDefaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard) {
-        self.defaults = defaults
+    public init(defaults: UserDefaults? = nil) {
+        fixedDefaults = defaults
     }
 
     public func load() -> [String: ExerciseGoal] {

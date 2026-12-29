@@ -24,10 +24,11 @@ public protocol CoachWorkoutBacking: AnyObject, Sendable {
 
 public final class UserDefaultsCoachWorkoutBacking: CoachWorkoutBacking, @unchecked Sendable {
     static let key = "coachWorkouts.v1"
-    private let defaults: UserDefaults
+    private let fixedDefaults: UserDefaults?
+    private var defaults: UserDefaults { fixedDefaults ?? AppGroup.defaults }
 
-    public init(defaults: UserDefaults = UserDefaults(suiteName: AppGroup.identifier) ?? .standard) {
-        self.defaults = defaults
+    public init(defaults: UserDefaults? = nil) {
+        fixedDefaults = defaults
     }
 
     public func load() -> CoachWorkoutState {

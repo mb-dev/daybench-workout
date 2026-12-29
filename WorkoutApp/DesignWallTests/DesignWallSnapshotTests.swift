@@ -52,10 +52,11 @@ final class DesignWallSnapshotTests: XCTestCase {
 
     // MARK: - Tempo bench — one per taxonomy tempo/ordering shape, idle only
 
-    /// The bench has one made-up drill per tempo shape, from the test content.
+    /// One drill per tempo shape: made-up ones from the test content, and the
+    /// starter program's own.
     @MainActor
     func testTempoBenchShapes() {
-        XCTAssertEqual(TempoBenchCatalog.entries.count, 18)
+        XCTAssertEqual(TempoBenchCatalog.entries.count, 19)
         for entry in TempoBenchCatalog.entries {
             assertCellSnapshot(TempoBenchCell(entry: entry), named: entry.id)
         }

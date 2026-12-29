@@ -185,6 +185,13 @@ public final class DefinitionSync {
         return result
     }
 
+    /// A check that began after this was called: one already running is
+    /// waited for first.
+    public func checkNow() async -> DefinitionSyncResult {
+        while isChecking { try? await Task.sleep(for: .milliseconds(100)) }
+        return await check()
+    }
+
     private func checkOnce() async -> DefinitionSyncResult {
         guard let endpoint = endpoint() else { return record(.init(.off)) }
         isChecking = true

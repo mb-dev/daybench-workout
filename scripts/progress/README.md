@@ -100,7 +100,7 @@ python3 scripts/progress/pair.py --url https://workout.<tailnet>.ts.net
 ```
 
 `--url` is remembered, so later `pair.py` alone prints a new link. Open the
-link on the phone and tap "Open Workout"; or open it on the computer and point
+link on the phone and tap "Open Daybench"; or open it on the computer and point
 the iPhone camera (or Progress, Export, "Scan pairing code") at the QR code. A
 link works once, for ten minutes. `pair.py --list` and `pair.py --remove <id>`
 manage phones. Give `pair.py` the server's `--state-dir` if it has its own.

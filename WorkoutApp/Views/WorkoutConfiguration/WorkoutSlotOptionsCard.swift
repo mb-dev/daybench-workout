@@ -5,7 +5,6 @@ struct WorkoutSlotOptionsCard: View {
     @Binding var configuredPlan: SessionPlan
     let item: PlannedItem
     let slotNumber: Int
-    @Binding var expandedVideoOptionID: String?
     var onSelect: (String, String) -> Void
 
     private var options: [Exercise] {
@@ -73,16 +72,12 @@ struct WorkoutSlotOptionsCard: View {
                     option: option,
                     rank: index + 1,
                     isSelected: option.id == item.exerciseID,
-                    isVideoExpanded: expandedVideoOptionID == option.id,
                     // The catalog's notes place a move in the program's waves.
                     showsAuthorNote: !configuredPlan.isCoachReplacement,
                     gymNote: gymNote(for: option),
                     onSelect: {
                         guard let slotID = item.slotID else { return }
                         onSelect(option.id, slotID)
-                    },
-                    onToggleVideo: {
-                        expandedVideoOptionID = expandedVideoOptionID == option.id ? nil : option.id
                     }
                 )
             }
@@ -94,11 +89,11 @@ private struct ExerciseOptionRow: View {
     let option: Exercise
     let rank: Int
     let isSelected: Bool
-    let isVideoExpanded: Bool
     let showsAuthorNote: Bool
     let gymNote: (text: String, color: Color)?
     let onSelect: () -> Void
-    let onToggleVideo: () -> Void
+
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -135,24 +130,18 @@ private struct ExerciseOptionRow: View {
                 }
                 .buttonStyle(.plain)
 
-                if option.demoURL.flatMap(URL.init(string:)) != nil {
-                    Button(action: onToggleVideo) {
+                if let video = option.videoURL {
+                    Button {
+                        openURL(video)
+                    } label: {
                         Image(systemName: "play.rectangle")
                             .sessionFont(15)
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
                     .tint(Theme.ink)
-                    .accessibilityLabel("Show video for \(option.name)")
+                    .accessibilityLabel("Open video for \(option.name)")
                 }
-            }
-
-            if isVideoExpanded,
-               let demoURL = option.demoURL,
-               let url = URL(string: demoURL) {
-                YouTubeInlinePreview(url: url)
-                    .frame(height: YouTubeInlinePreview.minimumPlayerHeight)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
             }
         }
         .padding(10)

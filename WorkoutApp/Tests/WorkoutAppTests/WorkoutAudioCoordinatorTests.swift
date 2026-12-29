@@ -58,6 +58,30 @@ final class WorkoutAudioCoordinatorTests: XCTestCase {
     }
 
     @MainActor
+    func testComingBackFromAVideoBringsTheSoundBack() {
+        let audio = PhoneWorkoutAudioCoordinator()
+        // The video began, and nothing says that it ended.
+        audio.handleInterruption(Notification(
+            name: AVAudioSession.interruptionNotification,
+            userInfo: [AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue]
+        ))
+        XCTAssertEqual(audio.status, .interrupted)
+        audio.returnToForeground()
+        XCTAssertEqual(audio.status, .ready)
+    }
+
+    @MainActor
+    func testComingBackDoesNotStartTheSpeakerAfterHeadphonesWentAway() {
+        let audio = PhoneWorkoutAudioCoordinator()
+        audio.handleRouteChange(Notification(
+            name: AVAudioSession.routeChangeNotification,
+            userInfo: [AVAudioSessionRouteChangeReasonKey: AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue]
+        ))
+        audio.returnToForeground()
+        XCTAssertEqual(audio.status, .routePaused)
+    }
+
+    @MainActor
     func testExpiredTimelineNotifiesEngineOnlyOnceWhenEngineRepublishesIt() {
         let audio = PhoneWorkoutAudioCoordinator()
         let expired = TempoAudioSchedule(

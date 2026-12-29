@@ -103,6 +103,14 @@ final class PhoneWorkoutAudioCoordinator: NSObject, SessionAnnouncing, AVAudioPl
         reconcilePlayback()
     }
 
+    /// A video the athlete opened interrupts the sound, and iOS often never
+    /// says that it ended. Coming back to the app is the sign that it did;
+    /// headphones that went away still wait for the athlete.
+    func returnToForeground() {
+        guard isSystemInterrupted || status == .interrupted else { return }
+        resumeOnAvailableRoute()
+    }
+
     /// The phase is rendered into one buffer before playback. Every beat is
     /// therefore positioned on the audio sample timeline; no Timer/Task
     /// callback is responsible for making the sound at the right instant.

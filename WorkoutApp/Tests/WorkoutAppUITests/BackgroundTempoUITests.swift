@@ -7,7 +7,7 @@ final class BackgroundTempoUITests: XCTestCase {
 
     @MainActor
     func testTempoReconcilesAfterTemporarilySwitchingApps() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.onPracticeProgram()
         app.launchEnvironment["UITEST_BACKGROUND_TEMPO"] = "1"
         app.launch()
 
