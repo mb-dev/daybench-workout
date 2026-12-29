@@ -3,8 +3,9 @@ import WorkoutCore
 
 /// The watch's entire UI. It holds no session state and logs nothing: the
 /// live heart rate, elapsed time, and (while the phone has sets in front of the
-/// athlete) a card of what to lift now, all sent by the phone, plus the Stop /
-/// Reconnect controls. Session and cardio state live on the phone.
+/// athlete) a card of what to lift now, all sent by the phone. Without a
+/// workout it shows today (`WatchIdleView`). Session and cardio state live on
+/// the phone.
 struct HeartRateBroadcastView: View {
     // The shared instance, not a fresh one — so a broadcast the phone
     // auto-launched (`WatchAppDelegate.handle(_:)`) already shows "Stop"
@@ -32,15 +33,7 @@ struct HeartRateBroadcastView: View {
                         .foregroundStyle(Theme.dim)
                         .monospacedDigit()
                 } else {
-                    Image(systemName: "iphone")
-                        .font(.title2)
-                        .foregroundStyle(Theme.dim)
-                        .accessibilityHidden(true)
-                    Text("Start a workout on your iPhone. Your sets and heart rate show here.")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.ink)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
+                    idle
                 }
 
                 if viewModel.isBroadcasting {
@@ -55,11 +48,6 @@ struct HeartRateBroadcastView: View {
                     }
                     .tint(Theme.missed)
                     .accessibilityHint("Ends the heart rate on the Watch")
-                } else if viewModel.state == .preparing {
-                    ProgressView("Starting…")
-                        .font(.caption)
-                } else {
-                    reconnectButton
                 }
 
                 if let errorMessage = viewModel.errorMessage {
@@ -70,6 +58,25 @@ struct HeartRateBroadcastView: View {
                 }
             }
             .padding()
+        }
+    }
+
+    /// Redrawn by the minute: the day changes, and the phone falls silent.
+    @ViewBuilder private var idle: some View {
+        if viewModel.state == .preparing {
+            ProgressView("Starting…")
+                .font(.caption)
+        } else {
+            TimelineView(.everyMinute) { context in
+                WatchIdleView(
+                    day: viewModel.today?.day(on: context.date),
+                    phoneIsTraining: viewModel.phoneIsTraining(now: context.date),
+                    start: viewModel.startAttempt,
+                    reconnect: viewModel.reconnectAttempt,
+                    onStart: viewModel.startTodaysWorkout,
+                    onReconnect: viewModel.requestReconnect
+                )
+            }
         }
     }
 

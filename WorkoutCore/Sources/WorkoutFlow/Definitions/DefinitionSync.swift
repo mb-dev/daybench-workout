@@ -141,7 +141,7 @@ public final class DefinitionSync {
         self.now = now
     }
 
-    /// Where the active definitions came from, for the Profile card.
+    /// Where the active definitions came from, for Settings, Program.
     public var activeOriginDescription: String {
         guard case .directory(_, _, let origin) = registry.snapshot.source else { return "Comes with the app" }
         return origin.hasPrefix(Self.originPrefix) ? "From your computer" : "From GitHub"

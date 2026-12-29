@@ -157,7 +157,6 @@ struct ActiveSessionView: View {
         }
         // A pushed system-styled screen must cascade dark like
         // Program/Progress do, not fall back to the system setting.
-        .preferredColorScheme(.dark)
         .onChange(of: engine.setCompletionSequence) { _, sequence in
             if isEntrySheetPresented {
                 pendingSetCompletionSequence = sequence

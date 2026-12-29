@@ -1,6 +1,5 @@
 import SwiftUI
 import SwiftData
-import WidgetKit
 import WorkoutCore
 import WorkoutFlow
 
@@ -15,7 +14,8 @@ struct RootView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @State private var navigator = AppNavigator()
-    @State private var sessionVM = SessionEngine(announcer: PhoneWorkoutAudioCoordinator.shared)
+    /// The sample trains on an engine of its own.
+    @State private var sessionVM: SessionEngine
     @State private var cardioMirroringCoordinator = HeartRateMirroringCoordinator.shared
     /// Non-nil when `checkForResumeOffer` found an in-flight session on
     /// launch; drives the resume offer's confirmation dialog below, with
@@ -29,6 +29,18 @@ struct RootView: View {
     @State private var pairingTitle = "Connection"
     /// A link opened on the first screen, which shows how it went itself.
     @State private var firstScreenLink: URL?
+
+    init(
+        isSample: Bool = false, openedLink: Binding<URL?>,
+        onLookAround: @escaping () -> Void, onLeaveSample: @escaping () -> Void
+    ) {
+        self.isSample = isSample
+        _openedLink = openedLink
+        self.onLookAround = onLookAround
+        self.onLeaveSample = onLeaveSample
+        _sessionVM = State(initialValue: isSample
+            ? SessionEngine(announcer: PhoneWorkoutAudioCoordinator.shared) : PhoneSession.shared.engine)
+    }
 
     /// What stands between launch and the app: which program to run.
     private enum LaunchGate: String, Identifiable {
@@ -128,16 +140,7 @@ struct RootView: View {
                 sessionVM.heartRateProvider = SyntheticHeartRateProvider(currentHeartRate: 124)
                 return
             }
-            sessionVM.onSessionStateChanged = { [weak sessionVM, cardioMirroringCoordinator] in
-                guard let sessionVM else { return }
-                let snapshot = sessionVM.liveActivitySnapshot
-                WorkoutNotificationCoordinator.shared.sync(snapshot: snapshot)
-                cardioMirroringCoordinator.syncWatchHaptics(sessionVM.watchHapticSchedule)
-                cardioMirroringCoordinator.syncWatchSessionCard(sessionVM.watchSessionCard)
-            }
-            sessionVM.onWatchHapticCue = { [cardioMirroringCoordinator] cue in
-                cardioMirroringCoordinator.sendWatchHapticCue(cue)
-            }
+            PhoneSession.shared.connect(context: modelContext)
             // `BodyWeightHealthKitCoordinator` is an independent HealthKit
             // consumer scoped to bodyMass only (the HR mirroring
             // coordinator above is untouched). Skipped under the same
@@ -191,36 +194,8 @@ struct RootView: View {
                 navigator.selectedTab = .session
                 LiveActivityCoordinator.shared.sessionStarted(viewModel: sessionVM)
             } else {
-                sessionVM.heartRateProvider = cardioMirroringCoordinator
-                // The real path — every actual workout launches the
-                // watch broadcaster, with a HealthKit activity matching
-                // the plan. This is best-effort; the watch's manual Start
-                // button remains the fallback.
-                sessionVM.onSessionStarted = { [sessionVM, cardioMirroringCoordinator] in
-                    WorkoutNotificationCoordinator.shared.prepareForWorkoutAlerts()
-                    cardioMirroringCoordinator.launchWatchApp(for: sessionVM.plan, sessionID: sessionVM.state?.sessionRowID)
-                    LiveActivityCoordinator.shared.sessionStarted(viewModel: sessionVM)
-                }
-                let context = modelContext
-                sessionVM.onSessionEnded = { [cardioMirroringCoordinator, context] in
-                    WorkoutNotificationCoordinator.shared.cancel()
-                    cardioMirroringCoordinator.sendStopSignal()
-                    LiveActivityCoordinator.shared.sessionEnded()
-                    // Otherwise the home-screen widget's adherence dots go
-                    // stale — nudge WidgetKit to re-run the timeline
-                    // provider now rather than waiting for its own
-                    // budgeted refresh. No-ops harmlessly while the widget
-                    // lacks the App Group entitlement (nothing is
-                    // listening yet).
-                    WidgetCenter.shared.reloadTimelines(ofKind: "HomeWidget")
-                    // Best-effort and off unless the owner set a laptop
-                    // address: never blocks or fails the workout. Runs after
-                    // this synchronous end path, so the session is closed.
-                    // Apple Health goes after it, on its own.
-                    Task {
-                        await PhonePairing.send(context: context)
-                    }
-                }
+                // Started from the Watch before any screen was up.
+                if PhoneSession.shared.isTraining { showRunningWorkout() }
                 // A lingering in-flight session is OFFERED (the dialog
                 // below), never just dropped the athlete back into.
                 // `checkForResumeOffer` itself still silently reaps a
@@ -264,10 +239,15 @@ struct RootView: View {
                 Task { await HealthKitCardioImporter.shared.sync(modelContext: modelContext) }
                 // A new day may have started, e.g. a completed workout
                 // yesterday, while the app was backgrounded/closed.
-                WidgetCenter.shared.reloadTimelines(ofKind: "HomeWidget")
-            case .inactive, .background:
-                // The engine persists its whole state on every mutation —
-                // nothing extra to flush here.
+                showToday()
+                if PhoneSession.shared.isTraining, !isSample {
+                    // iOS allows a Live Activity only from the front.
+                    LiveActivityCoordinator.shared.sessionResumed(viewModel: sessionVM)
+                }
+            case .background:
+                // Plans, places or the log may have changed meanwhile.
+                showToday()
+            case .inactive:
                 break
             @unknown default:
                 break
@@ -289,7 +269,8 @@ struct RootView: View {
             sessionVM.applicationDidBecomeActive()
             applyScheduledProgram()
         }
-        .onChange(of: sessionVM.phase) { _, phase in
+        .onChange(of: sessionVM.phase) { old, phase in
+            if old == .notStarted || old == .complete, phase != .notStarted, phase != .complete { showRunningWorkout() }
             if phase == .notStarted || phase == .complete {
                 applyScheduledProgram()
             }
@@ -358,7 +339,7 @@ struct RootView: View {
             // ContentRegistry swaps atomically but is not observable; see
             // `refreshAthleteProgram` for why re-saving bumps every view.
             programStore.activePlanID = programStore.activePlanID
-            WidgetCenter.shared.reloadTimelines(ofKind: "HomeWidget")
+            showToday()
         }
         ProgressPublisher.shared.afterPublish = { await DefinitionSync.shared.check() }
         // "Change today" reaches Home as soon as the coach has answered.
@@ -424,8 +405,18 @@ struct RootView: View {
             || (sessionVM.phase != .notStarted && sessionVM.phase != .complete)
         guard !busy else { return }
         if AthleteStore.shared.apply(to: programStore, on: sessionVM.clock.now()) {
-            WidgetCenter.shared.reloadTimelines(ofKind: "HomeWidget")
+            showToday()
         }
+    }
+
+    /// Also a workout the Watch started.
+    private func showRunningWorkout() {
+        pendingResumeOffer = nil
+        navigator.selectedTab = .session
+    }
+
+    private func showToday() {
+        if !isSample { PhoneSession.shared.showToday() }
     }
 }
 

@@ -19,13 +19,18 @@ import WorkoutFlow
 @Observable
 final class HeartRateBroadcastViewModel {
     /// One shared instance so the phone-triggered application delegate and the
-    /// Watch's Stop control observe the same broadcast. Only the delegate can
-    /// start; the Watch UI intentionally cannot create a workout.
+    /// Watch's own controls observe the same broadcast. The Watch cannot
+    /// create a workout; it asks the phone.
     static let shared = HeartRateBroadcastViewModel()
 
     var state: HeartRateBroadcastState = .idle
     var elapsedSeconds: Int = 0
     var isReconnectRequested = false
+    private(set) var startAttempt = WatchIdleView.Attempt.none
+    private(set) var reconnectAttempt = WatchIdleView.Attempt.none
+    /// What the phone last said about today and the next days, kept for a
+    /// morning on which the phone was not opened yet.
+    private(set) var today: WatchToday? = WatchTodayCodec.decode(from: UserDefaults.standard.data(forKey: WatchTodayCodec.key))
     /// The phone's current sets, applied under the same rule as haptics.
     private(set) var sessionCard: WatchSessionCard?
     /// The latest card that could not be applied yet (it can arrive before the
@@ -76,7 +81,18 @@ final class HeartRateBroadcastViewModel {
         return heartRateSession.errorMessage
     }
 
+    /// Whether a workout runs on the phone: its last sign of life is recent
+    /// and nothing has ended it since.
+    func phoneIsTraining(now: Date = .now) -> Bool {
+        guard let lastCompanionHeartbeatAt else { return false }
+        return Self.heartbeatPolicy.action(lastHeartbeatAt: lastCompanionHeartbeatAt, now: now) == .healthy
+    }
+
     init() {
+        companion.onToday = { [weak self] today in
+            self?.today = today
+            UserDefaults.standard.set(WatchTodayCodec.encode(today), forKey: WatchTodayCodec.key)
+        }
         heartRateSession.onRemoteStopRequested = { [weak self] in self?.stop() }
         companion.onMessage = { [weak self] message in self?.receiveCompanionMessage(message) }
         companion.onHapticSchedule = { [weak self] schedule in self?.receiveHapticSchedule(schedule) }
@@ -86,7 +102,30 @@ final class HeartRateBroadcastViewModel {
 
     #if DEBUG
     /// Made-up values for the App Store picture (scripts/store-screenshots.sh).
-    func showExample() {
+    func showExample(_ name: String) {
+        switch name {
+        case "today":
+            today = WatchToday(days: [.init(
+                date: .now, title: "Pull", detail: "5 exercises, 16 sets",
+                exercises: ["Lat Pulldown", "Seated Row", "Face Pull"], canStart: true
+            )])
+            return
+        case "rest":
+            today = WatchToday(days: [.init(date: .now, title: "Rest day", detail: "Next: Legs, Friday")])
+            return
+        case "done":
+            today = WatchToday(days: [.init(date: .now, title: "Done today: Pull, 16 sets", detail: "Next: Legs, Friday")])
+            return
+        case "lost":
+            lastCompanionHeartbeatAt = .now
+            reconnectAttempt = .failed("No answer. Open Daybench on your iPhone, then try again.")
+            return
+        case "empty":
+            today = nil
+            return
+        default:
+            break
+        }
         state = .broadcasting
         startedAt = .now
         elapsedSeconds = 17 * 60 + 24
@@ -110,10 +149,12 @@ final class HeartRateBroadcastViewModel {
         sessionID = UUID().uuidString
         // WatchConnectivity application context can still contain the prior
         // workout's heartbeat. Start unbound; the newest fresh heartbeat wins.
+        // A card that came with it waits for that heartbeat.
         phoneSessionID = nil
         sessionCard = nil
-        unappliedSessionCard = nil
         lastCompanionHeartbeatAt = nil
+        startAttempt = .none
+        reconnectAttempt = .none
         companion.sendStatus(.starting, sessionID: phoneSessionID)
         let start = Date.now
         startedAt = start
@@ -150,6 +191,26 @@ final class HeartRateBroadcastViewModel {
         }
     }
 
+    /// "Start" on the Watch: the phone starts today's workout, and this Watch
+    /// opens its half of it.
+    func startTodaysWorkout() {
+        guard state.canStart, startAttempt != .running else { return }
+        startAttempt = .running
+        Task { @MainActor in
+            guard let answer = await companion.requestStart() else {
+                startAttempt = .failed("Could not reach your iPhone. Start the workout there.")
+                return
+            }
+            guard let activity = answer.activity else {
+                startAttempt = .failed(answer.refusal ?? "The workout did not start. Start it on your iPhone.")
+                return
+            }
+            // The phone may have opened this half meanwhile.
+            if state.canStart { startFromPhone(activity: HeartRateActivity(activity)) }
+            startAttempt = .none
+        }
+    }
+
     /// The Watch cannot invent a workout configuration of its own. Instead it
     /// asks the still-active iPhone session to repeat HealthKit's launch
     /// handoff; `startFromPhone(activity:)` then starts (or replaces) the local
@@ -157,10 +218,13 @@ final class HeartRateBroadcastViewModel {
     func requestReconnect() {
         guard state != .preparing else { return }
         isReconnectRequested = true
+        reconnectAttempt = .running
         companion.requestReconnect(sessionID: phoneSessionID)
         Task { @MainActor [weak self] in
             try? await Task.sleep(for: .seconds(10))
-            self?.isReconnectRequested = false
+            guard let self, self.isReconnectRequested else { return }
+            self.isReconnectRequested = false
+            self.reconnectAttempt = .failed("No answer. Open Daybench on your iPhone, then try again.")
         }
     }
 
@@ -215,6 +279,11 @@ final class HeartRateBroadcastViewModel {
                       timestamp: message.timestamp,
                       workoutStartedAt: startedAt
                   ) else { return }
+            if !state.canStop {
+                phoneSessionID = nil
+                lastCompanionHeartbeatAt = nil
+                reconnectAttempt = .none
+            }
             stop()
         case .status, .reconnectRequest:
             break
@@ -316,5 +385,18 @@ final class HeartRateBroadcastViewModel {
                 isSessionActive: isSessionActive
             )
         )
+    }
+}
+
+extension HeartRateActivity {
+    init(_ activity: WatchStartAnswer.Activity) {
+        switch activity {
+        case .strength: self = .strengthTraining
+        case .mobility: self = .flexibility
+        case .running: self = .running
+        case .stairs: self = .stairClimbing
+        case .cycling: self = .cycling
+        case .other: self = .other
+        }
     }
 }

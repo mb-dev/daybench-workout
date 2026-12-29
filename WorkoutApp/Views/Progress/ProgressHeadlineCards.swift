@@ -442,7 +442,7 @@ struct ProgressAdminRow: View {
     var body: some View {
         WrapRow(spacing: 8, lineSpacing: 0) {
             Button {
-                navigate(.profile)
+                navigate(.bodyWeight)
             } label: {
                 adminPill(Self.weightText(bodyWeightEntries, now: .now))
             }
@@ -450,13 +450,6 @@ struct ProgressAdminRow: View {
                 navigate(.timingDetail)
             } label: {
                 adminPill("Timing")
-            }
-            if !SampleData.isActive {
-                Button {
-                    navigate(.exportDetail)
-                } label: {
-                    adminPill("Computer and coach")
-                }
             }
             Button {
                 navigate(.allExercisesDetail)

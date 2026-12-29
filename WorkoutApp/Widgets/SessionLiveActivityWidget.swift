@@ -16,15 +16,15 @@ struct SessionLiveActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SessionLiveActivityAttributes.self) { context in
             LockScreenLiveActivityView(attributes: context.attributes, state: context.state)
-                .activityBackgroundTint(Color.black)
-                .activitySystemActionForegroundColor(Color.white)
+                .activityBackgroundTint(Theme.bg)
+                .activitySystemActionForegroundColor(Theme.ink)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(context.state.kind.expandedLabel)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.dim)
                         Text(context.state.title)
                             .font(.headline)
                             .lineLimit(1)
@@ -38,12 +38,12 @@ struct SessionLiveActivityWidget: Widget {
                 }
             } compactLeading: {
                 Image(systemName: context.state.kind.systemImage)
-                    .foregroundStyle(context.state.kind == .timed ? Theme.color(forZone: context.state.zoneState) : .primary)
+                    .foregroundStyle(context.state.kind == .timed ? Theme.color(forZone: context.state.zoneState) : Theme.ink)
             } compactTrailing: {
                 compactTrailingValue(for: context.state)
             } minimal: {
                 Image(systemName: context.state.kind.systemImage)
-                    .foregroundStyle(context.state.kind == .timed ? Theme.color(forZone: context.state.zoneState) : .primary)
+                    .foregroundStyle(context.state.kind == .timed ? Theme.color(forZone: context.state.zoneState) : Theme.ink)
             }
         }
     }
@@ -76,7 +76,7 @@ struct SessionLiveActivityWidget: Widget {
             if let next = state.nextStationName {
                 Text("Next: \(next)")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
         case .timed:
             if let liveHeartRate = state.liveHeartRate {
@@ -84,17 +84,17 @@ struct SessionLiveActivityWidget: Widget {
                     .font(.subheadline)
                     .foregroundStyle(Theme.color(forZone: state.zoneState))
             } else if let subtitle = state.subtitle {
-                Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+                Text(subtitle).font(.subheadline).foregroundStyle(Theme.dim)
             }
         case .tempo:
             if let subtitle = state.subtitle {
-                Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+                Text(subtitle).font(.subheadline).foregroundStyle(Theme.dim)
             }
         case .working:
             if let position = state.positionText {
                 Text(position)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
             }
         }
     }

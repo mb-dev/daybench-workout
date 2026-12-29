@@ -98,7 +98,14 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
     private var pendingHapticSchedule: WatchHapticSchedule?
     private var lastWatchSessionCard: WatchSessionCard?
     private var pendingWatchSessionCard: WatchSessionCard?
+    private var watchToday: WatchToday?
+    private var sentWatchToday: WatchToday?
     private var outboundApplicationContext: [String: Any] = [:]
+    /// The Watch asked for the workout that starts now and opens its own
+    /// half as soon as it has the answer; it needs no launch.
+    var nextWorkoutStartsOnWatch = false
+    /// "Start" on the Watch. Set at launch, also when no screen is up.
+    var onStartRequest: (@MainActor () -> WatchStartAnswer)?
 
     private override init() {
         super.init()
@@ -118,7 +125,7 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
     /// watchOS to launch (or wake) `WorkoutWatchApp` and deliver this
     /// configuration to `WatchAppDelegate.handle(_:)`, the Watch app's only
     /// workout-start path. A failure is reflected on the active workout screen.
-    func launchWatchApp(for plan: SessionPlan?, sessionID: String?) {
+    func launchWatchApp(for plan: SessionPlan?, sessionID: String?, startsItself: Bool = false) {
         // The Watch would save the made-up workout to Apple Health.
         guard !SampleData.isActive else { return }
         phoneSessionID = UUID().uuidString
@@ -128,7 +135,24 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
         connectionLog = sessionID.flatMap(connectionLogStore.log(for:)) ?? WatchConnectionLog(startedAt: .now)
         automaticRetriesLeft = Self.automaticRetryBudget
         startCompanionHeartbeat()
-        launchWatchUnlessItWouldAsk()
+        if startsItself || nextWorkoutStartsOnWatch {
+            expectWatchWorkout()
+        } else {
+            launchWatchUnlessItWouldAsk()
+        }
+    }
+
+    /// The Watch is opening its half of the workout by itself. If it does
+    /// not appear, the usual launch follows.
+    func expectWatchWorkout() {
+        guard heartbeatTask != nil else { return }
+        let attemptID = UUID()
+        watchLaunchAttemptID = attemptID
+        connectionState = .starting
+        statusText = "Starting Watch"
+        watchWorkoutStartedAt = .now
+        sendHeartbeat()
+        startWatchLaunchTimeout(for: attemptID)
     }
 
     /// Someone without a Watch, or who has not turned heart rate on, sees no
@@ -495,6 +519,25 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
         return true
     }
 
+    /// Today and the next days, for the Watch without a workout. Travels in
+    /// the same application context as the card, under its own name.
+    func syncWatchToday(_ today: WatchToday) {
+        watchToday = today
+        sendWatchToday()
+    }
+
+    private func sendWatchToday() {
+        guard let watchToday, watchToday != sentWatchToday, WCSession.isSupported(),
+              WCSession.default.activationState == .activated,
+              let data = WatchTodayCodec.encode(watchToday) else { return }
+        outboundApplicationContext[WatchTodayCodec.key] = data
+        guard (try? WCSession.default.updateApplicationContext(outboundApplicationContext)) != nil else { return }
+        sentWatchToday = watchToday
+        if WCSession.default.isReachable {
+            WCSession.default.sendMessage([WatchTodayCodec.key: data], replyHandler: nil)
+        }
+    }
+
     private func flushPendingWatchSessionCard() {
         guard let pendingWatchSessionCard, sendWatchSessionCard(pendingWatchSessionCard) else { return }
         lastWatchSessionCard = pendingWatchSessionCard
@@ -743,8 +786,15 @@ extension HeartRateMirroringCoordinator: WCSessionDelegate {
     ) {
         let message = (session.receivedApplicationContext["watchCompanionMessage"] as? Data)
             .flatMap(WatchCompanionMessageCodec.decode)
+        // A context replaces the one before it, so what an earlier launch
+        // said about today is carried along.
+        let today = session.applicationContext[WatchTodayCodec.key] as? Data
         Task { @MainActor in
             self.updateWatchPairing()
+            if let today, self.outboundApplicationContext[WatchTodayCodec.key] == nil {
+                self.outboundApplicationContext[WatchTodayCodec.key] = today
+            }
+            self.sendWatchToday()
             if let message { self.receiveCompanionMessage(message) }
             self.flushPendingHapticSchedule()
             self.flushPendingWatchSessionCard()
@@ -771,12 +821,28 @@ extension HeartRateMirroringCoordinator: WCSessionDelegate {
         }
     }
 
+    nonisolated func session(
+        _ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void
+    ) {
+        let answer = WatchReply(send: replyHandler)
+        guard message[WatchStartAnswer.request] != nil else { return answer.send([:]) }
+        Task { @MainActor in
+            let result = self.onStartRequest?() ?? .refused("Open Daybench on your iPhone first.")
+            answer.send([WatchStartAnswer.key: WatchTodayCodec.encode(result) ?? Data()])
+        }
+    }
+
     nonisolated func session(_ session: WCSession, didReceiveMessageData messageData: Data) {
         guard let message = WatchCompanionMessageCodec.decode(messageData) else { return }
         Task { @MainActor in
             self.receiveCompanionMessage(message)
         }
     }
+}
+
+/// WatchConnectivity's reply may be sent from any thread.
+private struct WatchReply: @unchecked Sendable {
+    let send: ([String: Any]) -> Void
 }
 
 enum HeartRateMirroringError: LocalizedError {

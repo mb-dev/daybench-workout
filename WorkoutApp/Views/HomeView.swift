@@ -85,12 +85,10 @@ struct HomeView: View {
                         HeaderIcon(systemImage: "bubble.left")
                     }
                     .padding(.top, 5)
-                    // A push (routed to `.profile`), not a sheet — Profile
-                    // is a full screen with its own back chevron.
                     Button {
-                        navigate(.profile)
+                        navigate(.settings)
                     } label: {
-                        HeaderIcon(systemImage: "person")
+                        HeaderIcon(systemImage: "gearshape")
                     }
                     .accessibilityLabel("Settings")
                     .accessibilityIdentifier("open-settings")
@@ -149,7 +147,6 @@ struct HomeView: View {
                 }
             }
             .background(Theme.bg)
-            .preferredColorScheme(.dark)
             // The log says which coach workouts are done; the store keeps a
             // copy so the widget agrees.
             .onChange(of: sessions.filter(\.isComplete).map(\.id), initial: true) {

@@ -94,7 +94,6 @@ struct CoachPanel: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
         .onAppear { chat.open() }
         .onDisappear { chat.close() }
     }
@@ -102,7 +101,7 @@ struct CoachPanel: View {
     private var composer: some View {
         VStack(alignment: .leading, spacing: 8) {
             if pairing.needsPairing {
-                Label("Pair this phone again, under Progress, Export.", systemImage: "exclamationmark.triangle")
+                Label("Connect this phone again, under Settings, Computer and coach.", systemImage: "exclamationmark.triangle")
                     .font(.subheadline)
                     .foregroundStyle(Theme.matched)
             } else if chat.isOffline {

@@ -25,6 +25,9 @@ public struct ProgressPublishResult: Equatable, Sendable {
 
     public static let off = ProgressPublishResult(isOff: true)
 
+    /// The computer now has everything, and nothing more.
+    public var isComplete: Bool { !isOff && failure == nil && rejected == 0 && notRemoved == 0 }
+
     /// One line for the UI.
     public var summary: String {
         if isOff { return "Your computer is not connected." }
@@ -200,6 +203,12 @@ public final class ProgressPublisher {
     public private(set) var lastAttemptAt: Date?
     public private(set) var isPublishing = false
 
+    /// When this computer last had everything, also from an earlier launch.
+    public var lastSentAt: Date? {
+        _ = lastAttemptAt
+        return defaults.object(forKey: Key.lastSentAt) as? Date
+    }
+
     /// Runs after every `publishPending`, whatever it did. The app uses it
     /// to look for newer definitions on the same server right after the
     /// phone has talked to it.
@@ -215,6 +224,7 @@ public final class ProgressPublisher {
         static let acknowledgedServer = "progressPublisher.acknowledgedServer"
         static let acknowledgedHashes = "progressPublisher.acknowledgedHashes"
         static let deleted = "progressPublisher.deleted"
+        static let lastSentAt = "progressPublisher.lastSentAt"
     }
 
     public init(
@@ -230,7 +240,10 @@ public final class ProgressPublisher {
     /// What the owner types, e.g. `http://100.64.0.1:8787`. Empty means off.
     public var baseURLString: String {
         get { defaults.string(forKey: Key.baseURL) ?? "" }
-        set { defaults.set(newValue, forKey: Key.baseURL) }
+        set {
+            if newValue != baseURLString { defaults.removeObject(forKey: Key.lastSentAt) }
+            defaults.set(newValue, forKey: Key.baseURL)
+        }
     }
 
     /// An empty address on a paired phone is an app that was installed again.
@@ -434,6 +447,7 @@ public final class ProgressPublisher {
     }
 
     private func record(_ result: ProgressPublishResult) -> ProgressPublishResult {
+        if result.isComplete { defaults.set(now(), forKey: Key.lastSentAt) }
         lastResult = result
         lastAttemptAt = now()
         return result

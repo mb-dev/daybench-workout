@@ -110,6 +110,20 @@ and the Watch. `ContrastTests` checks them on every surface.
 - A symbol without a word has a spoken name that says the action: "Swap exercise", not "Syncing".
 - A disabled button has a line next to it that says what is missing.
 
+### Settings pages
+
+Settings, everything under it and Body weight are made of `Views/Settings/SettingsParts.swift` only.
+
+- **Text**: title 28 bold; row title 16 medium `ink`; the state on the right 16 regular `dim`;
+  everything small 13 `dim`; section names 13 semibold `dim`, sentence case. Nothing else.
+- **Card**: `card` fill, 1 pt `edge` line, radius 14, 1 pt lines between rows. Page margin 16.
+- **Row**: 50 high, 62 with a second line, a 22 pt symbol in `dim`. A chevron only when a page opens.
+- **Space**: 20 above a section, 7 between its name and its card.
+- **Never** a badge, a picker, a colored button or an explaining paragraph inside a card. A switch
+  only where the row itself is on or off.
+- **Color**: gold only for "2 need weights", green only for "Connected", red only for what
+  disconnects or signs out.
+
 ### Words we use
 
 | Use | Not |
@@ -175,7 +189,7 @@ each pattern mini (Hinge/Push/Pull/Squat) → that pattern's detail → contribu
 measurement's history; "Next test week" line (only with a program that has one) → Program tab. This week
 card: each week dot → that day's `WorkoutDayDetailView`; skipped-exercises delta → skipped-work
 list; headline → 4-week adherence view. Admin pills: Body weight → entry+trend sheet · Timing →
-timing summary · Computer and coach · All exercises → full list. Rule: the tab itself
+timing summary · All exercises → full list. Rule: the tab itself
 renders zero charts — every chart is exactly one tap deep.
 
 **Program tab** (07, Concept C — CHOSEN): Position card → wave-timeline detail screen. This-week
@@ -221,17 +235,17 @@ calling it done — it's the same list `scripts/wall-review.sh`'s output should 
   (`WorkoutApp.swift`'s `WindowGroup`), so back chevrons, toggles, links, and alert buttons
   never default to system blue. Local `.tint(Theme.ink)` call sites that predate this
   (`HomeView`, `SessionStartViews`, `SessionCompleteView`, `SessionLogRows`,
-  `ProgressExportTimingViews`) are redundant now but harmless; the watch target's
+  `SessionTimingSummary`) are redundant now but harmless; the watch target's
   `HeartRateBroadcastView` uses the same tokens for its status.
 - **Header grammar, pushed screens.** A pushed screen starts with one left-aligned
   `ScreenHeader(title:)`; `.screenBar(title)` on its scroll view gives the page color, and puts the
   title in the bar once the header has scrolled away.
 - **One sheet grammar.** Every `.sheet(...)` presentation shows a drag indicator
   (`.presentationDragIndicator(.visible)`) — added to all seven sheet call sites (workout/ride
-  metadata editors, manual cardio entry, Program Settings from both Profile and Program tab,
-  body-weight quick-log + editor, the station entry sheet). Program Settings already used
-  `Theme.bg` + `.preferredColorScheme(.dark)`; the others should be checked for the same
-  background/color-scheme consistency in a follow-up pass.
+  metadata editors, manual cardio entry, body-weight quick-log + editor, the station entry sheet).
+- **Dark in one place.** The app looks the same whatever the phone is set to:
+  `UIUserInterfaceStyle` in its Info.plist. No screen asks for a color scheme of its own.
+  Widget and Live Activity follow the system, so they take every color from `Theme`.
 - **List rows.** The gym screens are the only SwiftUI `List`s (`gymListStyle`); every other row is
   built from cards.
 - **1-based round vocabulary** and **no name truncation at default size** — carried over from

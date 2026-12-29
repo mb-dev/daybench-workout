@@ -27,12 +27,19 @@ enum AppRoute: Hashable {
     case volumeBalanceDetail
     case loadedDurationDetail
     case timingDetail
-    case exportDetail
     case allExercisesDetail
-    case profile
+    case bodyWeight
     case waveTimeline
-    case gyms
     case gym(id: String)
+    case settings
+    case programSettings
+    case weightSettings
+    case computerSettings
+    case computerAddress
+    case githubSettings
+    case healthSettings
+    case privacySettings
+    case helpSettings
 }
 
 /// The injected meaning of "go there". `callAsFunction` keeps call
@@ -266,23 +273,32 @@ private struct RouteDestinationView: View {
         case .timingDetail:
             TimingDetailView(sessions: workoutSessions)
 
-        case .exportDetail:
-            ExportDetailView()
-
         case .allExercisesDetail:
             AllExercisesDetailView(loggedSets: loggedSets, bodyWeightEntries: bodyWeightEntries)
 
-        case .profile:
-            ProfileView(position: ProgramLibrary.clock().position(on: .now))
+        case .bodyWeight:
+            BodyWeightView(
+                entries: bodyWeightEntries,
+                programStartDate: sessionVM.programStore.startDate(
+                    for: ProgramLibrary.activePlanID(store: sessionVM.programStore)
+                )
+            )
 
         case .waveTimeline:
             WaveTimelineDetailView(programStore: .shared)
 
-        case .gyms:
-            GymsView()
-
         case .gym(let id):
             GymDetailView(gymID: id)
+
+        case .settings: SettingsView(programStore: sessionVM.programStore)
+        case .programSettings: ProgramSettingsView(programStore: sessionVM.programStore)
+        case .weightSettings: WeightSettingsView()
+        case .computerSettings: ComputerSettingsView()
+        case .computerAddress: ComputerAddressView()
+        case .githubSettings: GitHubSettingsView()
+        case .healthSettings: HealthSettingsView()
+        case .privacySettings: PrivacySettingsView()
+        case .helpSettings: HelpSettingsView()
         }
     }
 }

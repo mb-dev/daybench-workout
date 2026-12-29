@@ -25,13 +25,13 @@ public struct ProgramLibrary {
     }
 
     public static let strengthProgression = ProgramProgression(
-        name: "Double Progression + Pattern Continuity",
-        summary: "Keep the weekly strength templates stable during the block, earn reps first, then add load while progress rolls up by movement pattern.",
+        name: "Reps first, then weight",
+        summary: "Work each exercise inside its rep range. When every set reaches the top with clean form, add weight next time and build back up.",
         rules: [
-            "Primary strength slots use the programmed rep range before load jumps.",
-            "When all work rounds reach the top of the range with clean reps, increase load next exposure.",
-            "Exercise swaps stay inside the same movement pattern so rotations still build one progress line.",
-            "Technique, mobility, and cardio work stay out of strength e1RM scoring.",
+            "Reach the top of the rep range on all sets before you add weight.",
+            "Add the smallest step there is, then earn the reps back.",
+            "Swap an exercise for another of the same kind when a machine is taken; your progress carries over.",
+            "Technique, mobility and cardio do not count as strength records.",
         ]
     )
 
@@ -612,7 +612,7 @@ public struct ProgramLibrary {
             strengthProgramName: filePillars.first(where: { $0.category == .strength })?.name ?? program.name,
             strengthProgression: program.progression.map {
                 ProgramProgression(name: $0.name, summary: $0.summary, rules: $0.rules)
-            } ?? ProgramProgression(name: "Double Progression", summary: "Earn reps first, then add load.", rules: []),
+            } ?? ProgramProgression(name: "Reps first, then weight", summary: "Earn the reps first, then add weight.", rules: []),
             pillars: filePillars
         )
     }

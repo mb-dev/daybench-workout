@@ -49,7 +49,6 @@ struct ProgressView: View {
                 }
             }
             .background(Theme.bg)
-            .preferredColorScheme(.dark)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .navigationBar)
             .appRouteDestinations()

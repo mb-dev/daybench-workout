@@ -77,7 +77,6 @@ struct ExerciseEntryEditorView: View {
         }
         .padding(.vertical)
         .background(Theme.bg)
-        .preferredColorScheme(.dark)
     }
 
     private var doneButton: some View {

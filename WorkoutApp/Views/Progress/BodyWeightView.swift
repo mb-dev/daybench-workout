@@ -3,12 +3,9 @@ import SwiftData
 import WorkoutCore
 import WorkoutFlow
 
-/// Frame G's body-weight card — current value, delta since program start,
-/// one-tap "+ Log", a trend spark, and dated history rows tagged with
-/// provenance ("Health" / "logged here"). This is bodyweight's ONE home
-/// now (`ProgressAdminRow`'s pill routes here; the old
-/// `BodyWeightProgressCard`/`BodyWeightDetailView` are retired).
-struct ProfileBodyWeightCard: View {
+/// Body weight's one home, under Progress: what it is now, how it moved, and
+/// every entry with where it came from.
+struct BodyWeightView: View {
     let entries: [BodyWeightEntry]
     let programStartDate: Date
     @Environment(\.modelContext) private var modelContext
@@ -20,56 +17,47 @@ struct ProfileBodyWeightCard: View {
         entries.sorted { $0.date < $1.date }
     }
 
-    private var recentEntries: [BodyWeightEntry] {
-        Array(sortedEntries.reversed().prefix(8))
-    }
-
     private var summary: BodyWeightSummary {
         bodyWeightSummary(entries: entries, programStartDate: programStartDate, unit: unit)
     }
 
+    /// The app does not know whether the person wants more or less.
+    private func change(_ delta: Double) -> String {
+        guard abs(delta) >= 0.05 else { return "Same as when your program began" }
+        let amount = abs(delta).formatted(.number.precision(.fractionLength(0...1)))
+        return "\(amount) \(unit.label) \(delta < 0 ? "less" : "more") than when your program began"
+    }
+
     var body: some View {
-        Card(.tile) {
-            SectionLabel(text: "Body weight")
-            HStack(alignment: .lastTextBaseline, spacing: 10) {
+        SettingsPage(title: "Body weight") {
+            VStack(alignment: .leading, spacing: 4) {
                 if let current = summary.current {
-                    // `Text` concatenation (`+`) requires both operands to
-                    // stay `Text` — call `Theme.scaledFont` directly
-                    // (same Dynamic Type scaling as `.sessionFont`/`.sessionMono`,
-                    // preserves the concrete `Text` type `+` needs).
-                    (Text(current.weight.value(in: unit).formatted(.number.precision(.fractionLength(0...1))))
-                        .font(Theme.scaledFont(size: 28, weight: .bold, design: .monospaced, relativeTo: Theme.relativeStyle(forSize: 28)))
-                        + Text(" \(unit.label)").font(Theme.scaledFont(size: 13, relativeTo: Theme.relativeStyle(forSize: 13))).foregroundStyle(Theme.dim))
+                    Text(current.weight.display(in: unit))
+                        .sessionMono(28, weight: .bold)
                         .foregroundStyle(Theme.ink)
+                    if let delta = summary.deltaSinceStart {
+                        SettingsNote(change(delta)).padding(.horizontal, -4)
+                    }
+                    if sortedEntries.count > 1 {
+                        Sparkline(values: sortedEntries.map { $0.weight.value(in: unit) }, tint: Theme.faint)
+                            .padding(.top, 8)
+                    }
                 } else {
-                    Text("No entries yet")
-                        .sessionFont(15)
+                    Text("Nothing logged yet.")
+                        .sessionFont(16)
                         .foregroundStyle(Theme.dim)
                 }
-                if let delta = summary.deltaSinceStart {
-                    let improving = delta < 0 // losing weight reads as "beat" here, matching the mock's ▼ 3 = beat-green
-                    Text("\(delta < 0 ? "▼" : (delta > 0 ? "▲" : "•")) \(abs(delta).formatted(.number.precision(.fractionLength(0...1)))) since start")
-                        .sessionMono(12, weight: .semibold)
-                        .foregroundStyle(improving ? Theme.beat : Theme.matched)
-                }
-                Spacer()
-                Button {
-                    showingLogSheet = true
-                } label: {
-                    Text("+ Log")
-                }
-                .buttonStyle(.app(.second, isCompact: true, fillsWidth: false))
             }
-            if sortedEntries.count > 1 {
-                Sparkline(values: sortedEntries.map { $0.weight.value(in: unit) }, tint: Theme.faint)
-            }
-            ForEach(recentEntries, id: \.id) { entry in
-                BodyWeightHistoryRow(
-                    entry: entry,
-                    unit: unit,
-                    isFirstEntry: entry.id == sortedEntries.first?.id,
-                    onEdit: entry.source == .loggedHere ? { editingEntry = entry } : nil
-                )
+            .padding(.horizontal, 4)
+            .padding(.top, 12)
+            CTAButton(title: "Log body weight") { showingLogSheet = true }
+                .padding(.top, 20)
+            if !entries.isEmpty {
+                SettingsSection("Logged") {
+                    ForEach(sortedEntries.reversed(), id: \.id) { entry in
+                        row(entry)
+                    }
+                }
             }
         }
         .sheet(isPresented: $showingLogSheet) {
@@ -86,14 +74,29 @@ struct ProfileBodyWeightCard: View {
                 .presentationDragIndicator(.visible)
         }
     }
-}
 
-private extension ProfileBodyWeightCard {
+    /// An entry from Apple Health is corrected there.
+    @ViewBuilder private func row(_ entry: BodyWeightEntry) -> some View {
+        let isOwn = entry.source == .loggedHere
+        let row = SettingsRow(
+            entry.date.formatted(.dateTime.month(.abbreviated).day().year()),
+            detail: isOwn ? nil : Text("Apple Health"),
+            state: entry.weight.display(in: unit),
+            opensPage: isOwn
+        )
+        if isOwn {
+            Button { editingEntry = entry } label: { row }
+                .buttonStyle(SettingsRowStyle())
+        } else {
+            row
+        }
+    }
+
     /// The first weight a person logs is when iOS asks about Apple Health:
     /// opening the page never does.
     func syncWithHealth(_ entry: BodyWeightEntry) {
         let coordinator = BodyWeightHealthKitCoordinator.shared
-        if !BodyWeightHealthKitCoordinator.isSyncEnabled {
+        if !BodyWeightHealthKitCoordinator.isChosen {
             BodyWeightHealthKitCoordinator.isSyncEnabled = true
             coordinator.start(modelContext: modelContext)
         }
@@ -101,49 +104,7 @@ private extension ProfileBodyWeightCard {
     }
 }
 
-private struct BodyWeightHistoryRow: View {
-    let entry: BodyWeightEntry
-    let unit: WeightUnit
-    let isFirstEntry: Bool
-    let onEdit: (() -> Void)?
-
-    private var provenanceText: String {
-        switch entry.source {
-        case .health: "Apple Health"
-        case .loggedHere: isFirstEntry ? "First entry" : "Logged here"
-        }
-    }
-
-    var body: some View {
-        Button {
-            onEdit?()
-        } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(entry.date.formatted(.dateTime.month(.abbreviated).day()))
-                        .sessionFont(13)
-                        .foregroundStyle(Theme.ink)
-                    Text(provenanceText)
-                        .sessionFont(12)
-                        .foregroundStyle(Theme.faint)
-                }
-                Spacer()
-                (Text(entry.weight.value(in: unit).formatted(.number.precision(.fractionLength(0...1))))
-                    .font(Theme.scaledFont(size: 13, weight: .semibold, design: .monospaced, relativeTo: Theme.relativeStyle(forSize: 13)))
-                    + Text(" \(unit.label)").font(Theme.scaledFont(size: 10, relativeTo: Theme.relativeStyle(forSize: 10))).foregroundStyle(Theme.dim))
-                    .foregroundStyle(Theme.ink)
-            }
-            .padding(.vertical, 3)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .disabled(onEdit == nil)
-    }
-}
-
-/// The "+ Log" sheet — deliberately minimal (date defaults to now, one
-/// numeric field) since the design contract calls this "quick to log,"
-/// unlike the old Progress card's always-visible inline field + chart.
+/// Quick to log: the date is now unless changed, and one number.
 private struct BodyWeightQuickLogSheet: View {
     let unit: WeightUnit
     let onSave: (LoggedWeight, Date) -> Void

@@ -101,7 +101,7 @@ python3 scripts/progress/pair.py --url https://workout.<tailnet>.ts.net
 
 `--url` is remembered, so later `pair.py` alone prints a new link. Open the
 link on the phone and tap "Open Daybench"; or open it on the computer and point
-the iPhone camera (or Progress, Computer and coach, "Scan the code") at the QR code. A
+the iPhone camera (or Settings, Computer and coach, "Scan the code") at the QR code. A
 link works once, for ten minutes. `pair.py --list` and `pair.py --remove <id>`
 manage phones. Give `pair.py` the server's `--state-dir` if it has its own.
 
@@ -136,7 +136,7 @@ for its path, `--model` to choose one). What each is sent and may do:
 
 ## On the phone
 
-Progress tab, Computer and coach, "Enter by hand" (pairing fills these in):
+Settings, Computer and coach, "Type the address" (pairing fills these in):
 
 - URL: `https://workout.<tailnet>.ts.net` with the service above, or
   `http://<tailscale-ip>:<port>` without it. A dotted name over plain HTTP
@@ -209,8 +209,8 @@ The phone can also send daily Apple Health summaries, one file per month, to
   published as usual.
 - After deleting these files, tap "Send everything again" on the phone.
 
-On the phone: Progress, Computer and coach, set the address, then turn on "Send Apple
-Health to my computer". Choose the topics to allow, and on the next page "All
+On the phone: Settings, Computer and coach, connect, then turn on "Daily Health
+summary". Choose the topics to allow, and on the next page "All
 Recorded Data and Future Data"; "Past 30 Days" sends no older history.
 
 ## What lands where

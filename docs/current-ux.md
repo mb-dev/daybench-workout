@@ -74,15 +74,13 @@ Exercise, Part).
 
 ## Progress
 
-Workouts done, strength, easy cardio, mobility, exercises, timing, and
-**Computer and coach**. A percentage appears after four full weeks. A rest cut
+Workouts done, strength, easy cardio, mobility, body weight, exercises and
+timing. A percentage appears after four full weeks. A rest cut
 short is never a skipped exercise.
 
 - **Past workout**: every set, to correct or remove; the workout can be deleted.
-- **Computer and coach**: scan or paste to connect, **Send now**, **Send
-  everything again**, Apple Health switch, **Disconnect**, and an address and
-  password under "Enter by hand". When the computer does not answer it says so.
-  See [progress-publishing.md](progress-publishing.md).
+- **Body weight**: what it is now, how it moved since the program began, and
+  every entry with where it came from.
 
 ## Program
 
@@ -94,13 +92,33 @@ them has a workout.
 
 ## Settings
 
-Apple Health, body weight, gyms, updates of the program, GitHub, and links. A new
-install starts with one gym, "My gym".
+⚙ on Home. One page of rows; each says how things stand and opens one page.
+
+- **Places**: every gym, how many machines it has and how many still need
+  weights, which one is usual, and **Add a place**. A new install starts with one
+  gym, "My gym".
+- **Program**: which one runs, where it came from, the day week 1 began, the next
+  program, and how it makes you stronger. ⚙ on the Program tab opens the same page.
+- **Weights**: lb or kg. What was logged keeps its unit.
+- **Computer and coach**: **Scan the code** or **Paste a link instead**; once
+  connected, when it last got everything, **Send now**, **Check for a new
+  program**, **Send everything again**, the daily Health summary, GitHub and
+  **Disconnect**. When the computer does not answer it says so. A computer that
+  shows no code can be typed in under "Type the address". See
+  [progress-publishing.md](progress-publishing.md).
+- **Apple Health**: runs and stairs, and body weight, each on or off.
+- **Privacy** and **Help**.
+- **Rest alerts** only after someone declined them.
 
 ## Outside the app
 
-- **Apple Watch**: one screen with heart rate, time and Stop. The phone starts
-  and stops it and owns the log.
+- **Apple Watch**: during a workout one screen with heart rate, time, the sets
+  and Stop. Without one it shows today: "Pull. 5 exercises, 16 sets" with
+  **Start**, "Rest day. Next: Legs, Friday", or "Done today: Pull, 16 sets".
+  Start asks the phone, which owns every workout, to begin; when the phone
+  cannot be reached it says so. **Reconnect** appears only while a workout runs on
+  the phone without the Watch. The phone sends today and the six days after it;
+  another day is never shown as today.
 - **Live Activity**: the exercise, the target, "Set 3 of 16" and the rest clock.
 - **Widget**: the same answer Home gives, in two lines, and the week.
 

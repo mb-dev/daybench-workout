@@ -373,21 +373,6 @@ struct TimingDetailView: View {
     }
 }
 
-struct ExportDetailView: View {
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                ScreenHeader(title: "Computer and coach")
-                Card(.tile) {
-                    ComputerSection()
-                }
-            }
-            .padding()
-        }
-        .screenBar("Computer and coach")
-    }
-}
-
 struct AllExercisesDetailView: View {
     let loggedSets: [LoggedSet]
     let bodyWeightEntries: [BodyWeightEntry]

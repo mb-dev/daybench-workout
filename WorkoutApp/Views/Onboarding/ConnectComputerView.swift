@@ -6,8 +6,6 @@ import WorkoutFlow
 /// Pairing before there is a program, and what the computer turned out to
 /// have. The first screen goes away by itself once a program is chosen.
 struct ConnectComputerView: View {
-    private static let setupURL = URL(string: "https://github.com/mb-dev/daybench-workout/blob/main/docs/connect-your-computer.md")!
-
     @Binding var openedLink: URL?
     let onPicked: (String) -> Void
     let onReadyMade: () -> Void
@@ -92,7 +90,7 @@ struct ConnectComputerView: View {
                 .sessionFont(14)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Link("Set up your Mac, step by step", destination: Self.setupURL)
+            Link("Set up your Mac, step by step", destination: WebPages.connect)
                 .sessionFont(14, weight: .semibold)
                 .underline()
                 .foregroundStyle(Theme.ink)

@@ -103,9 +103,9 @@ awake and logged in; the phone keeps what it already has.
 
 1. `curl http://127.0.0.1:8787/healthz` on the Mac, then `curl <address>/healthz`.
 2. Tailscale is on, on the phone.
-3. The phone is in `pair.py --list`, and Progress, Computer and coach in the app says
-   "Connected to". `--list` is what counts: a phone that is not in it needs a new link.
-4. Profile in the app shows the last check and why a file was refused.
+3. The phone is in `pair.py --list`, and Settings, Computer and coach in the app says
+   "Connected". `--list` is what counts: a phone that is not in it needs a new link.
+4. Settings, Computer and coach, **Check for a new program** shows why a file was refused.
 5. The program's start date has come, and an edited program has a higher version.
 
 ## Remove everything

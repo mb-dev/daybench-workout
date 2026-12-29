@@ -38,6 +38,11 @@ struct WorkoutApp: App {
             // is DEFERRED to the first timed-cardio session start
             // (the moment mirroring becomes relevant), so a fresh
             // install's first launch shows no permission dialogs.
+            if case .success(let container) = store {
+                HeartRateMirroringCoordinator.shared.onStartRequest = {
+                    PhoneSession.shared.startForWatch(context: container.mainContext)
+                }
+            }
             HeartRateMirroringCoordinator.shared.configureMirroringHandler()
         }
     }

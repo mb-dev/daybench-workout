@@ -114,6 +114,23 @@ final class ComputerRecoveryTests: XCTestCase {
         XCTAssertEqual(phone.publisher.baseURLString, "http://100.64.0.1:8787")
     }
 
+    func testTheLastTimeEverythingWasSentIsKeptPerComputer() async {
+        let computer = FakeComputer()
+        let phone = install(computer)
+        XCTAssertNil(phone.publisher.lastSentAt)
+        addWorkout("s1", day: 1, to: phone)
+        await phone.publisher.publishPending(context: phone.context)
+        let sent = phone.publisher.lastSentAt
+        XCTAssertNotNil(sent)
+
+        await computer.set(isOn: false)
+        await phone.publisher.publishPending(context: phone.context)
+        XCTAssertEqual(phone.publisher.lastSentAt, sent, "a computer that did not answer got nothing")
+
+        phone.publisher.baseURLString = ""
+        XCTAssertNil(phone.publisher.lastSentAt)
+    }
+
     func testAnEmptyReinstalledPhoneRemovesNothing() async {
         let computer = FakeComputer()
         let before = install(computer)

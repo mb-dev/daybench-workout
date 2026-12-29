@@ -149,7 +149,7 @@ public extension WorkoutSession {
 }
 
 /// Where a `BodyWeightEntry` came from — governs both display (the
-/// Profile screen's provenance tag, and sync behavior (only
+/// body weight page's source line, and sync behavior (only
 /// `.loggedHere` entries are ever candidates for HealthKit write-back;
 /// `.health` entries came FROM HealthKit and are never written back to
 /// it, which would otherwise loop).

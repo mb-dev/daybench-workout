@@ -79,7 +79,6 @@ struct WelcomeView: View {
             }
         }
         .tint(Theme.ink)
-        .preferredColorScheme(.dark)
         .onChange(of: openedLink, initial: true) { _, link in
             if link != nil, path != [.connect] { path = [.connect] }
         }

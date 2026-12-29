@@ -104,6 +104,18 @@ public final class AthleteStore: @unchecked Sendable {
         }
     }
 
+    public func setUnits(_ units: WeightUnit, at date: Date = .now) {
+        update { state in
+            guard state.file.units != units else { return }
+            state.file.units = units
+            state.file.updatedAt = EditStamp.text(date)
+            state.unsent = true
+        }
+    }
+
+    /// Makes a view that shows weights follow a change of the unit.
+    func observe() { _ = revision }
+
     /// Takes up a start date changed on the phone, so it reaches the
     /// computer like any other edit.
     public func noteStartDates(of programStore: ProgramProgressStore, at date: Date = .now, calendar: Calendar = .current) {
@@ -127,7 +139,8 @@ public final class AthleteStore: @unchecked Sendable {
     /// Takes the computer's copy unless the phone's is the later edit.
     ///
     /// The first time, what the phone already knows about its own history
-    /// wins: a start date it recorded is kept, and so is a gym chosen here.
+    /// wins: a start date it recorded is kept, and so are a gym and a unit
+    /// chosen here.
     @discardableResult
     public func adopt(_ remote: AthleteFile, programStore: ProgramProgressStore, calendar: Calendar = .current) -> Bool {
         var changed = false
@@ -142,6 +155,10 @@ public final class AthleteStore: @unchecked Sendable {
             if !state.received {
                 if state.unsent, let chosen = state.file.usualGym, chosen != file.usualGym {
                     file.usualGym = chosen
+                    unsent = true
+                }
+                if state.unsent, let chosen = state.file.units, chosen != file.units {
+                    file.units = chosen
                     unsent = true
                 }
                 for (index, entry) in file.programs.enumerated() {

@@ -14,7 +14,7 @@ struct ProgramView: View {
     var sessionVM: SessionEngine
     @Binding var selectedTab: AppTab
     @Query(sort: \WorkoutSession.date, order: .reverse) private var workoutSessions: [WorkoutSession]
-    @State private var showingSettings = false
+    @Environment(\.navigate) private var navigate
 
     private let programStore = ProgramProgressStore.shared
     private var today: Date { sessionVM.clock.now() }
@@ -28,7 +28,7 @@ struct ProgramView: View {
                 HStack(alignment: .top) {
                     TabHeader(title: "Program", subtitle: isWaiting ? "" : ProgramLibrary.weekText(on: today, store: programStore))
                     Button {
-                        showingSettings = true
+                        navigate(.programSettings)
                     } label: {
                         HeaderIcon(systemImage: "gearshape")
                     }
@@ -53,13 +53,8 @@ struct ProgramView: View {
                 }
             }
             .background(Theme.bg)
-            .preferredColorScheme(.dark)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .navigationBar)
-            .sheet(isPresented: $showingSettings) {
-                ProgramSettingsSheet(programStore: programStore, today: today)
-                    .presentationDragIndicator(.visible)
-            }
             .appRouteDestinations()
         }
     }

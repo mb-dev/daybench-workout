@@ -13,6 +13,7 @@ final class WatchCompanionCoordinator: NSObject {
     var onMessage: ((WatchCompanionMessage) -> Void)?
     var onHapticSchedule: ((WatchHapticSchedule) -> Void)?
     var onSessionCard: ((WatchSessionCard) -> Void)?
+    var onToday: ((WatchToday) -> Void)?
 
     private override init() {
         super.init()
@@ -42,6 +43,20 @@ final class WatchCompanionCoordinator: NSObject {
         ))
     }
 
+    /// Asks the phone to start today's workout; the message wakes its app
+    /// when that is not running. Nil when the phone could not be reached.
+    func requestStart() async -> WatchStartAnswer? {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated else { return nil }
+        let data: Data? = await withCheckedContinuation { continuation in
+            WCSession.default.sendMessage([WatchStartAnswer.request: true]) { reply in
+                continuation.resume(returning: reply[WatchStartAnswer.key] as? Data)
+            } errorHandler: { _ in
+                continuation.resume(returning: nil)
+            }
+        }
+        return WatchTodayCodec.decode(from: data)
+    }
+
     private func send(_ message: WatchCompanionMessage) {
         guard WCSession.isSupported(), let data = WatchCompanionMessageCodec.encode(message) else { return }
         let session = WCSession.default
@@ -62,6 +77,9 @@ final class WatchCompanionCoordinator: NSObject {
         if let data = context["watchSessionCard"] as? Data,
            let card = WatchSessionCardCodec.decode(data) {
             onSessionCard?(card)
+        }
+        if let today = WatchTodayCodec.decode(WatchToday.self, from: context[WatchTodayCodec.key] as? Data) {
+            onToday?(today)
         }
     }
 
@@ -85,10 +103,12 @@ extension WatchCompanionCoordinator: WCSessionDelegate {
         let message = (context["watchCompanionMessage"] as? Data).flatMap(WatchCompanionMessageCodec.decode)
         let schedule = (context["watchHapticSchedule"] as? Data).flatMap(WatchHapticScheduleCodec.decode)
         let card = (context["watchSessionCard"] as? Data).flatMap(WatchSessionCardCodec.decode)
+        let today = WatchTodayCodec.decode(WatchToday.self, from: context[WatchTodayCodec.key] as? Data)
         Task { @MainActor in
             if let message { self.receive(message) }
             if let schedule { self.onHapticSchedule?(schedule) }
             if let card { self.onSessionCard?(card) }
+            if let today { self.onToday?(today) }
         }
     }
 
@@ -96,11 +116,18 @@ extension WatchCompanionCoordinator: WCSessionDelegate {
         let message = (applicationContext["watchCompanionMessage"] as? Data).flatMap(WatchCompanionMessageCodec.decode)
         let schedule = (applicationContext["watchHapticSchedule"] as? Data).flatMap(WatchHapticScheduleCodec.decode)
         let card = (applicationContext["watchSessionCard"] as? Data).flatMap(WatchSessionCardCodec.decode)
+        let today = WatchTodayCodec.decode(WatchToday.self, from: applicationContext[WatchTodayCodec.key] as? Data)
         Task { @MainActor in
             if let message { self.receive(message) }
             if let schedule { self.onHapticSchedule?(schedule) }
             if let card { self.onSessionCard?(card) }
+            if let today { self.onToday?(today) }
         }
+    }
+
+    nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        guard let today = WatchTodayCodec.decode(WatchToday.self, from: message[WatchTodayCodec.key] as? Data) else { return }
+        Task { @MainActor in self.onToday?(today) }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessageData messageData: Data) {

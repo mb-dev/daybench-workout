@@ -91,7 +91,6 @@ private struct ScreenBar: ViewModifier {
                 isScrolled = scrolled
             }
             .background(Theme.bg)
-            .preferredColorScheme(.dark)
             .navigationTitle(isScrolled ? title : "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.bg, for: .navigationBar)

@@ -45,7 +45,7 @@ disconnected, the app pauses the sound until you resume it.
 [Connect your computer](docs/connect-your-computer.md), step by step. If the
 app cannot reach the computer, check that it is on and awake, and that Tailscale
 is on, on both, with the same account. To
-undo it: Progress, Computer and coach, **Disconnect**.
+undo it: Settings, Computer and coach, **Disconnect**.
 
 **How do I delete my data?** See the
 [privacy policy](PRIVACY.md#how-long-data-is-kept-and-how-to-delete-it).

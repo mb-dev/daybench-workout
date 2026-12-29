@@ -112,7 +112,7 @@ already there. The unit goes in `units`, the gym's id in `usualGym`. Leave
 Program weeks run Monday to Sunday, and the week of the start date is week 1.
 The program becomes active on its start date, not before. Until
 then a phone that is new to the app shows the app's own starter program (push,
-pull, legs), and theirs is listed on Profile as next. Say so if they start later,
+pull, legs), and theirs is listed under Settings, Program as next. Say so if they start later,
 or offer a start date in the current week.
 
 ## 7. Check, show, publish

@@ -79,6 +79,22 @@ final class AthleteStoreTests: XCTestCase {
         XCTAssertTrue(store.state.unsent)
     }
 
+    func testAUnitChosenOnThePhoneIsKeptAndSent() {
+        let store = AthleteStore()
+        let programs = programStore()
+        store.setUnits(.kg, at: day(1, 1))
+        XCTAssertEqual(store.state.file.units, .kg)
+        XCTAssertTrue(store.state.unsent)
+
+        store.adopt(file([("one", "2026-03-02")]), programStore: programs, calendar: calendar)
+        XCTAssertEqual(store.state.file.units, .kg)
+        XCTAssertTrue(store.state.unsent)
+
+        store.accepted(store.state.file)
+        store.setUnits(.kg, at: day(4, 1))
+        XCTAssertFalse(store.state.unsent, "the same unit again is no change")
+    }
+
     func testLaterEditsOnEitherSideWin() {
         let store = AthleteStore()
         let programs = programStore()

@@ -77,7 +77,7 @@ python3 ~/daybench-workout/scripts/progress/pair.py --url https://your-mac.your-
 It prints a link. Hold ⌘ and click it: the Mac shows a code.
 
 On the iPhone, open Daybench. On the first screen tap **Connect my computer**,
-then **Scan the code**. If you already train with the app, go to **Progress**,
+then **Scan the code**. If you already train with the app, tap ⚙ on Home,
 then **Computer and coach**.
 
 The code works once, for ten minutes. Run the line again for a new one. Do not
@@ -120,7 +120,7 @@ A coach that answers in the app is optional too. See
 
 ## Stop and remove it
 
-On the phone: **Progress**, **Computer and coach**, **Disconnect**. Your training
+On the phone: ⚙ on Home, **Computer and coach**, **Disconnect**. Your training
 stays on the phone. On the Mac:
 
 ```bash

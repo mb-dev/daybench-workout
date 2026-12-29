@@ -231,3 +231,23 @@ struct GymDetailView: View {
         (1...).lazy.map { "\(stem)-\($0)" }.first { !taken.contains($0) } ?? stem
     }
 }
+
+/// Sends changes to the computer, when there is one to send them to.
+enum GymSync {
+    @MainActor static func push() {
+        Task { await DefinitionSync.shared.check() }
+    }
+}
+
+extension View {
+    /// The list every gym screen uses.
+    func gymListStyle(title: String) -> some View {
+        scrollContentBackground(.hidden)
+            .background(Theme.bg)
+            .tint(Theme.ink)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Theme.bg, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+    }
+}

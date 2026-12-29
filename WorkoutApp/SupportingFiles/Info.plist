@@ -46,7 +46,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Daybench uses the camera to scan the code your computer shows.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Heart rate guides your workouts, body weight helps set targets and show progress, and runs and stair climbs, with their distance, energy and heart rate, fill in your cardio history. They stay on your devices unless you connect your own computer; then they are sent to it with your training log. Sleep, resting heart rate, heart rate variability, steps, exercise minutes, active energy, VO2 max and body weight are also read and sent to it as one summary a day, only if you turn on “Send Apple Health to my computer”.</string>
+	<string>Heart rate guides your workouts, body weight helps set targets and show progress, and runs and stair climbs, with their distance, energy and heart rate, fill in your cardio history. They stay on your devices unless you connect your own computer; then they are sent to it with your training log. Sleep, resting heart rate, heart rate variability, steps, exercise minutes, active energy, VO2 max and body weight are also read and sent to it as one summary a day, only if you turn on “Daily Health summary” for your computer.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Saves the workouts you do, and the body weight you log here, to Apple Health.</string>
 	<key>NSLocalNetworkUsageDescription</key>
@@ -68,5 +68,7 @@
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
 </dict>
 </plist>

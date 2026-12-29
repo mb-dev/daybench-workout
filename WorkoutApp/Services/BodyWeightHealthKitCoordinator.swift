@@ -60,10 +60,8 @@ final class BodyWeightHealthKitCoordinator: NSObject {
     /// a denied/unavailable authorization just means no sync, with no
     /// user-facing retry path from here (Health's own Settings toggle is
     /// the retry).
-    /// Whether the athlete opted into Health body-weight sync — set on
-    /// first visit to the Profile body-weight card. Gate for the
-    /// launch-time start so a fresh install's first launch shows no
-    /// Health dialog.
+    /// Set by the first body weight logged, or under Settings, Apple Health.
+    /// Until then a launch asks for nothing.
     static var isSyncEnabled: Bool {
         get {
             AppGroup.defaults.bool(forKey: "bodyWeightHealthSync.enabled")
@@ -71,6 +69,16 @@ final class BodyWeightHealthKitCoordinator: NSObject {
         set {
             AppGroup.defaults.set(newValue, forKey: "bodyWeightHealthSync.enabled")
         }
+    }
+
+    /// Whether the person has switched it on or off themselves.
+    static var isChosen: Bool { AppGroup.defaults.object(forKey: "bodyWeightHealthSync.enabled") != nil }
+
+    func stop() {
+        query.map(healthStore.stop)
+        query = nil
+        modelContext = nil
+        Task { try? await healthStore.disableBackgroundDelivery(for: bodyMassType) }
     }
 
     func start(modelContext: ModelContext) {
@@ -89,8 +97,7 @@ final class BodyWeightHealthKitCoordinator: NSObject {
     }
 
     /// Push any not-yet-written-back `.loggedHere` entries to Health —
-    /// call after inserting a fresh manually-logged entry (Profile's
-    /// "+ Log"), and once at `start()` to catch entries logged while sync
+    /// call after inserting a fresh manually-logged entry, and once at `start()` to catch entries logged while sync
     /// hadn't run yet (e.g. authorization was granted after those entries
     /// were created).
     func writeBackPendingEntries(entries: [BodyWeightEntry]) {

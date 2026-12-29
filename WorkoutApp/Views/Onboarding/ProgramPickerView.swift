@@ -58,7 +58,6 @@ struct ProgramPickerView: View {
             }
             .padding(.horizontal, 20)
         }
-        .preferredColorScheme(.dark)
     }
 
     /// "3 training days a week", counted from the weekday map itself.

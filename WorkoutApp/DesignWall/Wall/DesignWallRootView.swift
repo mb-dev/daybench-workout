@@ -252,16 +252,21 @@ struct DesignWallRootView: View {
         case .strengthDetail: "progress-strength-detail"
         case .cardioDetail: "progress-cardio-detail"
         case .showingUpDetail: "progress-showingup-detail"
-        case .profile: "profile-tab"
+        case .settings: "settings"
+        case .programSettings: "settings-program"
+        case .computerSettings: "settings-computer"
+        case .healthSettings: "settings-health"
+        case .bodyWeight: "body-weight"
         case .waveTimeline: "program-week-list"
         // No Wall cell renders these yet — `WorkoutDetailView` (a rotation
         // event's push target, id-reached or as a dated upcoming day), a
         // standalone cardio-log detail, or the Progress "More"/admin-row
-        // destinations (volume balance, loaded duration, timing, export,
+        // destinations (volume balance, loaded duration, timing,
         // all-exercises). Each is a real, reachable screen in the app;
         // none has its own Wall fixture cell today.
         case .workoutDetail, .upcomingWorkoutDay, .cardioSessionLogDetail, .volumeBalanceDetail,
-             .loadedDurationDetail, .timingDetail, .exportDetail, .allExercisesDetail, .gyms, .gym:
+             .loadedDurationDetail, .timingDetail, .allExercisesDetail, .gym,
+             .weightSettings, .computerAddress, .githubSettings, .privacySettings, .helpSettings:
             nil
         }
     }
@@ -484,9 +489,6 @@ struct DesignWallRootView: View {
                 cell(id: "program-week-list", label: "Program · week list", caption: "wave-timeline detail — week-by-week list with real dates, deload/test ticks · Position card destination", status: .shipped) {
                     NavigationStack { WaveTimelineDetailView(programStore: programStore) }
                 }
-                cell(id: "program-settings-sheet", label: "Program · settings sheet", caption: "⚙ destination — start-date editor + strength-progression philosophy", status: .shipped) {
-                    ProgramSettingsSheet(programStore: programStore, today: .now)
-                }
                 // The per-slot variant picker is the one configuration
                 // path for a dated day — pre-start for today, saved as
                 // that date's override for an upcoming day — never
@@ -529,9 +531,29 @@ struct DesignWallRootView: View {
                     SampleDataBar(onLeave: {})
                 }
             },
-            wallSection(id: "profile-section", title: "Profile", subtitle: "body weight, equipment — one home for bodyweight logging") {
-                cell(id: "profile-tab", label: "Profile", caption: "position summary, body-weight card, equipment list", status: .shipped, enclosingSectionTitle: "Profile", enclosingSectionSubtitle: "body weight, equipment — one home for bodyweight logging") {
-                    NavigationStack { ProfileView(position: ProgramLibrary.clock(store: programStore).position(on: .now)) }
+            wallSection(id: "settings-section", title: "Settings", subtitle: "what is set up once; every row says how it stands and opens one page") {
+                cell(id: "settings", label: "Settings", caption: "places, training, connections, about", status: .shipped) {
+                    NavigationStack { SettingsView(programStore: programStore) }
+                }
+                cell(id: "settings-program", label: "Settings · Program", caption: "which program, since when, how it makes you stronger", status: .shipped) {
+                    NavigationStack { ProgramSettingsView(programStore: programStore) }
+                }
+                cell(id: "settings-computer", label: "Settings · Computer and coach", caption: "connect with a code or a link, or what is sent", status: .shipped) {
+                    NavigationStack { ComputerSettingsView() }
+                }
+                cell(id: "settings-health", label: "Settings · Apple Health", caption: "what comes in", status: .shipped) {
+                    NavigationStack { HealthSettingsView() }
+                }
+                cell(id: "body-weight", label: "Body weight", caption: "under Progress: now, the change, every entry", status: .shipped) {
+                    NavigationStack {
+                        BodyWeightView(
+                            entries: [
+                                BodyWeightEntry(date: .now, weight: LoggedWeight(value: 152.5, unit: .lbs)),
+                                BodyWeightEntry(date: .now.addingTimeInterval(-14 * 86400), weight: LoggedWeight(value: 154, unit: .lbs)),
+                            ],
+                            programStartDate: .now.addingTimeInterval(-20 * 86400)
+                        )
+                    }
                 }
             },
             wallSection(id: "exercise-page-section", title: "Exercise page", subtitle: "the ONE place execution text, video, numbers, and notes meet") {

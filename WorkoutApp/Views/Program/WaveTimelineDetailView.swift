@@ -23,8 +23,8 @@ struct WaveTimelineDetailView: View {
     private enum WeekBadge { case done, you, deload, test, rotation, none }
 
     private struct WeekRow: Identifiable {
-        var id: In
-        var weekInCycle: In
+        var id: Int
+        var weekInCycle: Int
         var startDate: Date
         var endDate: Date
         var note: String?
@@ -34,8 +34,8 @@ struct WaveTimelineDetailView: View {
     }
 
     private struct WaveGroup: Identifiable {
-        var id: In
-        var wave: In
+        var id: Int
+        var wave: Int
         var status: String
         var lineup: String
         var weeks: [WeekRow]
@@ -68,7 +68,7 @@ struct WaveTimelineDetailView: View {
             let weeks = (1...structure.weeksPerWave).map { weekInWave -> WeekRow in
                 let weekInCycle = (wave - 1) * structure.weeksPerWave + weekInWave
                 let weekStart = Calendar.mondayFirst.date(byAdding: .day, value: (weekInCycle - 1) * 7, to: macrocycleStartDate) ?? macrocycleStartDate
-                let weekEnd = Calendar.mondayFirst.date(byAdding: .day, value: 6, to: weekStart) ?? weekStar
+                let weekEnd = Calendar.mondayFirst.date(byAdding: .day, value: 6, to: weekStart) ?? weekStart
                 let isTestWeek = structure.testWeeks.contains(weekInCycle)
                 let isDeloadWeek = structure.deloadWeeks.contains(weekInCycle) && !isTestWeek
                 let isRotationWeek = weekInWave == 1 && wave > 1 && weekInCycle >= position.weekInCycle
@@ -81,7 +81,7 @@ struct WaveTimelineDetailView: View {
                     badge = .you
                     note = noteForCurrentWeek()
                 } else if isTestWeek {
-                    badge = .tes
+                    badge = .test
                     note = "Measure your lifts this week."
                 } else if isDeloadWeek {
                     badge = .deload

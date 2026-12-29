@@ -36,8 +36,8 @@ type. The app works without it.
 | --- | --- |
 | Heart rate, during a workout | To show it and to guide cardio |
 | Body weight | To set targets for bodyweight exercises and show your trend |
-| Runs and stair climbs from the last six months: time, distance, active energy and average heart rate | To add them to your cardio history, if you turn on "Import runs and stairs from Apple Health" |
-| Sleep, resting heart rate, heart rate variability, steps, exercise minutes, active energy, VO2 max and body weight | Only to send your own computer one summary per day, if you turn on "Send Apple Health to my computer" |
+| Runs and stair climbs from the last six months: time, distance, active energy and average heart rate | To add them to your cardio history, if you turn on "Runs and stairs" under Settings, Apple Health |
+| Sleep, resting heart rate, heart rate variability, steps, exercise minutes, active energy, VO2 max and body weight | Only to send your own computer one summary per day, if you turn on "Daily Health summary" |
 
 The app writes to Health the workouts you do with the Watch, with their distance
 and active energy, and the body weight you log in the app.
@@ -59,7 +59,7 @@ Once connected, the app sends that computer:
   pair.
 
 The daily Apple Health summaries in the table above go only if you also turn on
-"Send Apple Health to my computer". That is off until you turn it on, and the
+"Daily Health summary". That is off until you turn it on, and the
 first time it sends the whole history you gave access to.
 
 Pairing uses an encrypted (HTTPS) connection. If you type a plain `http://`
@@ -102,15 +102,15 @@ Spoken cues are made on the phone and the app never records sound.
 
 ## How to stop sharing
 
-- **Your computer and the coach:** Progress, Computer and coach, **Disconnect**. If you
-  typed an address, clear it there. Sending stops; a coach's answer already under
+- **Your computer and the coach:** Settings, Computer and coach, **Disconnect**.
+  Sending stops; a coach's answer already under
   way on the computer may still finish.
-- **Apple Health summaries only:** turn off "Send Apple Health to my computer"
+- **Apple Health summaries only:** turn off "Daily Health summary"
   on the same screen.
 - **Apple Health altogether:** in the Health app, open your profile, Apps, then
-  this app. You can also turn off "Import runs and stairs from Apple Health" in
-  Profile.
-- **GitHub:** Profile, **Sign out**. You can also remove the app under GitHub's
+  this app. You can also turn off "Runs and stairs" and "Body weight" in the app under
+  Settings, Apple Health.
+- **GitHub:** Settings, Computer and coach, GitHub, **Sign out**. You can also remove the app under GitHub's
   settings.
 
 ## How long data is kept, and how to delete it
@@ -118,8 +118,8 @@ Spoken cues are made on the phone and the app never records sound.
 The app keeps your data until you delete it.
 
 - **One workout, cardio session or body weight you logged:** open it in the app
-  and delete it. That does not remove a copy already sent to your computer or
-  saved in Health.
+  and delete it. A connected computer moves its copy to a folder named
+  `removed`, which you can empty there. A copy saved in Health stays.
 - **Everything on the phone:** first disconnect your computer and sign out of
   GitHub, which removes their keys from the Keychain, then delete the app.
 - **In Apple Health:** delete it in the Health app.

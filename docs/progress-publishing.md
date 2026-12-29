@@ -34,7 +34,7 @@ laptop's `index.json` carries them and `SUMMARY.md` marks a stand-in in the
 Day column.
 
 Publishing runs when a session ends and when "Send now" is tapped
-(Progress, Computer and coach). It first asks the server what it has
+(Settings, Computer and coach). It first asks the server what it has
 (`GET /v1/index`) and sends the documents that are missing there or differ, so
 a session edited later is sent again, and a computer that was emptied or
 rebuilt gets the whole log back by itself. When the computer does not answer,
@@ -120,7 +120,7 @@ A code lasts ten minutes. The server stores only hashes of codes and tokens, in
 `--state-dir` (`~/.config/workout-progress`), which may not be inside the data
 folder. Neither is logged. `pair.py --list` shows the paired phones and
 `pair.py --remove <id>` stops one at its next request: the app then says "Connect
-this phone again" and keeps everything on the phone. **Disconnect** (Progress, Computer and coach)
+this phone again" and keeps everything on the phone. **Disconnect** (Settings, Computer and coach)
 stops it from the phone's side: the address, the token and the Apple Health
 switch are cleared, and what is on the phone stays.
 
@@ -188,7 +188,7 @@ rate, heart rate variability, steps, exercise minutes, active energy, VO2 max
 and body weight. Daily totals and averages only, never single readings. For
 the owner's health bot; the planner does not use it.
 
-Off until "Send Apple Health to my computer" is turned on (Progress, Computer and coach).
+Off until "Daily Health summary" is turned on (Settings, Computer and coach).
 The switch needs a laptop address, and turning it on asks iOS for read access
 and sends the whole history, newest month first.
 
@@ -281,7 +281,7 @@ refuses every file of that check. Activated files live in Application Support
 and come back at launch. A definition from a lower layer is never replaced
 by an equal or older one (built-in wins ties), nothing changes while a session
 is in progress, and an unreachable, refused or invalid check leaves the active
-definitions untouched. Profile shows the active program edition and the last
+definitions untouched. Settings shows the active program edition and the last
 check's result.
 
 Precedence, lowest first: the app's built-in files; a GitHub-activated
@@ -300,7 +300,7 @@ at a strictly higher edition.
 ```
 
 The latest start day that has come is the active program; a later one shows on
-Profile as next. A program chosen on the phone afterwards stays.
+Settings, Program as next. A program chosen on the phone afterwards stays.
 
 ```
 GET {base}/v1/athlete     the file, or 404
@@ -365,7 +365,7 @@ The phone fetches the list in the same check as definitions (launch,
 foreground, after each publish) and installs each plan through
 `WeekPlanStore.install`. A plan for a program that is not installed, a slot
 or exercise that does not exist, or a day off outside the plan's week refuses
-that check and is reported on Profile. Once a week has begun its exercise and
+that check and is reported under "Check for a new program". Once a week has begun its exercise and
 rep-range picks are frozen; notes, suggested loads, days off and the schedule
 can be revised at any time.
 Notes, days off and the schedule apply to their own week only; picks carry
@@ -503,7 +503,7 @@ What the phone does with a file:
 
 The phone fetches the list after week plans (launch, foreground, after each
 publish), never during a session. Each file is checked on its own: a bad one
-keeps the last good version and Profile names it and why. A 404 or an
+keeps the last good version and "Check for a new program" names it and why. A 404 or an
 unreachable laptop changes nothing. The phone keeps 14 days back and 28
 ahead.
 

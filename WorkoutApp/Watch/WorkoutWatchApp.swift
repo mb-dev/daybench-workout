@@ -9,9 +9,9 @@ import WorkoutFlow
 /// (or wake) our app and deliver the workout configuration through this
 /// delegate — the same mechanism `WKExtensionDelegate` used pre-watchOS 9,
 /// now expressed as `WKApplicationDelegate` via `@WKApplicationDelegateAdaptor`.
-/// `handle(_:)` is the only path allowed to start a Watch workout. The Watch
-/// UI intentionally has no standalone Start action; the iPhone owns workout
-/// creation and keeps the Watch alive with a companion heartbeat.
+/// The iPhone owns every workout and keeps the Watch alive with a companion
+/// heartbeat: "Start" on the Watch asks the phone to start today's workout,
+/// and opens the Watch half only once the phone has said yes.
 final class WatchAppDelegate: NSObject, WKApplicationDelegate {
     func handle(_ workoutConfiguration: HKWorkoutConfiguration) {
         Task { @MainActor in
@@ -44,8 +44,8 @@ struct WorkoutWatchApp: App {
 
     #if DEBUG
     init() {
-        if ProcessInfo.processInfo.environment["WATCH_CAPTURE"] != nil {
-            HeartRateBroadcastViewModel.shared.showExample()
+        if let example = ProcessInfo.processInfo.environment["WATCH_CAPTURE"] {
+            HeartRateBroadcastViewModel.shared.showExample(example)
         }
     }
     #endif

@@ -57,7 +57,6 @@ struct SessionRailView: View {
             if let item = engine.item(withID: itemID) {
                 EntrySheetView(engine: engine, item: item, openingFieldID: openingFieldID)
                     .presentationDetents([.large])
-                    .preferredColorScheme(.dark)
             }
         }
         .sheet(item: $editingItemID, onDismiss: removeRequestedSet) { itemID in

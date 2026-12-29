@@ -73,24 +73,24 @@ struct LockScreenLiveActivityView: View {
             HStack {
                 Label(attributes.workoutName, systemImage: state.kind.systemImage)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.dim)
                     .lineLimit(1)
                 Spacer()
                 if let position = state.positionText {
                     Text(position)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.dim)
                 }
             }
 
             HStack(alignment: .firstTextBaseline) {
                 Text(state.title)
                     .font(.title3.bold())
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.ink)
                 Spacer()
                 CountdownText(state: state)
                     .font(.title.monospacedDigit().bold())
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.ink)
             }
 
             switch state.kind {
@@ -98,7 +98,7 @@ struct LockScreenLiveActivityView: View {
                 if let next = state.nextStationName {
                     Text("Next: \(next)")
                         .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.7))
+                        .foregroundStyle(Theme.dim)
                 }
             case .timed:
                 HStack(spacing: 12) {
@@ -110,14 +110,14 @@ struct LockScreenLiveActivityView: View {
                     if let subtitle = state.subtitle {
                         Text(subtitle)
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.7))
+                            .foregroundStyle(Theme.dim)
                     }
                 }
             case .tempo:
                 if let subtitle = state.subtitle {
                     Text(subtitle)
                         .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.7))
+                        .foregroundStyle(Theme.dim)
                 }
             case .working:
                 EmptyView()

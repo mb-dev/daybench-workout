@@ -261,6 +261,5 @@ private struct ExerciseGoalEditor: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
 }

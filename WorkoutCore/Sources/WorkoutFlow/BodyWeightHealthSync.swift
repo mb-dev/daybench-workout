@@ -87,7 +87,7 @@ public struct BodyWeightLookup {
     }
 }
 
-/// The Profile screen's "current value + delta since program start" math
+/// The body weight page's "current value + delta since program start" math
 /// ("▼ 3 since start"). Pulled out of
 /// any view so it's directly unit-testable against fixed dates/entries.
 public struct BodyWeightSummary {
