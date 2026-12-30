@@ -64,7 +64,7 @@ struct WorkoutWinsCard: View {
                     ) {
                         HStack(alignment: .top, spacing: 10) {
                             Image(systemName: row.icon)
-                                .font(.caption.bold())
+                                .font(.system(size: 12, weight: .bold))
                                 .foregroundStyle(Theme.beat)
                                 .frame(width: 22, height: 22)
                                 .background(Theme.beat.opacity(0.12))

@@ -238,7 +238,7 @@ struct ExerciseBreakdown: View {
     private func drillRow(_ summary: ExerciseSummary) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "figure.flexibility")
-                .font(.caption)
+                .font(.system(size: 12))
                 .fontWeight(.bold)
                 .foregroundStyle(Theme.frame)
                 .frame(width: 28, height: 28)

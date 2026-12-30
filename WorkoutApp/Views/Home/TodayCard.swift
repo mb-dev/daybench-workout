@@ -260,7 +260,7 @@ struct OptionalPurposePlansSection: View {
                         WorkoutDetailLink(workoutID: plan.dayID) {
                             HStack(alignment: .center, spacing: 10) {
                                 Image(systemName: plan.category.programIconName)
-                                    .sessionFont(12, weight: .bold)
+                                    .font(.system(size: 12, weight: .bold))
                                     .foregroundStyle(Theme.frame)
                                     .frame(width: 24, height: 24)
                                     .background(Theme.categoryColor(plan.category))

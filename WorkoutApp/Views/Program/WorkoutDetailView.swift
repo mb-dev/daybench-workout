@@ -253,7 +253,7 @@ private struct WorkoutMovementRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Text(movement.badge)
-                .font(.caption)
+                .font(.system(size: 12))
                 .fontWeight(.bold)
                 .foregroundStyle(Theme.frame)
                 .frame(width: 28, height: 28)
