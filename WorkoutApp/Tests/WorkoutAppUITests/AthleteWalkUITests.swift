@@ -73,6 +73,11 @@ final class AthleteWalkUITests: XCTestCase {
                 let zero = app.buttons["0"].firstMatch
                 if two.exists && two.isHittable { two.tap() }
                 if zero.exists && zero.isHittable { zero.tap() }
+                // A first set of a rep range has no reps filled in either.
+                if !keypadLog.isEnabled {
+                    app.buttons["next"].firstMatch.tap()
+                    app.buttons["8"].firstMatch.tap()
+                }
                 keypadLog.tap()
             } else if confirm.exists && confirm.isHittable {
                 confirm.tap()
