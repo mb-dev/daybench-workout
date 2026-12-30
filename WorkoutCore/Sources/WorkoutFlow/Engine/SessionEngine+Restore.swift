@@ -11,6 +11,7 @@ public extension SessionEngine {
     /// (not-today) snapshot is silently reaped on the spot.
     @discardableResult
     func checkForResumeOffer(calendar: Calendar = .current) -> ResumeOffer? {
+        unfinishedWorkout = nil
         guard state == nil else { return nil }
         guard let saved = SessionStateStore.load() else { return nil }
 
@@ -22,7 +23,15 @@ public extension SessionEngine {
             SessionStateStore.clear()
             return nil
         }
-        return ResumeOffer(workoutName: saved.plan.dayName)
+        let logged = Set(session.loggedSets.compactMap(\.plannedItemID))
+        let unwritten = saved.plan.items.filter {
+            $0.role == .work && saved.entries[$0.id]?.status == .confirmed && !logged.contains($0.id)
+        }
+        unfinishedWorkout = ResumeOffer(
+            workoutName: saved.plan.dayName, title: saved.plan.dayTitle, sessionID: session.id,
+            setCount: (session.hardSetCount > 0 ? session.hardSetCount : session.totalSets) + unwritten.count
+        )
+        return unfinishedWorkout
     }
 
     /// "End workout" on the question after a restart: what was logged stays
@@ -78,14 +87,60 @@ public extension SessionEngine {
             restored.entries[itemID] = updated
         }
         state = inUnitInUse(restored)
+        unfinishedWorkout = nil
         now = clock.now()
-        enterCurrentGroup(resumingStartedAt: saved.groupStartedAt)
+        if let loggedAt = passLoggedSteps(in: session) {
+            // A rest counts from the set before it; any other step opens anew.
+            enterCurrentGroup(resumingStartedAt: phase == .rest ? loggedAt : nil)
+            guard phase != .complete else { return true }
+        } else {
+            enterCurrentGroup(resumingStartedAt: saved.groupStartedAt)
+        }
         startTick()
         persistActiveState()
         return true
     }
 
+    /// The log is written first and the place in the workout right after it.
+    /// When the app ended in between, the saved place is behind the log: a
+    /// step that has its sets there is done, with the numbers logged, and
+    /// must not be asked for or written again. Returns when the last of them
+    /// was logged, or `nil` when the two agree.
+    private func passLoggedSteps(in session: WorkoutSession) -> Date? {
+        guard var current = state else { return nil }
+        let logged = Dictionary(grouping: session.loggedSets.filter { $0.plannedItemID != nil }) { $0.plannedItemID ?? "" }
+        func rows(_ index: Int) -> [LoggedSet] {
+            current.plan.items[safe: index].flatMap { logged[$0.id] } ?? []
+        }
+        guard let last = groups.indices.last(where: { step in
+            step >= current.groupIndex && groups[step].itemIndices.contains { !rows($0).isEmpty }
+        }) else { return nil }
+
+        for index in groups[current.groupIndex...last].flatMap(\.itemIndices) {
+            guard let item = current.plan.items[safe: index], let set = rows(index).first else { continue }
+            if current[entry: item.id].status == .pending {
+                if set.exerciseID == item.exerciseID { carryLoggedNumbers(of: set, for: item, in: &current) }
+                current[entry: item.id].status = .confirmed
+            }
+        }
+        let loggedAt = groups[last].itemIndices.flatMap(rows).map(\.date).max() ?? clock.now()
+        for timing in session.activityTimings where timing.endedAt == nil && timing.activityIndex <= last {
+            timing.finish(at: loggedAt, skipped: false)
+        }
+        current.groupIndex = last + 1
+        current.restAdjustmentSeconds = nil
+        current.stopwatchItemID = nil
+        current.stopwatchStartedAt = nil
+        current.timed = TimedRunState()
+        current.cardio.blockSamples = []
+        current.cardio.blockReadings = []
+        state = current
+        return loggedAt
+    }
+
     func applicationDidBecomeActive() {
+        // Yesterday's unfinished workout is saved, not offered again.
+        if unfinishedWorkout != nil { checkForResumeOffer() }
         guard phase != .notStarted, phase != .complete else { return }
         // Reconcile every deadline immediately. Background audio normally
         // keeps callbacks flowing, but interruption, memory pressure, or
@@ -102,7 +157,10 @@ public extension SessionEngine {
     /// whose duration spans start to the last real thing that happened.
     @discardableResult
     internal func reapInFlight(state saved: SessionState) -> SessionReapResult {
-        defer { SessionStateStore.clear() }
+        defer {
+            SessionStateStore.clear()
+            unfinishedWorkout = nil
+        }
         guard let modelContext,
               let session = history.workoutSession(id: saved.sessionRowID),
               !session.isComplete else {
@@ -150,6 +208,7 @@ public extension SessionEngine {
         state = inUnitInUse(saved)
         activeSession = session
         groups = StepGroups.groups(for: saved.plan)
+        _ = passLoggedSteps(in: session)
         // Nothing here is a step of a running workout: no alerts, no Watch.
         isFinalized = true
         // When the work was done, not when the question was answered.

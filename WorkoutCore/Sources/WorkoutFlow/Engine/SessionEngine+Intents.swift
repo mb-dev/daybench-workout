@@ -616,6 +616,22 @@ public extension SessionEngine {
         }
     }
 
+    /// A set that is in the log but not yet in `state`: its numbers, there
+    /// and in the later sets that were filled in alike.
+    internal func carryLoggedNumbers(of set: LoggedSet, for item: PlannedItem, in state: inout SessionState) {
+        let before = state[entry: item.id]
+        var after = before
+        for field in set.fields {
+            if let weight = field.weightValue { after.loads[field.id] = weight.value(in: .current) }
+        }
+        if set.reps > 0 { after.effort = Double(set.reps) }
+        state[entry: item.id] = after
+        copyToFutureWorkItems(in: &state, after: item.id) { future in
+            for (id, value) in after.loads where future.loads[id] == before.loads[id] { future.loads[id] = value }
+            if future.effort == before.effort { future.effort = after.effort }
+        }
+    }
+
     private enum ExerciseReplacementScope {
         case allUnconfirmed
         case correctedItemAndFuture(sourceItemID: String, sourceRound: Int)

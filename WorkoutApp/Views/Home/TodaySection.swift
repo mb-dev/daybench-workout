@@ -92,7 +92,9 @@ struct TodaySection: View {
                 nextText: reading.isWorkoutOpen ? nil : reading.offer?.nextText(from: reading.today)
             )
         }
-        if reading.isWorkoutOpen, let plan = reading.start {
+        if let unfinished = engine.unfinishedWorkout {
+            UnfinishedWorkoutCard(workout: unfinished, engine: engine)
+        } else if reading.isWorkoutOpen, let plan = reading.start {
             TodayCard(
                 plan: plan,
                 engine: engine,
@@ -120,6 +122,38 @@ struct TodaySection: View {
             selectedDayID: TodayPick.shared.dayID(for: offer, on: today),
             onSelect: { TodayPick.shared.pick($0, on: today) }
         )
+    }
+}
+
+/// A workout the app was closed in. It stands where Start would be until it
+/// goes on or ends.
+struct UnfinishedWorkoutCard: View {
+    let workout: ResumeOffer
+    var engine: SessionEngine
+    @Environment(\.navigate) private var navigate
+
+    var body: some View {
+        Card(.tile) {
+            VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("\(workout.title) is not finished")
+                        .sessionFont(17, weight: .semibold)
+                        .foregroundStyle(Theme.ink)
+                    if workout.setCount > 0 {
+                        Text("\(workout.setCount) set\(workout.setCount == 1 ? "" : "s")")
+                            .sessionFont(13)
+                            .foregroundStyle(Theme.dim)
+                    }
+                }
+                CTAButton(title: "Continue", icon: "play.fill") {
+                    navigate(.workoutSessionDetail(sessionID: workout.sessionID))
+                }
+                .accessibilityIdentifier("continue-workout")
+                CTAButton(title: "End workout", rank: .second) { engine.declineResumeOffer() }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .accessibilityIdentifier("unfinished-workout")
     }
 }
 

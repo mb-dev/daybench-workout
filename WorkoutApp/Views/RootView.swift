@@ -257,7 +257,7 @@ struct RootView: View {
         // sheet never appears over a workout.
         .onChange(of: scenePhase, initial: true) { _, newPhase in
             guard newPhase == .active, !isAutomationRun else { return }
-            let isTraining = pendingResumeOffer != nil
+            let isTraining = sessionVM.unfinishedWorkout != nil
                 || (sessionVM.phase != .notStarted && sessionVM.phase != .complete)
             Task { await HealthDailyPublisher.shared.run(mayAsk: !isTraining) }
         }
@@ -333,7 +333,7 @@ struct RootView: View {
     private func configureDefinitionSync() {
         let sync = DefinitionSync.shared
         sync.isSessionActive = {
-            pendingResumeOffer != nil || (sessionVM.phase != .notStarted && sessionVM.phase != .complete)
+            sessionVM.unfinishedWorkout != nil || (sessionVM.phase != .notStarted && sessionVM.phase != .complete)
         }
         sync.onActivated = { [programStore] in
             // ContentRegistry swaps atomically but is not observable; see
@@ -401,7 +401,7 @@ struct RootView: View {
     /// A program the athlete file starts on a later day takes over then.
     private func applyScheduledProgram() {
         guard !isAutomationRun else { return }
-        let busy = pendingResumeOffer != nil
+        let busy = sessionVM.unfinishedWorkout != nil
             || (sessionVM.phase != .notStarted && sessionVM.phase != .complete)
         guard !busy else { return }
         if AthleteStore.shared.apply(to: programStore, on: sessionVM.clock.now()) {

@@ -79,8 +79,7 @@ struct SessionCompleteView: View {
             VStack(spacing: 12) {
                 noteCard
                 CTAButton(title: "Done") {
-                    engine.setSessionNote(noteText)
-                    engine.reset()
+                    leave()
                     selectedTab = .home
                 }
             }
@@ -91,6 +90,16 @@ struct SessionCompleteView: View {
         .onAppear {
             noteText = summary?.note ?? ""
         }
+        // Another tab is as good as Done: Home shows today again.
+        .onChange(of: selectedTab) { _, tab in
+            if tab != .session { leave() }
+        }
+    }
+
+    private func leave() {
+        guard engine.phase == .complete else { return }
+        engine.setSessionNote(noteText)
+        engine.reset()
     }
 
     private var hero: some View {

@@ -99,9 +99,11 @@ public struct ExerciseRowModel: Sendable, Identifiable {
     public let noteEcho: String?
     /// Prior-session reference ("Last: 8/8 reps — avg 31s").
     public let baseline: String?
-    /// Exact plates for a barbell total in `WeightUnit.current`, when the
-    /// gym's bar and plates can build the current or completed load.
+    /// Exact plates for a barbell total, when the gym's bar and plates can
+    /// build the current or completed load.
     public let barbellPlateLayout: BarbellPlateLayout?
+    /// The unit of that bar and its plates: the rack's, not the app's.
+    public var barbellUnit: WeightUnit = .current
     /// Whether the entry sheet of this row has anything besides a note.
     public var hasDetailsToLog = true
     public let tempo: TempoReadout?
@@ -525,7 +527,7 @@ public extension SessionEngine {
             swapOptions = []
         }
 
-        return ExerciseRowModel(
+        var row = ExerciseRowModel(
             id: item.id,
             itemID: item.id,
             exerciseID: item.exerciseID,
@@ -553,6 +555,8 @@ public extension SessionEngine {
             timed: nil,
             metrics: []
         )
+        if let unit = targets.primaryLoadField(for: item, exercise: exercise)?.unit { row.barbellUnit = unit }
+        return row
     }
 
     /// The current per-side stopwatch hold's side and times; `nil` for

@@ -68,7 +68,6 @@ struct ExerciseRowView: View {
 
     @Environment(\.self) private var environment
 
-    private let unit = WeightUnit.current
     private var isCurrent: Bool { model.placement == .current }
     private var isDone: Bool { model.placement == .done }
     private var canEditDone: Bool { model.editableSetID != nil && !isReadOnly }
@@ -217,7 +216,7 @@ struct ExerciseRowView: View {
             ForEach(Array(layout.leftPlates.enumerated()), id: \.offset) { _, plate in
                 plateChip(plate)
             }
-            Text("\(Format.weight(layout.barWeight)) \(unit.label) bar")
+            Text("\(Format.weight(layout.barWeight)) \(model.barbellUnit.label) bar")
                 .sessionMono(13, weight: .bold)
                 .foregroundStyle(Theme.ink)
                 .padding(.horizontal, 6)
@@ -247,7 +246,7 @@ struct ExerciseRowView: View {
     private func plateLayoutAccessibilityValue(_ layout: BarbellPlateLayout) -> String {
         let plates = layout.platesPerSide.map { Format.weight($0) }.joined(separator: ", ")
         let perSide = plates.isEmpty ? "no plates" : "\(plates) on each side"
-        return "\(Format.weight(layout.totalWeight)) \(unit.spokenName) in all, bar \(Format.weight(layout.barWeight)), \(perSide)"
+        return "\(Format.weight(layout.totalWeight)) \(model.barbellUnit.spokenName) in all, bar \(Format.weight(layout.barWeight)), \(perSide)"
     }
 
     /// The weight and reps of the current set, read at arm's length. Each

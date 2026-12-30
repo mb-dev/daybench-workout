@@ -33,6 +33,11 @@ public enum SessionReapResult: Equatable, Sendable {
 
 public struct ResumeOffer: Equatable, Sendable {
     public let workoutName: String
+    /// "Pull", without what the day trains.
+    public let title: String
+    public let sessionID: String
+    /// Sets done so far, also those of a round that is not complete yet.
+    public let setCount: Int
 }
 
 /// The session's step vocabulary — the same words the whole app
@@ -109,6 +114,8 @@ public final class SessionEngine {
         var groupIndex: Int
     }
     var removalUndo: RemovalUndo?
+    /// Today's workout that the app was closed in, until it goes on or ends.
+    public internal(set) var unfinishedWorkout: ResumeOffer?
     /// Heart-rate samples not yet written into `state`; see
     /// `recordSessionHeartRateSample`.
     @ObservationIgnored var pendingHeartRateSamples: [HeartRateSample] = []
@@ -306,6 +313,7 @@ public final class SessionEngine {
         if let staleState = SessionStateStore.load() {
             reapInFlight(state: staleState)
         }
+        unfinishedWorkout = nil
         recorder.persistenceError = nil
         let startDate = clock.now()
         pendingHeartRateSamples = []
@@ -427,6 +435,7 @@ public final class SessionEngine {
         cancelTasks()
         announcer.stop()
         SessionStateStore.clear()
+        unfinishedWorkout = nil
         state = nil
         groups = []
         activeSession = nil
