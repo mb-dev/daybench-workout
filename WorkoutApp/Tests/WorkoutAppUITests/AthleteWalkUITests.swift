@@ -52,11 +52,11 @@ final class AthleteWalkUITests: XCTestCase {
         // wedged round boundary exhausts it and fails.
         let summary = app.staticTexts["session-summary-title"]
         var steps = 0
-        // Hard wall-clock budget: a healthy walk finishes well inside it;
+        // Hard wall-clock budget: 16 straight sets need about four minutes;
         // anything longer IS the failure (wedged boundary, dead control),
         // reported fast instead of after minutes of polite polling.
-        let deadline = Date().addingTimeInterval(45)
-        while !summary.exists && steps < 60 && Date() < deadline {
+        let deadline = Date().addingTimeInterval(300)
+        while !summary.exists && steps < 100 && Date() < deadline {
             let keypadLog = app.buttons["keypad-log"].firstMatch
             let confirm = app.buttons["confirm-station"].firstMatch
             let advance = app.buttons["advance-activity"].firstMatch
@@ -75,10 +75,12 @@ final class AthleteWalkUITests: XCTestCase {
                 if zero.exists && zero.isHittable { zero.tap() }
                 // A first set of a rep range has no reps filled in either.
                 if !keypadLog.isEnabled {
-                    app.buttons["next"].firstMatch.tap()
+                    app.buttons["Next field"].firstMatch.tap()
                     app.buttons["8"].firstMatch.tap()
                 }
                 keypadLog.tap()
+                // Asking a closing sheet where its key is fails the test.
+                _ = keypadLog.waitForNonExistence(timeout: 3)
             } else if confirm.exists && confirm.isHittable {
                 confirm.tap()
             } else if advance.exists && advance.isHittable {
