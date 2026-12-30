@@ -103,6 +103,21 @@ final class BarbellPlateLayoutTests: XCTestCase {
         XCTAssertNotNil(layout(55, rack), "5 lb per side is a real rack plate")
         XCTAssertNil(layout(55, platform), "the platform has no 5 lb plate")
     }
+
+    /// "1358" typed because "next" was missed between 135 and 8 froze the
+    /// app, and again at every start.
+    func testAMistypedWeightIsAnsweredAtOnce() {
+        let small = BarbellPlateLayout.Inventory(plates: [45, 35, 25, 10, 5, 2.5, 1.25, 1])
+        let started = Date.now
+        for total in [1358, 8113, 1_358_000, 957.7, 943.21, 1004.5] {
+            _ = layout(total, rack)
+            _ = layout(total, small)
+        }
+        XCTAssertNil(layout(1358, rack))
+        XCTAssertEqual(layout(995, rack)?.platesPerSide.reduce(0, +), 475)
+        XCTAssertEqual(layout(995, small)?.platesPerSide.count, 11)
+        XCTAssertLessThan(Date.now.timeIntervalSince(started), 1)
+    }
 }
 
 extension BarbellPlateLayout.Inventory {

@@ -25,7 +25,7 @@ public struct BarbellPlateLayout: Equatable, Sendable {
         public var minimumAddableStep: Double { 2 * (plates.min() ?? 0) }
 
         /// The most any bar is loaded to per side.
-        private static let maximumPerSide = 480.0
+        fileprivate static let maximumPerSide = 480.0
 
         public init(plates: [Double], barWeight: Double = BarbellPlateLayout.standardBarWeight, counts: [String: Int]? = nil) {
             let plates = plates.filter { $0 > 0 }.sorted(by: >)
@@ -53,7 +53,7 @@ public struct BarbellPlateLayout: Equatable, Sendable {
             roundingIncrement = 2 * Double(shared) / 100
         }
 
-        private static func commonDivisor(_ a: Int, _ b: Int) -> Int {
+        fileprivate static func commonDivisor(_ a: Int, _ b: Int) -> Int {
             b == 0 ? a : commonDivisor(b, a % b)
         }
 
@@ -131,6 +131,11 @@ public struct BarbellPlateLayout: Equatable, Sendable {
         let options = Array(Set(availablePlates.filter { $0 > 0 })).sorted(by: >)
         guard weight >= -0.000_001 else { return nil }
         if abs(weight) < 0.000_001 { return [] }
+        // A mistyped 1358 is no bar. Neither is a weight off the plates' own
+        // grid, and looking through every combination for it takes forever.
+        guard weight <= Inventory.maximumPerSide else { return nil }
+        let grid = options.map { Int(($0 * 100).rounded()) }.reduce(0, Inventory.commonDivisor)
+        guard grid > 0, abs((weight * 100 / Double(grid)).rounded() * Double(grid) - weight * 100) < 0.01 else { return nil }
 
         var best: [Double]?
         func search(optionIndex: Int, remaining: Double, chosen: [Double]) {
@@ -145,6 +150,8 @@ public struct BarbellPlateLayout: Equatable, Sendable {
                   chosen.count < best?.count ?? .max else { return }
 
             let plate = options[optionIndex]
+            // Even in this plate alone it would take no fewer.
+            guard chosen.count + Int((remaining / plate - 0.000_001).rounded(.up)) < best?.count ?? .max else { return }
             let fits = Int(floor((remaining + 0.000_001) / plate))
             let maximumCount = WeightRack.plateCount(plate, in: counts).map { min(fits, $0 / 2) } ?? fits
             for count in stride(from: maximumCount, through: 0, by: -1) {
