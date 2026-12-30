@@ -71,6 +71,7 @@ struct ReadmeCaptureRootView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .tint(Theme.ink)
         .environment(\.navigate, NavigateAction { _ in })
         .onAppear(perform: prepare)
     }

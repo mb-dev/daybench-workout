@@ -15,7 +15,7 @@ struct HeartRateBroadcastView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 10) {
+            VStack(spacing: 6) {
                 if let card = viewModel.sessionCard, viewModel.isBroadcasting {
                     summaryLine
                     WatchSessionCardView(card: card)
@@ -43,10 +43,18 @@ struct HeartRateBroadcastView: View {
                             .foregroundStyle(Theme.matched)
                         reconnectButton
                     }
-                    Button("Stop", role: .destructive) {
+                    // Lower than the system's own button: that one falls off
+                    // the screen below a set with a weight and a last time.
+                    Button(role: .destructive) {
                         viewModel.stop()
+                    } label: {
+                        Text("Stop")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Theme.missed)
+                            .frame(maxWidth: .infinity, minHeight: 32)
+                            .background(Theme.missed.opacity(0.25), in: Capsule())
                     }
-                    .tint(Theme.missed)
+                    .buttonStyle(.plain)
                     .accessibilityHint("Ends the heart rate on the Watch")
                 }
 
@@ -57,7 +65,7 @@ struct HeartRateBroadcastView: View {
                         .multilineTextAlignment(.center)
                 }
             }
-            .padding()
+            .padding(.horizontal)
         }
     }
 
@@ -151,7 +159,7 @@ struct WatchSessionCardView: View {
     let card: WatchSessionCard
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 4) {
             // One exercise after the other: its line below has the name.
             if card.lines.map(\.name) != [card.heading] {
                 Text(card.heading)
@@ -171,7 +179,7 @@ struct WatchSessionCardView: View {
     }
 
     private func lineView(_ line: WatchSessionCard.Line) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 if line.isDone {
                     Image(systemName: "checkmark.circle.fill")

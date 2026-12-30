@@ -24,6 +24,7 @@ struct DesignWallApp: App {
             } else {
                 DesignWallRootView(captureOnly: ProcessInfo.processInfo.environment["WALL_CAPTURE"] != nil, modelContainer: container)
                     .modelContainer(container)
+                    .tint(Theme.ink)
             }
         }
     }

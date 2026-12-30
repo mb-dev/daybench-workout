@@ -70,6 +70,9 @@ struct ActiveSessionView: View {
             .toolbar(isTraining ? .hidden : .automatic, for: .tabBar)
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
+            // The sets scroll under End and the clock.
+            .toolbarBackground(Theme.bg, for: .navigationBar)
+            .toolbarBackground(isTraining ? .visible : .automatic, for: .navigationBar)
             .toolbar {
                 if isTraining {
                     ToolbarItem(placement: .topBarLeading) {
@@ -125,6 +128,8 @@ struct ActiveSessionView: View {
                                 } icon: {
                                     Image(systemName: "heart.fill")
                                 }
+                                // A bar shows only the symbol otherwise.
+                                .labelStyle(.titleAndIcon)
                                 .foregroundStyle(heartRateStatusColor)
                                 .accessibilityLabel("Heart rate")
                                 .accessibilityValue("\(Int(heartRate.rounded())) beats per minute")

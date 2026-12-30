@@ -17,7 +17,7 @@ demonstrates it.
   that number. The pad has the values that count next to it: the last set, last time, the target.
   A calculator is behind one key. A logged set opens the same pad to correct it, also in history;
   there it can be removed, with an undo. An emptied number is never replaced by the old one: ✓ is
-  off and a line says why. Nothing asks for a confirmation, except more than 200 reps, once.
+  off and a line says why. Nothing asks for a confirmation.
 - **Rest rule**: nothing the athlete performs auto-starts. Rest is the one exception — it
   auto-runs (countdown + prescribed stretch + skip), because a strength day's between-round
   limbering stretch is structurally an `.exercise` activity rendered inline as the rest row
@@ -71,7 +71,8 @@ demonstrates it.
   a persisted home mode. One screen serves the whole flow — `WorkoutConfigureView(date:)`: today
   gets the pre-start extras (recovery preference, Start). Choices are saved as they are made, and
   Back leaves; "Use the program's own exercises" undoes them. Upcoming-day rows push the dated `WorkoutDetailView`
-  (`.upcomingWorkoutDay`), which drops Start for future days and dates its Configure push; a
+  (`.upcomingWorkoutDay`), which dates its Configure push; started before its date, the workout
+  keeps the exercises picked for that date. A
   customized day's row shows a small `slider.horizontal.3` marker and the configured exercises
   come through resolution itself, not a special render path.
 
