@@ -370,7 +370,7 @@ struct RootView: View {
                 pairingTitle = "Connected"
                 pairingNotice = "This phone is connected to \(LaptopPairing.shared.computer ?? "your computer")."
             } else if case .failed(let reason) = LaptopPairing.shared.progress {
-                pairingTitle = "Not connected"
+                pairingTitle = LaptopPairing.shared.failureTitle
                 pairingNotice = reason
             }
         }

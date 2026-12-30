@@ -49,10 +49,10 @@ public enum CompletedWorkoutProgressEngine {
             return CompletedExerciseProgress(
                 exerciseID: current.exerciseID,
                 exerciseName: current.exerciseName,
-                actualText: current.displayResultText(unit: unit, decimals: 0),
+                actualText: current.displayResultText(unit: unit),
                 targetText: snapshot.map(targetText),
                 targetResultText: snapshot.map { targetResult(snapshot: $0, actual: current) },
-                previousText: previous?.displayResultText(unit: unit, decimals: 0),
+                previousText: previous?.displayResultText(unit: unit),
                 progressText: comparison.text,
                 outcome: comparison.outcome
             )
@@ -128,14 +128,14 @@ public enum CompletedWorkoutProgressEngine {
         if currentAssistance > 0 || priorAssistance > 0 {
             let delta = priorAssistance - currentAssistance
             if delta > 0, current.reps >= previous.reps {
-                return ("\(Format.compact(delta)) \(unit.label) less assistance", .improved)
+                return ("\(Format.weight(delta)) \(unit.label) less assistance", .improved)
             }
         }
         let currentLoad = current.totalLoad(in: unit)
         let priorLoad = previous.totalLoad(in: unit)
         if currentLoad > priorLoad, current.reps >= previous.reps {
             let held = current.isDurationBased ? "for the same time or longer" : "at the same or more reps"
-            return ("+\(Format.compact(currentLoad - priorLoad)) \(unit.label) \(held)", .improved)
+            return ("+\(Format.weight(currentLoad - priorLoad)) \(unit.label) \(held)", .improved)
         }
         if currentLoad == priorLoad, current.reps > previous.reps {
             return ("+\(current.reps - previous.reps) \(current.effortLabel) at the same load", .improved)
@@ -156,14 +156,14 @@ public enum CompletedWorkoutProgressEngine {
         if let load = snapshot.loadValue {
             if snapshot.loadFieldID == SessionTargetSnapshot.relativeExternalLoadFieldID {
                 if load < 0 {
-                    parts.append("assist \(Format.compact(abs(load))) \(loadUnit)")
+                    parts.append("assist \(Format.weight(abs(load))) \(loadUnit)")
                 } else if load > 0 {
-                    parts.append("added \(Format.compact(load)) \(loadUnit)")
+                    parts.append("added \(Format.weight(load)) \(loadUnit)")
                 } else {
                     parts.append("bodyweight")
                 }
             } else {
-                parts.append("\(Format.compact(load)) \(loadUnit)")
+                parts.append("\(Format.weight(load)) \(loadUnit)")
             }
         }
         if let effort = snapshot.effortValue {
@@ -178,17 +178,17 @@ public enum CompletedWorkoutProgressEngine {
             if snapshot.loadFieldID == SessionTargetSnapshot.relativeExternalLoadFieldID {
                 let actualExternal = actual.totalLoad(in: targetUnit) - actual.assistanceLoad(in: targetUnit)
                 if actualExternal < targetLoad {
-                    return "Used \(Format.compact(targetLoad - actualExternal)) less relative load than target"
+                    return "Used \(Format.weight(targetLoad - actualExternal)) less relative load than target"
                 }
             } else {
                 let actualLoad = snapshot.loadFieldID.flatMap { fieldID in
                     actual.fields.first { $0.id == fieldID }?.weightValue?.value(in: targetUnit)
                 } ?? actual.totalLoad(in: targetUnit)
                 if snapshot.loadFieldID == LoggedSetField.assistanceLoadID, actualLoad > targetLoad {
-                    return "Used \(Format.compact(actualLoad - targetLoad)) more assistance than target"
+                    return "Used \(Format.weight(actualLoad - targetLoad)) more assistance than target"
                 }
                 if snapshot.loadFieldID != LoggedSetField.assistanceLoadID, actualLoad > 0, actualLoad < targetLoad {
-                    return "Used \(Format.compact(targetLoad - actualLoad)) less load than target"
+                    return "Used \(Format.weight(targetLoad - actualLoad)) less load than target"
                 }
             }
         }

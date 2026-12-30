@@ -210,7 +210,7 @@ public final class HistoryService {
             )
             descriptor.fetchLimit = 1
             guard let last = try? modelContext.fetch(descriptor).first else { return nil }
-            var text = "Last: \(last.displayResultText(unit: .current, decimals: 0))"
+            var text = "Last: \(last.displayResultText(unit: .current))"
             if let entryText = latestEntryBaseline(exerciseID: exerciseID) {
                 text += " — \(entryText)"
             }
@@ -222,7 +222,7 @@ public final class HistoryService {
             )
             descriptor.fetchLimit = 1
             guard let last = try? modelContext.fetch(descriptor).first else { return nil }
-            var text = "Last: \(last.displayResultText(unit: .current, decimals: 0))"
+            var text = "Last: \(last.displayResultText(unit: .current))"
             if last.side != nil {
                 text += " \(last.sideLabel)"
             }

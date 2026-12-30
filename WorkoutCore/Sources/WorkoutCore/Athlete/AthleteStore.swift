@@ -59,6 +59,9 @@ public final class InMemoryAthleteBacking: AthleteBacking, @unchecked Sendable {
 public final class AthleteStore: @unchecked Sendable {
     public static let shared = AthleteStore(backing: UserDefaultsAthleteBacking())
 
+    /// Sent when the unit was changed here or arrived from the computer.
+    public static let unitDidChange = Notification.Name("athleteUnitDidChange")
+
     private let backing: AthleteBacking
     private var revision = 0
     private var held: (generation: Int, state: AthleteState)?
@@ -84,6 +87,9 @@ public final class AthleteStore: @unchecked Sendable {
         backing.save(state)
         held = (SampleData.generation, state)
         revision += 1
+        if state.file.units != before.file.units {
+            NotificationCenter.default.post(name: Self.unitDidChange, object: self)
+        }
     }
 
     public var usualGymID: String? { state.file.usualGym }

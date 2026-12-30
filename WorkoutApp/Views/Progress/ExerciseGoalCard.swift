@@ -144,7 +144,7 @@ private struct ExerciseGoalEditor: View {
         _level = State(initialValue: existing?.level ?? "")
         _effortText = State(initialValue: existing.map { "\($0.effort)" } ?? "")
         let load = existing?.load ?? 0
-        _loadText = State(initialValue: load == 0 ? "" : Format.compact(abs(load)))
+        _loadText = State(initialValue: load == 0 ? "" : Format.weight(abs(load)))
         _mode = State(initialValue: load < 0 ? .assisted : (load > 0 ? .added : .bodyweight))
     }
 

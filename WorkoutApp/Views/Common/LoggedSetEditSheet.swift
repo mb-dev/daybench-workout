@@ -26,7 +26,8 @@ struct LoggedSetEditSheet: View {
     @State private var showingExercisePicker = false
     @State private var saveError: String?
 
-    private let unit = WeightUnit.current
+    /// The unit the numbers here are typed in, also if it changes meanwhile.
+    @State private var unit: WeightUnit
     private let group: LoggedSetEditGroup?
 
     init(
@@ -42,6 +43,7 @@ struct LoggedSetEditSheet: View {
         let unit = WeightUnit.current
         let group = LoggedSetEditGroup(sets: [set] + linkedSets, displayUnit: unit)
         self.group = group
+        _unit = State(initialValue: unit)
         let drafts = group?.editorDrafts(displayUnit: unit) ?? [:]
         let fields = group?.editorFields(drafts: drafts, displayUnit: unit) ?? []
         _selectedFieldID = State(initialValue: fields.first?.id ?? LoggedSetEditFieldID.field(LoggedSetField.repsID))

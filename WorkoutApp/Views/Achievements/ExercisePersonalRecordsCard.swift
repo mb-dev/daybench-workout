@@ -12,13 +12,13 @@ struct ExercisePersonalRecordsCard: View {
                 CardHeader(title: "Your bests")
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
                     if let load = records.heaviestLoad {
-                        MetricCell(label: "Heaviest", value: "\(Format.compact(load)) \(unit.label)")
+                        MetricCell(label: "Heaviest", value: "\(Format.weight(load)) \(unit.label)")
                     }
                     if let strength = records.estimatedStrength {
                         MetricCell(label: "Estimated max", value: "\(Format.compact(strength)) \(unit.label)")
                     }
                     if let assistance = records.leastAssistance {
-                        MetricCell(label: "Least help", value: "\(Format.compact(assistance)) \(unit.label)")
+                        MetricCell(label: "Least help", value: "\(Format.weight(assistance)) \(unit.label)")
                     }
                     if let duration = records.bestControlledDuration {
                         MetricCell(label: "Longest slow set", value: "\(Format.compact(duration, decimals: 1)) sec")
@@ -31,7 +31,7 @@ struct ExercisePersonalRecordsCard: View {
                         .foregroundStyle(Theme.faint)
                     AdaptiveRow {
                         ForEach(records.repRangeLoads) { record in
-                            recordPill("\(record.reps) reps", value: "\(Format.compact(record.load)) \(unit.label)")
+                            recordPill("\(record.reps) reps", value: "\(Format.weight(record.load)) \(unit.label)")
                         }
                     }
                 }
@@ -42,7 +42,7 @@ struct ExercisePersonalRecordsCard: View {
                         .foregroundStyle(Theme.faint)
                     ForEach(records.repsAtLoads) { record in
                         HStack {
-                            Text("\(Format.compact(record.load)) \(unit.label)")
+                            Text("\(Format.weight(record.load)) \(unit.label)")
                                 .sessionMono(11)
                                 .foregroundStyle(Theme.dim)
                             Spacer()

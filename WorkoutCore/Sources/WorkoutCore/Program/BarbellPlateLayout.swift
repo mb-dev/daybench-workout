@@ -40,7 +40,7 @@ public struct BarbellPlateLayout: Equatable, Sendable {
                 let step = Int((plate * 100).rounded())
                 guard step > 0, step <= limit else { continue }
                 // One sleeve takes half of what there is.
-                let most = counts?[Format.compact(plate)].map { $0 / 2 } ?? limit / step
+                let most = WeightRack.plateCount(plate, in: counts).map { $0 / 2 } ?? limit / step
                 var used = [Int](repeating: 0, count: limit + 1)
                 for total in step...limit where !sides[total] && sides[total - step] && used[total - step] < most {
                     sides[total] = true
@@ -102,7 +102,7 @@ public struct BarbellPlateLayout: Equatable, Sendable {
         // What is already on the bar is not there to add again.
         let left = counts.map { counts in
             retainedPlatesPerSide.reduce(into: counts) { left, plate in
-                left[Format.compact(plate)] = left[Format.compact(plate)].map { max(0, $0 - 2) }
+                left[Format.weight(plate)] = WeightRack.plateCount(plate, in: left).map { max(0, $0 - 2) }
             }
         }
         guard let addedPlates = Self.fewestPlates(for: remaining, availablePlates: availablePlates, counts: left) else { return nil }
@@ -146,7 +146,7 @@ public struct BarbellPlateLayout: Equatable, Sendable {
 
             let plate = options[optionIndex]
             let fits = Int(floor((remaining + 0.000_001) / plate))
-            let maximumCount = counts?[Format.compact(plate)].map { min(fits, $0 / 2) } ?? fits
+            let maximumCount = WeightRack.plateCount(plate, in: counts).map { min(fits, $0 / 2) } ?? fits
             for count in stride(from: maximumCount, through: 0, by: -1) {
                 let nextCount = chosen.count + count
                 if nextCount >= best?.count ?? .max { continue }

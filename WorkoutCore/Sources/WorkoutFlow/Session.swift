@@ -363,7 +363,7 @@ public class LoggedSet {
     }
     public func relativeStrengthLoad(in unit: WeightUnit, bodyWeight: LoggedWeight?) -> Double? { scoring.relativeStrengthLoad(in: unit, bodyWeight: bodyWeight) }
     public func percentOfBodyweightSingle(bodyWeight: LoggedWeight?) -> Double? { scoring.percentOfBodyweightSingle(bodyWeight: bodyWeight) }
-    public func loadDisplay(unit: WeightUnit, decimals: Int = 0) -> String { scoring.loadDisplay(unit: unit, decimals: decimals) }
-    public func resultDisplay(unit: WeightUnit, decimals: Int = 0) -> String { scoring.resultDisplay(unit: unit, decimals: decimals) }
+    public func loadDisplay(unit: WeightUnit) -> String { scoring.loadDisplay(unit: unit) }
+    public func resultDisplay(unit: WeightUnit) -> String { scoring.resultDisplay(unit: unit) }
     public func splitLoadDisplay() -> String? { scoring.splitLoadDisplay() }
 }

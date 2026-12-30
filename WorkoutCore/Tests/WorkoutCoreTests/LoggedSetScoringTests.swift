@@ -39,7 +39,7 @@ final class LoggedSetScoringTests: XCTestCase {
             ]
         )
 
-        XCTAssertEqual(scoring.resultDisplay(unit: .lbs, decimals: 0), "50 lb x 30 sec")
+        XCTAssertEqual(scoring.resultDisplay(unit: .lbs), "50 lb x 30 sec")
         XCTAssertFalse(scoring.contributesToStrengthProgress)
         XCTAssertTrue(scoring.contributesToLoadedDurationProgress)
         XCTAssertEqual(scoring.loadDurationScoreKgSeconds, LoggedWeight(value: 50, unit: .lbs).value(in: .kg) * 30, accuracy: 0.01)
@@ -58,7 +58,7 @@ final class LoggedSetScoringTests: XCTestCase {
         XCTAssertFalse(scoring.contributesToStrengthProgress)
         XCTAssertFalse(scoring.contributesToLoadedDurationProgress)
         XCTAssertTrue(scoring.contributesToHardSetVolume)
-        XCTAssertEqual(scoring.resultDisplay(unit: .lbs, decimals: 0), "45 sec")
+        XCTAssertEqual(scoring.resultDisplay(unit: .lbs), "45 sec")
     }
 
     func testBodyweightStrengthUsesBodyWeightInsteadOfAddedLoadOnly() throws {
@@ -97,7 +97,7 @@ final class LoggedSetScoringTests: XCTestCase {
         XCTAssertEqual(scoring.totalLoad(in: .kg), 0, accuracy: 0.01)
         XCTAssertEqual(scoring.assistanceLoad(in: .kg), 25, accuracy: 0.01)
         XCTAssertEqual(try XCTUnwrap(scoring.relativeStrengthLoad(in: .kg, bodyWeight: LoggedWeight(value: 80, unit: .kg))), 55, accuracy: 0.01)
-        XCTAssertEqual(scoring.resultDisplay(unit: .kg, decimals: 0), "assist 25 kg x 8 reps")
+        XCTAssertEqual(scoring.resultDisplay(unit: .kg), "assist 25 kg x 8 reps")
     }
 
     func testDisplayPillsUseCanonicalSplitLoadAndAssistanceGrammar() {
@@ -110,9 +110,9 @@ final class LoggedSetScoringTests: XCTestCase {
             ]
         )
 
-        XCTAssertEqual(keiser.resultDisplay(unit: .lbs, decimals: 0), "50 lb x 5 reps")
+        XCTAssertEqual(keiser.resultDisplay(unit: .lbs), "50 lb x 5 reps")
         XCTAssertEqual(keiser.splitLoadDisplay(), "Iron 20 lb + Air 30 lb")
-        XCTAssertEqual(keiser.displayPills(unit: .lbs, decimals: 0), [
+        XCTAssertEqual(keiser.displayPills(unit: .lbs), [
             LoggedSetDisplayPill(id: LoggedSetField.totalLoadID, label: "load", value: "50 lb", isPlaceholder: false),
             LoggedSetDisplayPill(id: "split-load", label: "split", value: "Iron 20 lb + Air 30 lb", isPlaceholder: false),
             LoggedSetDisplayPill(id: LoggedSetField.repsID, label: "reps", value: "5", isPlaceholder: false),
@@ -126,8 +126,8 @@ final class LoggedSetScoringTests: XCTestCase {
             ]
         )
 
-        XCTAssertEqual(assisted.resultDisplay(unit: .lbs, decimals: 0), "assist 40 lb x 5 reps")
-        XCTAssertEqual(assisted.displayPills(unit: .lbs, decimals: 0), [
+        XCTAssertEqual(assisted.resultDisplay(unit: .lbs), "assist 40 lb x 5 reps")
+        XCTAssertEqual(assisted.displayPills(unit: .lbs), [
             LoggedSetDisplayPill(id: LoggedSetField.assistanceLoadID, label: "assist", value: "40 lb", isPlaceholder: false),
             LoggedSetDisplayPill(id: LoggedSetField.repsID, label: "reps", value: "5", isPlaceholder: false),
         ])
@@ -154,7 +154,7 @@ final class LoggedSetScoringTests: XCTestCase {
         XCTAssertEqual(scoring.assistanceLoad(in: .kg), 0, accuracy: 0.01)
         XCTAssertEqual(scoring.totalLoad(in: .kg), 25, accuracy: 0.01, "graduated added weight is real load, not hidden")
         XCTAssertEqual(try XCTUnwrap(scoring.relativeStrengthLoad(in: .kg, bodyWeight: LoggedWeight(value: 80, unit: .kg))), 105, accuracy: 0.01, "bodyweight + added, one continuous line")
-        XCTAssertEqual(scoring.resultDisplay(unit: .kg, decimals: 0), "25 kg x 8 reps")
+        XCTAssertEqual(scoring.resultDisplay(unit: .kg), "25 kg x 8 reps")
     }
 
     /// Ring Pull-Up, Feet-Assisted has no quantifiable assistance field

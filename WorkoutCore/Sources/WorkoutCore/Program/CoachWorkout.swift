@@ -300,7 +300,7 @@ public extension CoachWorkout {
                 }
                 if !fits {
                     let names = moves.map(\.name).joined(separator: ", ")
-                    throw refuse(.loadNotAtGym, "\(target.name) cannot load \(Format.compact(load.value)) \(load.unit.label) for \(names) (\(place)).")
+                    throw refuse(.loadNotAtGym, "\(target.name) cannot load \(Format.weight(load.value)) \(load.unit.label) for \(names) (\(place)).")
                 }
             }
         }

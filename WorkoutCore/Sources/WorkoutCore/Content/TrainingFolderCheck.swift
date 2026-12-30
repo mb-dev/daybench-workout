@@ -136,7 +136,7 @@ public struct TrainingFolderCheck {
                         if !fits {
                             problems.append(
                                 "week-plans/\(name).json: \(gym.name) cannot load "
-                                    + "\(Format.compact(load.value)) \(load.unit.label) for \(slotID)."
+                                    + "\(Format.weight(load.value)) \(load.unit.label) for \(slotID)."
                             )
                         }
                     }

@@ -239,7 +239,7 @@ private func roundLine(plan: SessionPlan, round: WorkoutRound) -> String {
         guard let exerciseID = item.exerciseID, let set = setsByExerciseID[exerciseID]?.first else {
             return "\(item.exerciseName ?? "") not logged"
         }
-        return "\(item.exerciseName ?? "") \(set.resultDisplay(unit: .current, decimals: 0))"
+        return "\(item.exerciseName ?? "") \(set.resultDisplay(unit: .current))"
     }
     return "- Round \(round.roundNumber): " + stationResults.joined(separator: " · ")
 }
@@ -257,7 +257,7 @@ private func exerciseLine(exercise spec: Exercise, setCount: Int, entries: [Logg
     if spec.tracksWeight {
         let matchingSets = loggedSets.filter { $0.exerciseID == spec.id && !$0.isTempoEntry }
         if let lastSet = matchingSets.last {
-            loggedParts.append("\(lastSet.resultDisplay(unit: .current, decimals: 0)) × \(matchingSets.count) round\(matchingSets.count == 1 ? "" : "s")")
+            loggedParts.append("\(lastSet.resultDisplay(unit: .current)) × \(matchingSets.count) round\(matchingSets.count == 1 ? "" : "s")")
         }
     }
     if !matchingEntries.isEmpty {

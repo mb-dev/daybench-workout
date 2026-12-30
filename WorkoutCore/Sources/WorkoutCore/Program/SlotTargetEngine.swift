@@ -360,19 +360,19 @@ public enum SlotTargetEngine {
 
         if input.loadDirection == .lessIsProgress {
             guard let assist = target.loadValue else { return "beat \(effortText)" }
-            return "assist \(Format.compact(assist)) \(input.loadUnitLabel) × \(effortText)"
+            return "assist \(Format.weight(assist)) \(input.loadUnitLabel) × \(effortText)"
         }
 
         switch input.kind {
         case .rangedEffort:
             if let load = target.loadValue {
-                let targetText = "\(Format.compact(load))×\(Format.compact(effort))"
+                let targetText = "\(Format.weight(load))×\(Format.compact(effort))"
                 return marksLogbookAttempt ? "beat \(targetText)" : targetText
             }
             return effortText
         case .directEffort:
             if let load = target.loadValue {
-                return "\(Format.compact(load)) \(input.loadUnitLabel) × \(effortText)"
+                return "\(Format.weight(load)) \(input.loadUnitLabel) × \(effortText)"
             }
             return effortText
         }

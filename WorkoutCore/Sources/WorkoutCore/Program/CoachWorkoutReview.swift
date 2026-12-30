@@ -39,7 +39,7 @@ public enum CoachWorkoutReview {
                   let exerciseID = item.exerciseID, let move = lookup(exerciseID),
                   seen.insert("\(exerciseID)|\(fieldID)|\(load.value)|\(load.unit.rawValue)").inserted
             else { continue }
-            let text = "\(move.name) \(Format.compact(load.value)) \(load.unit.label)"
+            let text = "\(move.name) \(Format.weight(load.value)) \(load.unit.label)"
             if let last = lastLogged[exerciseID]?[fieldID], last.value > 0 {
                 let now = load.unit.toKg(load.value)
                 let before = last.unit.toKg(last.value)
@@ -48,7 +48,7 @@ public enum CoachWorkoutReview {
                     ? (before - now) / before
                     : (now - before) / before
                 if harder > 0.1001 {
-                    warnings.append("\(text) is more than 10% harder than the last logged \(Format.compact(last.value)) \(last.unit.label).")
+                    warnings.append("\(text) is more than 10% harder than the last logged \(Format.weight(last.value)) \(last.unit.label).")
                 }
             }
             if let options = gym.loadOptions(for: move, fieldID: fieldID, unit: load.unit),
@@ -96,7 +96,7 @@ public enum CoachWorkoutReview {
             if case .restPause(_, let total, _) = item.prescription { line += " · rest-pause total \(RangeText.text(total))" }
             if let seconds = move?.durationSeconds, item.prescription == .timed { line += " · \(seconds / 60) min \(seconds % 60)s" }
             if let load = item.prescribedLoad {
-                line += " · \(load.field) \(Format.compact(load.value)) \(load.unit.label)"
+                line += " · \(load.field) \(Format.weight(load.value)) \(load.unit.label)"
             } else if item.role == .work, move?.load.isEmpty == false {
                 line += " · weight from the log"
             }

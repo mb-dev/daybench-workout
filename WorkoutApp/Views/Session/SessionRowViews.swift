@@ -217,7 +217,7 @@ struct ExerciseRowView: View {
             ForEach(Array(layout.leftPlates.enumerated()), id: \.offset) { _, plate in
                 plateChip(plate)
             }
-            Text("\(Format.compact(layout.barWeight)) \(unit.label) bar")
+            Text("\(Format.weight(layout.barWeight)) \(unit.label) bar")
                 .sessionMono(13, weight: .bold)
                 .foregroundStyle(Theme.ink)
                 .padding(.horizontal, 6)
@@ -234,7 +234,7 @@ struct ExerciseRowView: View {
     }
 
     private func plateChip(_ plate: Double) -> some View {
-        Text(Format.compact(plate))
+        Text(Format.weight(plate))
             .sessionMono(13, weight: .bold)
             .foregroundStyle(Theme.ink)
             .frame(minWidth: 18)
@@ -245,9 +245,9 @@ struct ExerciseRowView: View {
     }
 
     private func plateLayoutAccessibilityValue(_ layout: BarbellPlateLayout) -> String {
-        let plates = layout.platesPerSide.map { Format.compact($0) }.joined(separator: ", ")
+        let plates = layout.platesPerSide.map { Format.weight($0) }.joined(separator: ", ")
         let perSide = plates.isEmpty ? "no plates" : "\(plates) on each side"
-        return "\(Format.compact(layout.totalWeight)) \(unit.spokenName) in all, bar \(Format.compact(layout.barWeight)), \(perSide)"
+        return "\(Format.weight(layout.totalWeight)) \(unit.spokenName) in all, bar \(Format.weight(layout.barWeight)), \(perSide)"
     }
 
     /// The weight and reps of the current set, read at arm's length. Each

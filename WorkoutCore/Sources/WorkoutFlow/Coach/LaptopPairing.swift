@@ -27,6 +27,9 @@ public final class LaptopPairing {
     }
 
     private var paired: Paired?
+    /// The heading for a link that failed. A phone that is connected stays
+    /// connected, so it never says otherwise.
+    public private(set) var failureTitle = "Not connected"
     public private(set) var progress = Progress.idle
     /// The computer no longer accepts this phone's token.
     public var needsPairing = false
@@ -94,7 +97,14 @@ public final class LaptopPairing {
             progress = .idle
             return true
         case 403:
-            return fail("That link was already used or is too old. Make a new one on your computer.")
+            let refused = "That link was already used or is too old."
+            guard let computer, !needsPairing else { return fail("\(refused) Make a new one on your computer.") }
+            return fail(
+                link.server == server
+                    ? "\(refused) This phone is still connected to \(computer)."
+                    : "\(refused) Make a new one on that computer. This phone is still connected to \(computer).",
+                title: "Link already used"
+            )
         case 500...:
             linkToRetry = link
             return fail("The computer answered \(response.statusCode). Try again.")
@@ -121,7 +131,8 @@ public final class LaptopPairing {
         if case .failed = progress { progress = .idle }
     }
 
-    private func fail(_ reason: String) -> Bool {
+    private func fail(_ reason: String, title: String? = nil) -> Bool {
+        failureTitle = title ?? (paired == nil || needsPairing ? "Not connected" : "Could not use that link")
         progress = .failed(reason)
         return false
     }

@@ -59,10 +59,10 @@ public struct ExerciseGoal: Codable, Equatable, Sendable, Identifiable {
         case .effort:
             return ""
         case .load:
-            return value == 0 ? "bodyweight" : "\(Format.compact(value)) \(unit.label)"
+            return value == 0 ? "bodyweight" : "\(Format.weight(value)) \(unit.label)"
         case .bodyweight:
-            if value < 0 { return "assist \(Format.compact(-value)) \(unit.label)" }
-            if value > 0 { return "+\(Format.compact(value)) \(unit.label)" }
+            if value < 0 { return "assist \(Format.weight(-value)) \(unit.label)" }
+            if value > 0 { return "+\(Format.weight(value)) \(unit.label)" }
             return "bodyweight"
         }
     }
@@ -131,7 +131,7 @@ public extension ExerciseGoal {
         }
         return ExerciseGoalStatus(
             reachedOn: nil,
-            detail: "Best for \(effort)+ \(effortLabel): \(loadText(best.load)) · \(Format.compact(load - best.load)) \(unit.label) to go",
+            detail: "Best for \(effort)+ \(effortLabel): \(loadText(best.load)) · \(Format.weight(load - best.load)) \(unit.label) to go",
             fraction: kind == .load && load > 0 ? min(max(best.load / load, 0), 1) : nil
         )
     }

@@ -589,7 +589,7 @@ public extension SessionEngine {
                 return [ExerciseRowModel.PillModel(
                     id: LoggedSetField.assistanceLoadID,
                     label: "load",
-                    value: "assist \(Format.compact(assistance)) \(WeightUnit.current.label)",
+                    value: "assist \(Format.weight(assistance)) \(WeightUnit.current.label)",
                     isPlaceholder: false
                 )]
             }
@@ -597,7 +597,7 @@ public extension SessionEngine {
                 return [ExerciseRowModel.PillModel(
                     id: LoggedSetField.totalLoadID,
                     label: "load",
-                    value: "added \(Format.compact(added)) \(WeightUnit.current.label)",
+                    value: "added \(Format.weight(added)) \(WeightUnit.current.label)",
                     isPlaceholder: false
                 )]
             }
@@ -607,7 +607,7 @@ public extension SessionEngine {
                 return [ExerciseRowModel.PillModel(
                     id: LoggedSetField.assistanceLoadID,
                     label: "load",
-                    value: "assist \(Format.compact(load)) \(WeightUnit.current.label)",
+                    value: "assist \(Format.weight(load)) \(WeightUnit.current.label)",
                     isPlaceholder: false
                 )]
             }
@@ -617,7 +617,7 @@ public extension SessionEngine {
                 return [ExerciseRowModel.PillModel(
                     id: LoggedSetField.totalLoadID,
                     label: "load",
-                    value: "added \(Format.compact(load)) \(WeightUnit.current.label)",
+                    value: "added \(Format.weight(load)) \(WeightUnit.current.label)",
                     isPlaceholder: false
                 )]
             }
@@ -662,8 +662,8 @@ public extension SessionEngine {
                 id: field.id,
                 label: field.label,
                 value: enteredValue > 0
-                    ? "\(Format.compact(enteredValue)) \(field.unit.label(for: exercise))"
-                    : suggestedValue.map { "\(Format.compact($0)) \(field.unit.label(for: exercise))" } ?? "—",
+                    ? "\(Format.weight(enteredValue)) \(field.unit.label(for: exercise))"
+                    : suggestedValue.map { "\(Format.weight($0)) \(field.unit.label(for: exercise))" } ?? "—",
                 isPlaceholder: enteredValue <= 0 && suggestedValue == nil
             ))
         }
@@ -752,7 +752,7 @@ public extension SessionEngine {
     /// A finished strength row's pills, read from the persisted set so an
     /// edit made after the round closed shows immediately.
     private func loggedStationPills(from set: LoggedSet) -> [ExerciseRowModel.PillModel] {
-        set.displayPills(unit: .current, decimals: 1)
+        set.displayPills(unit: .current)
     }
 
     private func tempoReadout(item: PlannedItem, exercise: Exercise?) -> ExerciseRowModel.TempoReadout? {

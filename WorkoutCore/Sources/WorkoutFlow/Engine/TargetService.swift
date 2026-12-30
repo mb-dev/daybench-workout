@@ -82,9 +82,37 @@ public final class TargetService {
 
     public func target(for item: PlannedItem, exercise: Exercise?) -> SlotTarget {
         if let prescribed = prescribedTarget(for: item, exercise: exercise) { return prescribed }
-        let computed = logbookTarget(for: item, exercise: exercise)
+        let computed = loadableAfterConversion(logbookTarget(for: item, exercise: exercise), for: item, exercise: exercise)
         guard computed.loadValue == nil, computed.effortValue == nil else { return computed }
         return coachTarget(for: item, exercise: exercise) ?? computed
+    }
+
+    /// A last weight logged in the other unit converts to one no plates or
+    /// stack make (100 lb is 45.4 kg): the nearest step instead.
+    private func loadableAfterConversion(_ target: SlotTarget, for item: PlannedItem, exercise: Exercise?) -> SlotTarget {
+        guard let load = target.loadValue, load > 0, let exerciseID = item.exerciseID,
+              let fieldID = target.loadFieldID ?? primaryLoadField(for: item, exercise: exercise)?.id,
+              let source = history.lastExposure(exerciseID: exerciseID)
+                ?? exercise.flatMap({ history.bestPatternCandidate(patternID: $0.patternID)?.set }),
+              source.fields.contains(where: { $0.weightValue.map { $0.value > 0 && $0.unit != .current } ?? false })
+        else { return target }
+        var target = target
+        target.loadValue = loadable(load, field: fieldID, for: item, exercise: exercise, unit: .current)
+        return target
+    }
+
+    /// The nearest weight that can be loaded for a field: one the gym has,
+    /// else a whole step.
+    func loadable(
+        _ value: Double, field fieldID: String, for item: PlannedItem, exercise: Exercise?, unit: WeightUnit
+    ) -> Double {
+        guard value > 0 else { return value }
+        if let exercise, let options = gym().loadOptions(for: exercise, fieldID: fieldID, unit: unit), !options.isEmpty {
+            return LoadOptionSelector.nearest(to: value, options: options)
+        }
+        let fields = loadFields(for: item, exercise: exercise) + (exercise?.progressionOptions.compactMap(\.load) ?? [])
+        let step = max(fields.first { $0.id == fieldID }?.step ?? 2.5, 0.5)
+        return max((value / step).rounded(), 1) * step
     }
 
     /// The coach's suggested load as a target: that load at the bottom of
@@ -250,10 +278,10 @@ public final class TargetService {
             guard let effort = target.effortValue else { return "" }
             let prefix = isLogbookAttempt(item, target) ? "beat " : ""
             if target.loadFieldID == LoggedSetField.assistanceLoadID, let load = target.loadValue {
-                return "\(prefix)assist \(Format.compact(load)) \(WeightUnit.current.label) × \(Format.compact(effort)) reps"
+                return "\(prefix)assist \(Format.weight(load)) \(WeightUnit.current.label) × \(Format.compact(effort)) reps"
             }
             if target.loadFieldID == LoggedSetField.totalLoadID, let load = target.loadValue {
-                return "\(prefix)added \(Format.compact(load)) \(WeightUnit.current.label) × \(Format.compact(effort)) reps"
+                return "\(prefix)added \(Format.weight(load)) \(WeightUnit.current.label) × \(Format.compact(effort)) reps"
             }
             return "\(prefix)bodyweight × \(Format.compact(effort)) reps"
         }
@@ -348,7 +376,7 @@ public final class TargetService {
         return TargetEntryReference(
             id: id,
             label: label,
-            detail: "\(set.displayResultText(unit: .current, decimals: 0))\(variationText)",
+            detail: "\(set.displayResultText(unit: .current))\(variationText)",
             loads: loads,
             effort: Double(set.reps),
             firstSetEffort: set.fields.first { $0.id == LoggedSetField.firstSetRepsID }?.numberValue,

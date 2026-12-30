@@ -507,11 +507,11 @@ struct WorkoutSessionDetailView: View {
     }
 
     private func completedPills(for set: LoggedSet) -> [ExerciseRowModel.PillModel] {
-        set.displayPills(unit: unit, decimals: 0)
+        set.displayPills(unit: unit)
     }
 
     private func completedTechniqueSubtitle(for set: LoggedSet) -> String {
-        var parts = [set.displayResultText(unit: unit, decimals: 0)]
+        var parts = [set.displayResultText(unit: unit)]
         parts.append(contentsOf: set.techniqueDetailTexts)
         return parts.joined(separator: " · ")
     }

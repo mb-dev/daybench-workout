@@ -278,10 +278,16 @@ public struct WeightRack: Codable, Equatable, Sendable, Identifiable {
             sizes.insert(size)
             if counted.count == 2 {
                 guard let count = Int(counted[1]), count > 0 else { return nil }
-                counts[Format.compact(size)] = count
+                counts[Format.weight(size)] = count
             }
         }
         return (sizes.sorted(), counts)
+    }
+
+    /// How many of a size there are, where that is written down. Files
+    /// saved earlier have a 1.25 plate under "1.2".
+    static func plateCount(_ size: Double, in counts: [String: Int]?) -> Int? {
+        counts?[Format.weight(size)] ?? counts?[Format.compact(size)]
     }
 
     public static func text(sizes: [Double], counts: [String: Int]?) -> String {
@@ -290,21 +296,21 @@ public struct WeightRack: Codable, Equatable, Sendable, Identifiable {
         var index = 0
         while index < sorted.count {
             var end = index
-            if index + 1 < sorted.count, counts?[Format.compact(sorted[index])] == nil {
+            if index + 1 < sorted.count, plateCount(sorted[index], in: counts) == nil {
                 let step = sorted[index + 1] - sorted[index]
                 while end + 1 < sorted.count, abs(sorted[end + 1] - sorted[end] - step) < 0.001,
-                      counts?[Format.compact(sorted[end + 1])] == nil {
+                      plateCount(sorted[end + 1], in: counts) == nil {
                     end += 1
                 }
                 // Five or more in a row read better as a range.
                 if end - index >= 4 {
-                    parts.append("\(Format.compact(sorted[index]))-\(Format.compact(sorted[end])) by \(Format.compact(step))")
+                    parts.append("\(Format.weight(sorted[index]))-\(Format.weight(sorted[end])) by \(Format.weight(step))")
                     index = end + 1
                     continue
                 }
             }
-            let size = Format.compact(sorted[index])
-            parts.append(counts?[size].map { "\(size)x\($0)" } ?? size)
+            let size = Format.weight(sorted[index])
+            parts.append(plateCount(sorted[index], in: counts).map { "\(size)x\($0)" } ?? size)
             index += 1
         }
         return parts.joined(separator: ", ")

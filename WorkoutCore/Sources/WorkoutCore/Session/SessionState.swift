@@ -14,7 +14,8 @@ public enum EntryStatus: String, Codable, Sendable {
 /// One planned item's live/logged values — everything the athlete can
 /// enter for it, plus its status and (for tempo items) the runner state.
 public struct EntryState: Codable, Sendable, Equatable {
-    /// Load field values keyed by field ID, in the field's own unit.
+    /// Load field values keyed by field ID, in the field's own unit
+    /// (`SessionState.loadUnit` for a field that names none).
     public var loads: [String: Double] = [:]
     public var effort: Double = 0
     /// A per-side stopwatch hold's two runs, left first. `effort` becomes
@@ -155,6 +156,9 @@ public struct SessionState: Codable, Sendable, Equatable {
     /// Seconds the athlete added to (or took from) the running rest. Not in
     /// states saved by older builds.
     public var restAdjustmentSeconds: Int?
+    /// The unit of the entries' loads, for every field that names none. Not
+    /// in states saved by older builds.
+    public var loadUnit: WeightUnit?
     /// When this copy was written; set on stored copies only. Dates work a
     /// killed app left unfinished.
     public var savedAt: Date?

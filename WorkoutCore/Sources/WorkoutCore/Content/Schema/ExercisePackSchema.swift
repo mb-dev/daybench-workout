@@ -70,8 +70,8 @@ public struct ExerciseFileDTO: Codable, Equatable, Sendable {
 
 /// A load field by semantic name — `"total"`, `"added"`, `"iron"`,
 /// `"air"`, `"assistance"` — mapping to the `ExerciseLoadInput`
-/// factories. Unit is deliberately NOT in the file: it resolves to
-/// `WeightUnit.current` at decode, preserving locale behavior.
+/// factories. Unit is deliberately NOT in the file: such a field
+/// follows the unit in use.
 public struct LoadFieldDTO: Codable, Equatable, Sendable {
     public var field: String
     public var step: Double?

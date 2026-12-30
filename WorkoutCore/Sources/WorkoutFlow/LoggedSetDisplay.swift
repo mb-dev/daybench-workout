@@ -43,14 +43,14 @@ public extension LoggedSet {
     /// strength rows delegate to `LoggedSetScoring.resultDisplay`; tempo
     /// rows keep their target denominator while reusing the same canonical
     /// load component.
-    func displayResultText(unit: WeightUnit, decimals: Int = 0) -> String {
+    func displayResultText(unit: WeightUnit) -> String {
         let scoring = LoggedSetScoring(exerciseID: exerciseID, fields: fields)
         guard isTempoEntry else {
-            return scoring.resultDisplay(unit: unit, decimals: decimals)
+            return scoring.resultDisplay(unit: unit)
         }
 
         var parts: [String] = []
-        if let load = scoring.loadComponentDisplay(unit: unit, decimals: decimals) {
+        if let load = scoring.loadComponentDisplay(unit: unit) {
             parts.append(load)
         }
         parts.append("\(techniqueRepsText) reps")
@@ -63,14 +63,12 @@ public extension LoggedSet {
     /// a `LoggedSet` concern, not pure scoring.
     func displayPills(
         unit: WeightUnit,
-        decimals: Int = 0,
         placeholder: String = "—"
     ) -> [ExerciseRowModel.PillModel] {
         let placeholderLoad = placeholderLoadField(displayUnit: unit)
         return LoggedSetScoring(exerciseID: exerciseID, fields: fields)
             .displayPills(
                 unit: unit,
-                decimals: decimals,
                 placeholder: placeholder,
                 placeholderLoadID: placeholderLoad?.id,
                 placeholderLoadLabel: placeholderLoad?.label

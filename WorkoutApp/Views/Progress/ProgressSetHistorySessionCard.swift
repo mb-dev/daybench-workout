@@ -90,7 +90,7 @@ struct SetHistoryCard: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 WrapRow {
-                    Text("\(setName(round)) · \(set.displayResultText(unit: unit, decimals: 0))")
+                    Text("\(setName(round)) · \(set.displayResultText(unit: unit))")
                         .font(.subheadline)
                         .foregroundStyle(Theme.ink)
                     if let sideChip = set.techniqueSideChip {

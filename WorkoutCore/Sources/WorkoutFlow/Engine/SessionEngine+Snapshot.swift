@@ -225,7 +225,7 @@ public extension SessionEngine {
         if let layout = row.barbellPlateLayout {
             plates = layout.platesPerSide.isEmpty
                 ? "bar only"
-                : layout.platesPerSide.map { Format.compact($0) }.joined(separator: " + ") + " per side"
+                : layout.platesPerSide.map { Format.weight($0) }.joined(separator: " + ") + " per side"
         }
 
         return WatchSessionCard.Line(

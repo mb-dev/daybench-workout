@@ -158,7 +158,7 @@ struct WeightRackEditor: View {
         self.onSave = onSave
         _rack = State(initialValue: rack)
         _sizes = State(initialValue: WeightRack.text(sizes: rack.sizes, counts: rack.counts))
-        _bar = State(initialValue: rack.bar.map { Format.compact($0) } ?? "")
+        _bar = State(initialValue: rack.bar.map { Format.weight($0) } ?? "")
         _lifts = State(initialValue: rack.exerciseIds ?? [])
     }
 

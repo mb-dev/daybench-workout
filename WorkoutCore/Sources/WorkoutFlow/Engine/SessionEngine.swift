@@ -137,6 +137,7 @@ public final class SessionEngine {
     public let regularRestSeconds = 60
 
     public let gyms: GymStore
+    @ObservationIgnored nonisolated(unsafe) private var unitObserver: (any NSObjectProtocol)?
     /// The gym of a plan that is starting, before it is the session's state.
     private var startingGymID: String?
 
@@ -163,6 +164,21 @@ public final class SessionEngine {
             self.tick()
             self.startTick()
         }
+        // At once, before anything on screen shows the old number with the
+        // new unit.
+        unitObserver = NotificationCenter.default.addObserver(
+            forName: AthleteStore.unitDidChange, object: nil, queue: nil
+        ) { [weak self] _ in
+            if Thread.isMainThread {
+                MainActor.assumeIsolated { self?.followUnit() }
+            } else {
+                Task { @MainActor in self?.followUnit() }
+            }
+        }
+    }
+
+    deinit {
+        unitObserver.map(NotificationCenter.default.removeObserver)
     }
 
     // MARK: - Phase
@@ -299,6 +315,7 @@ public final class SessionEngine {
         }
 
         var newState = SessionState(plan: plan, sessionRowID: session?.id ?? "", startedAt: startDate)
+        newState.loadUnit = .current
         if let firstTimedID = plan.items.lazy.compactMap({ item -> String? in
             item.prescription == .timed ? item.exerciseID : nil
         }).first, let actuals = history.mostRecentTimedActuals(forExerciseID: firstTimedID) {
@@ -618,6 +635,7 @@ public final class SessionEngine {
     /// One engine second: refresh `now`, then let the current step react.
     func tick() {
         now = clock.now()
+        followUnit()
         defer {
             announcer.updateTempoAudio(tempoAudioSchedule)
             onSessionStateChanged?()

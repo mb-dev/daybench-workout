@@ -77,7 +77,7 @@ public extension SessionEngine {
             updated.tempo = tempo
             restored.entries[itemID] = updated
         }
-        state = restored
+        state = inUnitInUse(restored)
         now = clock.now()
         enterCurrentGroup(resumingStartedAt: saved.groupStartedAt)
         startTick()
@@ -147,7 +147,7 @@ public extension SessionEngine {
             isFinalized = live.finalized
             liveWin = live.win
         }
-        state = saved
+        state = inUnitInUse(saved)
         activeSession = session
         groups = StepGroups.groups(for: saved.plan)
         // Nothing here is a step of a running workout: no alerts, no Watch.

@@ -608,7 +608,8 @@ public extension SessionEngine {
         if before.effort > 0, set.reps > 0 { after.effort = Double(set.reps) }
         state[entry: source.id] = after
         copyToFutureWorkItems(in: &state, after: source.id) { future in
-            for (id, value) in after.loads where future.loads[id] == before.loads[id] {
+            for (id, value) in after.loads where future.loads[id] == before.loads[id]
+                || isFilledIn(future.loads[id] ?? 0, from: before.loads[id] ?? 0, field: id, of: source, unit: .current) {
                 future.loads[id] = value
             }
             if future.effort == before.effort { future.effort = after.effort }

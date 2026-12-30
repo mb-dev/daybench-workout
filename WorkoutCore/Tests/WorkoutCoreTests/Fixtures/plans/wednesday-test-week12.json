@@ -62,7 +62,6 @@
           "isOptional" : true,
           "label" : "added",
           "step" : 2.5,
-          "unit" : "lbs",
           "value" : 0
         }
       ],
@@ -206,7 +205,6 @@
           "isOptional" : true,
           "label" : "added",
           "step" : 2.5,
-          "unit" : "lbs",
           "value" : 0
         }
       ],
@@ -350,7 +348,6 @@
           "isOptional" : true,
           "label" : "added",
           "step" : 2.5,
-          "unit" : "lbs",
           "value" : 0
         }
       ],
@@ -494,7 +491,6 @@
           "isOptional" : true,
           "label" : "added",
           "step" : 2.5,
-          "unit" : "lbs",
           "value" : 0
         }
       ],

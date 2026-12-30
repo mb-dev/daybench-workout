@@ -52,6 +52,8 @@ struct EntrySheetView: View {
                 engine.setProgressionOption(optionID, for: item)
             }
         }
+        // What was typed so far is converted with the rest.
+        .onChange(of: WeightUnit.current) { draft = "" }
         .onDisappear {
             engine.setNote(noteText, for: item.id)
         }

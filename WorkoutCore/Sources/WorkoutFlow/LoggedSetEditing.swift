@@ -440,10 +440,10 @@ public extension LoggedSet {
             switch field.kind {
             case .weight:
                 let value = field.weightValue?.value(in: displayUnit) ?? 0
-                drafts[editorID] = value > 0 ? Format.compact(value) : ""
+                drafts[editorID] = value > 0 ? Format.weight(value) : ""
             case .number:
                 let value = field.numberValue ?? 0
-                drafts[editorID] = value > 0 ? Format.compact(value) : ""
+                drafts[editorID] = value > 0 ? Format.weight(value) : ""
             case .text:
                 drafts[editorID] = field.textValue ?? ""
             }

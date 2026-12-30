@@ -176,25 +176,25 @@ public struct LoggedSetScoring: Equatable, Sendable {
         Catalog.bodyweightPlusLoadExerciseIDs.contains(exerciseID)
     }
 
-    public func loadDisplay(unit: WeightUnit, decimals: Int = 0) -> String {
-        LoggedWeight(value: totalLoad(in: unit), unit: unit).display(for: exercise, decimals: decimals)
+    public func loadDisplay(unit: WeightUnit) -> String {
+        LoggedWeight(value: totalLoad(in: unit), unit: unit).display(for: exercise)
     }
 
-    public func loadComponentDisplay(unit: WeightUnit, decimals: Int = 0) -> String? {
+    public func loadComponentDisplay(unit: WeightUnit) -> String? {
         let assistance = assistanceLoad(in: unit)
         if assistance > 0 {
-            return "assist \(LoggedWeight(value: assistance, unit: unit).display(decimals: decimals))"
+            return "assist \(LoggedWeight(value: assistance, unit: unit).display())"
         }
 
         let load = totalLoad(in: unit)
         if load > 0 {
-            return LoggedWeight(value: load, unit: unit).display(for: exercise, decimals: decimals)
+            return LoggedWeight(value: load, unit: unit).display(for: exercise)
         }
         return nil
     }
 
-    public func resultDisplay(unit: WeightUnit, decimals: Int = 0) -> String {
-        if let load = loadComponentDisplay(unit: unit, decimals: decimals) {
+    public func resultDisplay(unit: WeightUnit) -> String {
+        if let load = loadComponentDisplay(unit: unit) {
             return "\(load) x \(effortDisplay)"
         }
         return effortDisplay
@@ -202,7 +202,6 @@ public struct LoggedSetScoring: Equatable, Sendable {
 
     public func displayPills(
         unit: WeightUnit,
-        decimals: Int = 0,
         placeholder: String = "—",
         placeholderLoadID: String? = nil,
         placeholderLoadLabel: String? = nil
@@ -210,7 +209,6 @@ public struct LoggedSetScoring: Equatable, Sendable {
         var pills: [LoggedSetDisplayPill] = []
         if let loadPill = displayLoadPill(
             unit: unit,
-            decimals: decimals,
             placeholder: placeholder,
             placeholderLoadID: placeholderLoadID,
             placeholderLoadLabel: placeholderLoadLabel
@@ -229,7 +227,7 @@ public struct LoggedSetScoring: Equatable, Sendable {
         pills.append(LoggedSetDisplayPill(
             id: LoggedSetField.repsID,
             label: effortLabel,
-            value: effort > 0 ? Format.compact(effort, decimals: decimals) : placeholder,
+            value: effort > 0 ? Format.compact(effort) : placeholder,
             isPlaceholder: effort <= 0
         ))
         return pills
@@ -240,14 +238,13 @@ public struct LoggedSetScoring: Equatable, Sendable {
         guard loadFields.count > 1 else { return nil }
         return loadFields.compactMap { field in
             guard let weight = field.weightValue else { return nil }
-            return "\(field.label) \(weight.display(decimals: 0))"
+            return "\(field.label) \(weight.display())"
         }
         .joined(separator: " + ")
     }
 
     private func displayLoadPill(
         unit: WeightUnit,
-        decimals: Int,
         placeholder: String,
         placeholderLoadID: String?,
         placeholderLoadLabel: String?
@@ -259,7 +256,7 @@ public struct LoggedSetScoring: Equatable, Sendable {
                 return LoggedSetDisplayPill(
                     id: LoggedSetField.assistanceLoadID,
                     label: "assist",
-                    value: LoggedWeight(value: assistance, unit: unit).display(decimals: decimals),
+                    value: LoggedWeight(value: assistance, unit: unit).display(),
                     isPlaceholder: false
                 )
             }
@@ -270,7 +267,7 @@ public struct LoggedSetScoring: Equatable, Sendable {
             return LoggedSetDisplayPill(
                 id: LoggedSetField.totalLoadID,
                 label: loadPillLabel,
-                value: LoggedWeight(value: load, unit: unit).display(for: exercise, decimals: decimals),
+                value: LoggedWeight(value: load, unit: unit).display(for: exercise),
                 isPlaceholder: false
             )
         }

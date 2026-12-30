@@ -344,7 +344,7 @@ struct ExerciseHistoryView: View {
                 .foregroundStyle(Theme.dim)
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
-                Text(set.displayResultText(unit: unit, decimals: 0))
+                Text(set.displayResultText(unit: unit))
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .foregroundStyle(Theme.ink)
@@ -381,7 +381,7 @@ struct ExerciseHistoryView: View {
                         }
                     }
                     Spacer()
-                    Text(entry.displayResultText(unit: unit, decimals: 0))
+                    Text(entry.displayResultText(unit: unit))
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .foregroundStyle(Theme.ink)

@@ -436,7 +436,7 @@ public extension SessionEngine {
     }
 
     private func display(_ value: Double) -> String {
-        value > 0 ? Format.compact(value) : "-"
+        value > 0 ? Format.weight(value) : "-"
     }
 
     private func text(_ value: String) -> String {

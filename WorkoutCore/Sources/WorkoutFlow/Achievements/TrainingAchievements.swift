@@ -210,7 +210,7 @@ public enum LiveTrainingAchievementEngine {
                     kind: .lessAssistance,
                     exerciseID: current.exerciseID,
                     title: "Less assistance",
-                    detail: "\(current.exerciseName) · \(Format.compact(delta)) \(unit.label) less"
+                    detail: "\(current.exerciseName) · \(Format.weight(delta)) \(unit.label) less"
                 )
             }
         }
@@ -239,7 +239,7 @@ public enum LiveTrainingAchievementEngine {
                     kind: .repRangeRecord,
                     exerciseID: current.exerciseID,
                     title: "Best \(current.reps)-rep set",
-                    detail: "\(current.exerciseName) · \(Format.compact(currentLoad)) \(unit.label)"
+                    detail: "\(current.exerciseName) · \(Format.weight(currentLoad)) \(unit.label)"
                 )
             }
         }
@@ -251,7 +251,7 @@ public enum LiveTrainingAchievementEngine {
                 kind: .heavierLoad,
                 exerciseID: current.exerciseID,
                 title: "Load improved",
-                detail: "\(current.exerciseName) · +\(Format.compact(currentLoad - previousLoad)) \(unit.label)"
+                detail: "\(current.exerciseName) · +\(Format.weight(currentLoad - previousLoad)) \(unit.label)"
             )
         }
         if abs(currentLoad - previousLoad) < 0.01, current.reps > previous.reps {
@@ -342,7 +342,7 @@ public enum TrainingAchievementEngine {
                     kind: .heaviestLoad,
                     exerciseID: exerciseID,
                     title: "Heaviest load",
-                    detail: "\(sample.exerciseName) · \(Format.compact(currentBest)) \(unit.label)"
+                    detail: "\(sample.exerciseName) · \(Format.weight(currentBest)) \(unit.label)"
                 ))
             }
 
@@ -355,7 +355,7 @@ public enum TrainingAchievementEngine {
                     kind: .repRangeRecord,
                     exerciseID: exerciseID,
                     title: "Best \(reps)-rep load",
-                    detail: "\(sample.exerciseName) · \(Format.compact(currentBest)) \(unit.label)"
+                    detail: "\(sample.exerciseName) · \(Format.weight(currentBest)) \(unit.label)"
                 ))
             }
 
@@ -364,7 +364,7 @@ public enum TrainingAchievementEngine {
                     kind: .moreReps,
                     exerciseID: exerciseID,
                     title: sample.isDurationBased ? "Longest hold at this load" : "Most reps at this load",
-                    detail: "\(sample.exerciseName) · \(repRecord.reps)\(sample.isDurationBased ? " sec" : "") at \(Format.compact(repRecord.load)) \(unit.label)"
+                    detail: "\(sample.exerciseName) · \(repRecord.reps)\(sample.isDurationBased ? " sec" : "") at \(Format.weight(repRecord.load)) \(unit.label)"
                 ))
             }
 
@@ -390,7 +390,7 @@ public enum TrainingAchievementEngine {
                     kind: .leastAssistance,
                     exerciseID: exerciseID,
                     title: "Least assistance",
-                    detail: "\(sample.exerciseName) · \(Format.compact(currentAssistance)) \(unit.label)"
+                    detail: "\(sample.exerciseName) · \(Format.weight(currentAssistance)) \(unit.label)"
                 ))
             }
 

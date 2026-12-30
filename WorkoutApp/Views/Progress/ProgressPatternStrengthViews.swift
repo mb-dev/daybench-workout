@@ -400,7 +400,7 @@ struct PatternDetailView: View {
                     .foregroundStyle(Theme.dim)
             }
             Spacer()
-            Text(set.resultDisplay(unit: unit, decimals: 0))
+            Text(set.resultDisplay(unit: unit))
                 .font(.subheadline)
                 .fontWeight(.semibold)
                 .foregroundStyle(Theme.ink)
@@ -435,7 +435,7 @@ private struct PatternExerciseSummaryRow: View {
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
-                Text(summary.latestSet.resultDisplay(unit: unit, decimals: 0))
+                Text(summary.latestSet.resultDisplay(unit: unit))
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .monospacedDigit()

@@ -180,7 +180,7 @@ struct SessionCompleteView: View {
         var parts: [String] = []
         if let primary = engine.targets.primaryLoadField(for: item, exercise: exercise),
            let load = entry.loads[primary.id], load > 0 {
-            parts.append("\(Format.compact(load)) \(primary.unit.label)")
+            parts.append("\(Format.weight(load)) \(primary.unit.label)")
         }
         if entry.effort > 0 {
             parts.append(Format.compact(entry.effort))
@@ -195,7 +195,7 @@ struct SessionCompleteView: View {
               let last = engine.history.lastExposure(exerciseID: exerciseID) else { return nil }
         let load = last.totalLoad(in: unit)
         guard load > 0 else { return nil }
-        return "was \(Format.compact(load)) × \(last.reps)"
+        return "was \(Format.weight(load)) × \(last.reps)"
     }
 
     private var noteCard: some View {

@@ -19,7 +19,10 @@ public struct ExerciseLoadInput: Identifiable, Hashable, Sendable, Codable {
     public var id: String
     public var label: String
     public var value: Double
-    public var unit: WeightUnit
+    /// The unit this field names for itself. Without one it follows the
+    /// unit in use, also when that changes while the app runs.
+    public var namedUnit: WeightUnit?
+    public var unit: WeightUnit { namedUnit ?? .current }
     public var contributesToTotalLoad: Bool
     /// Optional load fields represent a real unloaded state. Bodyweight
     /// movements can therefore be logged with neither assistance nor added
@@ -35,14 +38,14 @@ public struct ExerciseLoadInput: Identifiable, Hashable, Sendable, Codable {
     public var step: Double
 
     private enum CodingKeys: String, CodingKey {
-        case id, label, value, unit, contributesToTotalLoad, isOptional, step
+        case id, label, value, namedUnit = "unit", contributesToTotalLoad, isOptional, step
     }
 
     public init(
         id: String,
         label: String,
         value: Double = 0,
-        unit: WeightUnit = .current,
+        unit: WeightUnit? = nil,
         contributesToTotalLoad: Bool = true,
         isOptional: Bool = false,
         step: Double = 2.5
@@ -50,7 +53,7 @@ public struct ExerciseLoadInput: Identifiable, Hashable, Sendable, Codable {
         self.id = id
         self.label = label
         self.value = value
-        self.unit = unit
+        namedUnit = unit
         self.contributesToTotalLoad = contributesToTotalLoad
         self.isOptional = isOptional
         self.step = step
@@ -61,33 +64,33 @@ public struct ExerciseLoadInput: Identifiable, Hashable, Sendable, Codable {
         id = try container.decode(String.self, forKey: .id)
         label = try container.decode(String.self, forKey: .label)
         value = try container.decodeIfPresent(Double.self, forKey: .value) ?? 0
-        unit = try container.decodeIfPresent(WeightUnit.self, forKey: .unit) ?? .current
+        namedUnit = try container.decodeIfPresent(WeightUnit.self, forKey: .namedUnit)
         contributesToTotalLoad = try container.decodeIfPresent(Bool.self, forKey: .contributesToTotalLoad) ?? true
         isOptional = try container.decodeIfPresent(Bool.self, forKey: .isOptional) ?? false
         step = try container.decodeIfPresent(Double.self, forKey: .step) ?? 2.5
     }
 
-    public static func total(unit: WeightUnit = .current) -> ExerciseLoadInput {
+    public static func total(unit: WeightUnit? = nil) -> ExerciseLoadInput {
         ExerciseLoadInput(id: LoggedSetField.totalLoadID, label: "load", unit: unit, step: 2.5)
     }
 
-    public static func added(unit: WeightUnit = .current) -> ExerciseLoadInput {
+    public static func added(unit: WeightUnit? = nil) -> ExerciseLoadInput {
         ExerciseLoadInput(id: LoggedSetField.totalLoadID, label: "added", unit: unit, isOptional: true, step: 2.5)
     }
 
-    public static func iron(unit: WeightUnit = .current) -> ExerciseLoadInput {
+    public static func iron(unit: WeightUnit? = nil) -> ExerciseLoadInput {
         ExerciseLoadInput(id: LoggedSetField.ironLoadID, label: "iron", unit: unit, step: 5)
     }
 
-    public static func air(unit: WeightUnit = .current) -> ExerciseLoadInput {
+    public static func air(unit: WeightUnit? = nil) -> ExerciseLoadInput {
         ExerciseLoadInput(id: LoggedSetField.airLoadID, label: "air", unit: unit, step: 1)
     }
 
-    public static func band(unit: WeightUnit = .current) -> ExerciseLoadInput {
+    public static func band(unit: WeightUnit? = nil) -> ExerciseLoadInput {
         ExerciseLoadInput(id: LoggedSetField.bandLoadID, label: "band", unit: unit, step: 1)
     }
 
-    public static func assistance(unit: WeightUnit = .current) -> ExerciseLoadInput {
+    public static func assistance(unit: WeightUnit? = nil) -> ExerciseLoadInput {
         ExerciseLoadInput(
             id: LoggedSetField.assistanceLoadID,
             label: "assist",

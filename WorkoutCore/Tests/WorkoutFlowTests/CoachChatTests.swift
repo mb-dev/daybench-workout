@@ -182,6 +182,24 @@ private let context = CoachContext(date: "2026-12-28", dayName: "Priority")
         #expect(setup.computer.tokens.count == asked)
     }
 
+    @Test func aUsedLinkSaysThePhoneIsStillConnected() async {
+        let setup = Setup()
+        let link = PairLink("https://workout.example.ts.net/pair/\(code)")!
+        setup.computer.pairStatus = 403
+        #expect(await setup.pairing.pair(link, device: "iPhone") == false)
+        #expect(setup.pairing.failureTitle == "Not connected")
+        #expect(setup.pairing.progress == .failed("That link was already used or is too old. Make a new one on your computer."))
+
+        setup.computer.pairStatus = 200
+        #expect(await setup.pairing.pair(link, device: "iPhone"))
+        setup.computer.pairStatus = 403
+        #expect(await setup.pairing.pair(link, device: "iPhone") == false)
+        #expect(setup.pairing.failureTitle == "Link already used")
+        #expect(setup.pairing.progress == .failed(
+            "That link was already used or is too old. This phone is still connected to workout.example.ts.net."
+        ))
+    }
+
     @Test func aFailedPairingChangesNothingAndSaysWhy() async {
         let setup = Setup()
         await setup.pair()
@@ -189,8 +207,10 @@ private let context = CoachContext(date: "2026-12-28", dayName: "Priority")
         setup.computer.pairStatus = 403
         #expect(await setup.pairing.pair(link, device: "iPhone") == false)
         #expect(setup.pairing.progress == .failed(
-            "That link was already used or is too old. Make a new one on your computer."
+            "That link was already used or is too old. Make a new one on that computer. "
+                + "This phone is still connected to workout.example.ts.net."
         ))
+        #expect(setup.pairing.failureTitle == "Link already used")
         #expect(setup.pairing.linkToRetry == nil, "a refused link is of no more use")
         setup.computer.isReachable = false
         #expect(await setup.pairing.pair(link, device: "iPhone") == false)
