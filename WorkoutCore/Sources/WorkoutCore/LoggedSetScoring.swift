@@ -266,7 +266,8 @@ public struct LoggedSetScoring: Equatable, Sendable {
         if load > 0 {
             return LoggedSetDisplayPill(
                 id: LoggedSetField.totalLoadID,
-                label: loadPillLabel,
+                // "40 lb each" says it.
+                label: exercise?.logsOneOfTwoDumbbells == true ? "" : loadPillLabel,
                 value: LoggedWeight(value: load, unit: unit).display(for: exercise),
                 isPlaceholder: false
             )

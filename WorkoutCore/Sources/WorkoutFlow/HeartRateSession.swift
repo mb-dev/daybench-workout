@@ -67,6 +67,9 @@ public class HeartRateSession: NSObject {
     private var finishContinuation: CheckedContinuation<HKWorkout?, Never>?
     private var hasRequestedAuthorization = false
     private var isFinishing = false
+    /// The workout is being saved. HealthKit's own answer and the deadline
+    /// both ask for that, and the second would end a workout already over.
+    private var isSaving = false
 
     public override init() {
         super.init()
@@ -222,19 +225,20 @@ public class HeartRateSession: NSObject {
     }
 
     private func finish(builder: HKLiveWorkoutBuilder, session: HKWorkoutSession, at endDate: Date) async {
-        guard isFinishing else { return }
+        guard isFinishing, !isSaving else { return }
+        isSaving = true
         do {
             try await builder.endCollection(at: endDate)
             let workout = try await builder.finishWorkout()
             session.end()
             state = .ended
-            self.session = nil
-            self.builder = nil
-            isFinishing = false
+            clearWorkoutObjects()
             finishContinuation?.resume(returning: workout)
             finishContinuation = nil
         } catch {
-            errorMessage = error.localizedDescription
+            // Nothing is lost when it was over already: the phone keeps the
+            // workout, and this Watch only its heart rate.
+            if session.state != .ended { errorMessage = error.localizedDescription }
             session.end()
             clearWorkoutObjects()
             state = .failed(error.localizedDescription)
@@ -254,6 +258,7 @@ public class HeartRateSession: NSObject {
         session = nil
         builder = nil
         isFinishing = false
+        isSaving = false
     }
 }
 

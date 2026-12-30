@@ -20,6 +20,19 @@ final class WatchIdleTests: XCTestCase {
         XCTAssertFalse(model.phoneIsTraining(), "the workout ended on the phone")
     }
 
+    /// A reconnect opens a new half on the Watch, not a new workout.
+    func testTheClockCountsFromTheStartOnThePhone() {
+        let model = HeartRateBroadcastViewModel.shared
+        let start = Date.now.addingTimeInterval(-126)
+        WatchCompanionCoordinator.shared.onMessage?(WatchCompanionMessage(
+            kind: .heartbeat, sessionID: "p2", timestamp: .now.addingTimeInterval(1), workoutStartedAt: start
+        ))
+        XCTAssertEqual(model.clockStart, start)
+        WatchCompanionCoordinator.shared.onMessage?(WatchCompanionMessage(
+            kind: .stop, sessionID: "p2", timestamp: .now.addingTimeInterval(2)
+        ))
+    }
+
     func testEveryActivityThePhoneNamesHasOneHere() {
         XCTAssertEqual(HeartRateActivity(.strength), .strengthTraining)
         XCTAssertEqual(HeartRateActivity(.mobility), .flexibility)

@@ -33,7 +33,7 @@ final class PhoneSession {
         engine.onWatchHapticCue = { [watch] cue in watch.sendWatchHapticCue(cue) }
         engine.onSessionStarted = { [engine, watch] in
             WorkoutNotificationCoordinator.shared.prepareForWorkoutAlerts()
-            watch.launchWatchApp(for: engine.plan, sessionID: engine.state?.sessionRowID)
+            watch.launchWatchApp(for: engine.plan, sessionID: engine.state?.sessionRowID, startedAt: engine.startedAt)
             #if !targetEnvironment(macCatalyst)
             LiveActivityCoordinator.shared.sessionStarted(viewModel: engine)
             #endif
@@ -123,7 +123,7 @@ final class PhoneSession {
         guard engine.phase == .notStarted, engine.checkForResumeOffer() != nil,
               engine.restoreActiveSessionIfNeeded() else { return false }
         watch.launchWatchApp(
-            for: engine.plan, sessionID: engine.state?.sessionRowID, startsItself: watchStartsItself
+            for: engine.plan, sessionID: engine.state?.sessionRowID, startedAt: engine.startedAt, startsItself: watchStartsItself
         )
         return true
     }

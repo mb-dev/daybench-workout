@@ -90,7 +90,10 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
     private var automaticRetryTask: Task<Void, Never>?
     private static let automaticRetryBudget = 3
     private var activePlan: SessionPlan?
+    /// When the Watch was last asked to open its half.
     private var watchWorkoutStartedAt: Date?
+    /// When the workout itself began, also before this app was reopened.
+    private var workoutStartedAt: Date?
     private var latestHeartRateSampleAt: Date?
     private var latestHeartRateValue: Double?
     private let heartRateFreshnessPolicy = HeartRateFreshnessPolicy()
@@ -127,10 +130,11 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
     /// watchOS to launch (or wake) `WorkoutWatchApp` and deliver this
     /// configuration to `WatchAppDelegate.handle(_:)`, the Watch app's only
     /// workout-start path. A failure is reflected on the active workout screen.
-    func launchWatchApp(for plan: SessionPlan?, sessionID: String?, startsItself: Bool = false) {
+    func launchWatchApp(for plan: SessionPlan?, sessionID: String?, startedAt: Date?, startsItself: Bool = false) {
         // The Watch would save the made-up workout to Apple Health.
         guard !SampleData.isActive else { return }
         phoneSessionID = UUID().uuidString
+        workoutStartedAt = startedAt
         activePlan = plan
         // A resumed workout carries on with the log it already has.
         connectionLogSessionID = sessionID
@@ -627,7 +631,8 @@ final class HeartRateMirroringCoordinator: NSObject, HeartRateProviding {
     private func sendHeartbeat() {
         sendCompanionMessage(WatchCompanionMessage(
             kind: .heartbeat,
-            sessionID: phoneSessionID
+            sessionID: phoneSessionID,
+            workoutStartedAt: workoutStartedAt
         ))
     }
 

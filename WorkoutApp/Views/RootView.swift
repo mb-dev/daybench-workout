@@ -327,7 +327,7 @@ struct RootView: View {
     /// stays off and Reconnect has nothing to retry.
     private func relaunchWatchForResumedSession() {
         guard !isAutomationRun else { return }
-        cardioMirroringCoordinator.launchWatchApp(for: sessionVM.plan, sessionID: sessionVM.state?.sessionRowID)
+        cardioMirroringCoordinator.launchWatchApp(for: sessionVM.plan, sessionID: sessionVM.state?.sessionRowID, startedAt: sessionVM.startedAt)
     }
 
     private func configureDefinitionSync() {

@@ -29,19 +29,24 @@ public struct WatchCompanionMessage: Codable, Equatable, Sendable {
     public var sessionID: String?
     public var timestamp: Date
     public var detail: String?
+    /// When the workout began, for the Watch's clock. An app before this
+    /// field leaves it out.
+    public var workoutStartedAt: Date?
 
     public init(
         kind: Kind,
         status: Status? = nil,
         sessionID: String? = nil,
         timestamp: Date = .now,
-        detail: String? = nil
+        detail: String? = nil,
+        workoutStartedAt: Date? = nil
     ) {
         self.kind = kind
         self.status = status
         self.sessionID = sessionID
         self.timestamp = timestamp
         self.detail = detail
+        self.workoutStartedAt = workoutStartedAt
     }
 }
 

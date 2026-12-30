@@ -658,9 +658,11 @@ public extension SessionEngine {
                 ))
                 continue
             }
+            let saysEach = exercise?.logsOneOfTwoDumbbells == true && (enteredValue > 0 || suggestedValue != nil)
             pills.append(ExerciseRowModel.PillModel(
                 id: field.id,
-                label: field.label,
+                // "40 lb each" says it.
+                label: saysEach ? "" : field.label,
                 value: enteredValue > 0
                     ? "\(Format.weight(enteredValue)) \(field.unit.label(for: exercise))"
                     : suggestedValue.map { "\(Format.weight($0)) \(field.unit.label(for: exercise))" } ?? "—",

@@ -21,6 +21,19 @@ final class LoggedSetDisplayTests: XCTestCase {
         XCTAssertEqual(set.displayResultText(unit: .lbs), "5 lb each · 6/6 reps")
     }
 
+    /// "40 lb each", not "40 lb each load".
+    @MainActor
+    func testAPairOfDumbbellsNeedsNoOtherWord() {
+        let set = LoggedSet(
+            exerciseID: "practice-blade-raise", exerciseName: "Shoulder Blade Raise", patternID: "scapular", pattern: "Scapular",
+            fields: [
+                .weight(id: LoggedSetField.totalLoadID, label: "load", value: 5, unit: .lbs),
+                .number(id: LoggedSetField.repsID, label: "reps", value: 6),
+            ]
+        )
+        XCTAssertEqual(set.displayPills(unit: .lbs).map { "\($0.value) \($0.label)" }, ["5 lb each ", "6 reps"])
+    }
+
     @MainActor
     func testDisplayPillsExposeCatalogLoadPlaceholderForEditableCompletedRows() {
         let set = LoggedSet(

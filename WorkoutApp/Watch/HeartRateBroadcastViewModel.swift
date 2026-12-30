@@ -41,7 +41,10 @@ final class HeartRateBroadcastViewModel {
     private let companion = WatchCompanionCoordinator.shared
     private let haptics = WatchHapticCoordinator.shared
     private var sessionID = UUID().uuidString
+    /// When this Watch opened its half; a reconnect opens a new one.
     private var startedAt: Date?
+    /// When the workout began on the phone.
+    private var workoutStartedAt: Date?
     private var tickTask: Task<Void, Never>?
     private var startTask: Task<Void, Never>?
     private var watchdogTask: Task<Void, Never>?
@@ -68,6 +71,9 @@ final class HeartRateBroadcastViewModel {
             now: .now
         )
     }
+
+    /// What the clock counts from: the workout's own start, as on the phone.
+    var clockStart: Date? { workoutStartedAt ?? startedAt }
 
     var isBroadcasting: Bool {
         switch state {
@@ -153,6 +159,7 @@ final class HeartRateBroadcastViewModel {
         phoneSessionID = nil
         sessionCard = nil
         lastCompanionHeartbeatAt = nil
+        workoutStartedAt = nil
         startAttempt = .none
         reconnectAttempt = .none
         companion.sendStatus(.starting, sessionID: phoneSessionID)
@@ -252,6 +259,7 @@ final class HeartRateBroadcastViewModel {
             state = .idle
             elapsedSeconds = 0
             startedAt = nil
+            workoutStartedAt = nil
             phoneSessionID = nil
             lastCompanionHeartbeatAt = nil
             isPausedForMissingHeartbeat = false
@@ -272,6 +280,7 @@ final class HeartRateBroadcastViewModel {
             // to a new phone session. Older out-of-order messages cannot rebind.
             phoneSessionID = sessionID
             lastCompanionHeartbeatAt = message.timestamp
+            workoutStartedAt = message.workoutStartedAt
             if let pending = unappliedSessionCard { receiveSessionCard(pending) }
         case .stop:
             guard phoneSessionID == nil || phoneSessionID == message.sessionID,
@@ -367,8 +376,8 @@ final class HeartRateBroadcastViewModel {
         tickTask = Task { @MainActor [weak self] in
             guard let self else { return }
             while !Task.isCancelled {
-                if let startedAt = self.startedAt {
-                    self.elapsedSeconds = max(0, Int(Date.now.timeIntervalSince(startedAt)))
+                if let clockStart = self.clockStart {
+                    self.elapsedSeconds = max(0, Int(Date.now.timeIntervalSince(clockStart)))
                 }
                 self.sendSnapshot(isSessionActive: true)
                 try? await Task.sleep(for: .seconds(1))
